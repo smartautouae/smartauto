@@ -23,13 +23,13 @@ const benefits = [
   {
     icon: Shield,
     title: "Shatter-Resistant Protection",
-    desc: "Holds broken glass fragments together on impact — preventing dangerous flying shards that cause serious injuries.",
+    desc: "Holds broken glass fragments together on impact - preventing dangerous flying shards that cause serious injuries.",
     img: "/landing-pages/shatter-resistant.webp",
   },
   {
     icon: Lock,
     title: "Forced Entry Deterrent",
-    desc: "Makes windows significantly harder to smash through — delaying intruders and protecting your family or staff.",
+    desc: "Makes windows significantly harder to smash through - delaying intruders and protecting your family or staff.",
     img: "/landing-pages/forced-entry.webp",
   },
   {
@@ -41,19 +41,19 @@ const benefits = [
   {
     icon: Zap,
     title: "Storm & Impact Resistance",
-    desc: "Protects against sandstorms, high winds, and accidental impacts — essential in the UAE climate.",
+    desc: "Protects against sandstorms, high winds, and accidental impacts - essential in the UAE climate.",
     img: "/landing-pages/sand-storm.webp",
   },
   {
     icon: Home,
     title: "UV & Heat Rejection",
-    desc: "Blocks up to 99% of UV rays and reduces solar heat — lowering AC costs while protecting your interiors.",
+    desc: "Blocks up to 99% of UV rays and reduces solar heat - lowering AC costs while protecting your interiors.",
     img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80",
   },
   {
     icon: Building2,
     title: "Villas & Commercial Buildings",
-    desc: "Suitable for all glass types — floor-to-ceiling windows, skylights, glass partitions, doors, and more.",
+    desc: "Suitable for all glass types - floor-to-ceiling windows, skylights, glass partitions, doors, and more.",
     img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80",
   },
 ];
@@ -100,7 +100,7 @@ const useCases = [
 const faqs = [
   {
     q: "What is anti-shatter safety film?",
-    a: "It's a thick polyester film applied to glass that holds shattered pieces together on impact — preventing dangerous flying shards from causing injury.",
+    a: "It's a thick polyester film applied to glass that holds shattered pieces together on impact - preventing dangerous flying shards from causing injury.",
   },
   {
     q: "Is it visible after installation?",
@@ -174,11 +174,11 @@ const scenarios = [
     icon: "🔒",
     label: "Forced Entry",
     title: "Intruder Trying to Break In",
-    desc: "A burglar attempts to smash through a villa window. Without film, glass shatters instantly giving access in seconds. With anti-shatter film, glass holds together — delaying entry by minutes and triggering alarm response time.",
+    desc: "A burglar attempts to smash through a villa window. Without film, glass shatters instantly giving access in seconds. With anti-shatter film, glass holds together - delaying entry by minutes and triggering alarm response time.",
     withoutImg:    "/landing-pages/intruder-without-safety-film.webp",
     withImg:       "/landing-pages/intruder-with-safety-film.webp",
     withoutLabel:  "Without Film - Glass Shatters",
-    withLabel:     "With Film — Glass Holds",
+    withLabel:     "With Film - Glass Holds",
     withoutPoints: [
       "Glass shatters on first strike",
       "Intruder gains entry in under 10 seconds",
@@ -197,11 +197,11 @@ const scenarios = [
     icon: "🪨",
     label: "Stone / Impact",
     title: "Stone or Object Hitting Glass",
-    desc: "A stone thrown by a lawnmower, a child's ball, or vandalism. Without film, the pane shatters sending sharp fragments across the room. With film, the glass cracks in place — no fragments, no injury.",
+    desc: "A stone thrown by a lawnmower, a child's ball, or vandalism. Without film, the pane shatters sending sharp fragments across the room. With film, the glass cracks in place - no fragments, no injury.",
     withoutImg:    "/landing-pages/stone-without-film.webp",
     withImg:       "/landing-pages/stone-with-film.webp",
-    withoutLabel:  "Without Film — Glass Everywhere",
-    withLabel:     "With Film — Cracks, Doesn't Shatter",
+    withoutLabel:  "Without Film - Glass Everywhere",
+    withLabel:     "With Film - Cracks, Doesn't Shatter",
     withoutPoints: [
       "Pane explodes inward on impact",
       "Sharp fragments scatter across floor",
@@ -211,7 +211,7 @@ const scenarios = [
     withPoints: [
       "Crack stays contained in the pane",
       "No flying fragments inside",
-      "Safe to clean up — no scatter",
+      "Safe to clean up - no scatter",
       "Film holds until replacement",
     ],
   },
@@ -509,7 +509,7 @@ export default function AntiShatterFilmPage() {
           {[...Array(3)].flatMap(() => [
             "🛡️ Shatter Resistant", "🔒 Forced Entry Protection", "💨 Blast Mitigation",
             "☀️ 99% UV Rejection", "🏠 Villas & Apartments", "🏢 Offices & Retail",
-            "✅ Free Survey — Dubai, Sharjah & Abu Dhabi", "⚡ Same-Week Install",
+            "✅ Free Survey - Dubai, Sharjah & Abu Dhabi", "⚡ Same-Week Install",
           ]).map((t, i) => (
             <span key={i} className="text-[11px] tracking-[0.15em] uppercase flex-shrink-0"
               style={{ color: "rgba(201,168,76,0.6)" }}>{t}</span>
@@ -517,7 +517,7 @@ export default function AntiShatterFilmPage() {
         </div>
       </div>
 
-      {/* ── WHAT IS IT — VISUAL EXPLAINER ───────────────────────────── */}
+      {/* ── WHAT IS IT - VISUAL EXPLAINER ───────────────────────────── */}
       <section ref={visualRef} className="py-24 px-6" style={{ background: "linear-gradient(180deg,#080808,#0A0A0A)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -536,17 +536,17 @@ export default function AntiShatterFilmPage() {
               </h2>
               <p className="text-white/50 text-[15px] leading-[1.8] mb-6">
                 Anti-shatter safety film is a thick, optically clear polyester film bonded directly to your existing glass.
-                On impact — whether from a break-in, storm, accident, or blast — the film holds all shattered pieces
+                On impact - whether from a break-in, storm, accident, or blast - the film holds all shattered pieces
                 in place, preventing dangerous glass fragments from becoming lethal projectiles.
               </p>
               <p className="text-white/50 text-[15px] leading-[1.8] mb-8">
-                It's invisible, maintenance-free, and compatible with all glass types — tinted, clear, or double-glazed.
+                It's invisible, maintenance-free, and compatible with all glass types - tinted, clear, or double-glazed.
                 Once applied by our certified technicians, your glass is immediately safer without any visible change.
               </p>
               <div className="flex flex-col gap-3">
                 {[
-                  "Optically clear — no change in appearance",
-                  "Works on existing glass — no replacement needed",
+                  "Optically clear - no change in appearance",
+                  "Works on existing glass - no replacement needed",
                   "Holds fragments together on any type of impact",
                   "Compatible with tinted, clear & double-glazed glass",
                   "Maintenance-free with 10-year warranty",

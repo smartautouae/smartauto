@@ -73,7 +73,7 @@ export default function SmartFilmDemo() {
             </div>
           </div>
 
-          {/* Image area — clean, no overlays */}
+          {/* Image area - clean, no overlays */}
           <div className="relative overflow-hidden" style={{ height: "420px" }}>
 
             {/* Clear image */}

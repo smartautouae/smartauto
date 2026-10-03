@@ -83,11 +83,11 @@ export default function Footer() {
     <footer className="border-t" style={{ backgroundColor: "#050505", borderColor: "rgba(201,168,76,0.1)" }}>
       <div className="w-full max-w-7xl mx-auto px-6">
 
-        {/* ── ROW 1 — Brand + Services ── */}
+        {/* ── ROW 1 - Brand + Services ── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-14 pb-10"
           style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
 
-          {/* Brand — full width on mobile, 2 cols on md+ */}
+          {/* Brand - full width on mobile, 2 cols on md+ */}
           <div className="col-span-2 md:col-span-2">
             <Link href="/" className="no-underline">
               <span className="gold-text font-bold block"
@@ -102,10 +102,10 @@ export default function Footer() {
             <p className="text-[13px] leading-[1.8] mb-5 max-w-sm"
               style={{ color: "rgba(255,255,255,0.35)" }}>
               Dubai &amp; Sharjah's most trusted Premium Car Protection  centre.
-              Window tinting, PPF, ceramic coating, detailing &amp; more — all under one roof.
+              Window tinting, PPF, ceramic coating, detailing &amp; more - all under one roof.
             </p>
 
-            {/* Branches — 2 col grid */}
+            {/* Branches - 2 col grid */}
             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mb-6">
               {branches.map((b) => (
                 <div key={b} className="flex items-center gap-1.5">
@@ -169,7 +169,7 @@ export default function Footer() {
 
         </div>
 
-        {/* ── ROW 2 — Company + Hours + Social ── */}
+        {/* ── ROW 2 - Company + Hours + Social ── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-10"
           style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
 
@@ -212,7 +212,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Find Us — icon buttons */}
+          {/* Find Us - icon buttons */}
 <div className="col-span-2 md:col-span-2 flex flex-col justify-start">
   <h4 className="text-[10px] uppercase tracking-[0.25em] font-semibold mb-4"
     style={{ color: "#C9A84C" }}>
@@ -243,7 +243,7 @@ export default function Footer() {
         {/* ── BOTTOM BAR ── */}
         <div className="py-5 flex items-center justify-between flex-wrap gap-3">
           <p className="text-[12px]" style={{ color: "rgba(255,255,255,0.25)" }}>
-            © {new Date().getFullYear()} Smart Auto UAE — All rights reserved.
+            © {new Date().getFullYear()} Smart Auto UAE - All rights reserved.
           </p>
         </div>
 

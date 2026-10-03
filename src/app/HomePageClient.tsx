@@ -125,7 +125,7 @@ const testimonials = [
 const goldGrad = "linear-gradient(135deg,#C9A84C,#E8C96A)";
 
 
-const brands = ["TotalGard", "3M", "Sirus USA", "Global USA"];
+const brands = ["TotalGard", "STEK", "Global USA"];
 
 const branches = [
   {
@@ -208,6 +208,10 @@ const faqs = [
   {
     q: "PPF vs ceramic coating - which is better for UAE?",
     a: "They serve different purposes. PPF (paint protection film) physically shields against stone chips, scratches, and road debris - ideal for front bumpers and bonnets. Ceramic coating provides a chemical hydrophobic layer for gloss, UV protection, and easy cleaning. Many UAE car owners use both for maximum protection.",
+  },
+  {
+    q: "How to Visit or Contact Smart Auto for PPF, Window tinting near me?",
+    a: "Smart Auto have branches across Dubai & Sharjah. Call +971 56 425 5770, WhatsApp us, or email info@smartautouae.com. Open 7 days a week.",
   },
 ];
 
@@ -878,28 +882,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── BRANDS ─────────────────────────────────────────────────────────── */}
-      <section className="py-16" style={{ backgroundColor: "#060606" }}>
-        <div className="w-full max-w-7xl mx-auto px-6">
-          <motion.div ref={brandsRef} variants={fadeUp} initial="hidden" animate={bInView ? "show" : "hidden"}>
-            <SectionHeader eyebrow="Authorised UAE Installer" title="Premium Brands We" highlight="Install Across the UAE" />
-            <p className="text-center text-white/40 text-sm -mt-10 mb-12 max-w-xl mx-auto">
-              We are authorised dealers and certified installers for the world's leading PPF,
-              window film, and ceramic coating brands in Dubai, Sharjah and across the UAE.
-            </p>
-          </motion.div>
-          <div className="flex items-center justify-center flex-wrap gap-3">
-            {brands.map((brand, i) => (
-              <motion.div key={brand}
-                className="px-6 py-2.5 rounded-full border border-gold/15 bg-white/[0.03] text-white/45 text-[13px] font-semibold tracking-wide transition-all duration-300 hover:border-gold/50 hover:text-gold hover:bg-gold/6 cursor-default"
-                initial={{ opacity: 0, scale: 0.9 }} animate={bInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: i * 0.07 }}>
-                {brand}
-              </motion.div>
-            ))}
-          </div>
+      
+{/* ── BRANDS ── */}
+<section className="bg-[#0a0a0a] py-24 relative">
+  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#c9a84c]/20 to-transparent pointer-events-none" />
+  <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#c9a84c]/20 to-transparent pointer-events-none" />
+  <div className="max-w-7xl mx-auto px-6">
+    <div className="text-center mb-14">
+      <span className="text-[#c9a84c] text-xs font-semibold tracking-[0.2em] uppercase">
+        Premium Brands We Trust
+      </span>
+      <h2 className="text-4xl font-extrabold text-[#f5f5f5] mt-4">
+        Premium Automotive Protection Brands
+      </h2>
+      <p className="text-[#888] mt-4 max-w-lg mx-auto text-sm leading-relaxed">
+        Smart Auto works with leading automotive protection brands, delivering premium materials, expert installation, and reliable long-lasting protection for vehicles across the UAE.
+      </p>
+    </div>
+    <div className="flex flex-wrap justify-center gap-8">
+      {[
+        {
+          name: "STEK",
+          desc: "Certified Installer, Matte PPF & Gloss PPF",
+          detail:
+            "STEK offers premium matte and gloss paint protection film (PPF), professionally installed by Smart Auto for superior paint protection and a flawless finish. Ideal for drivers looking for professional PPF installation near me in the UAE.",
+        },
+        {
+          name: "3M",
+          desc: "Window Films, PPF & Automotive Solutions",
+          detail:
+            "3M is a trusted global brand for automotive window films, paint protection film (PPF), and automotive solutions. Smart Auto provides professional 3M window tinting and PPF installation, combining quality materials with expert workmanship.",
+        },
+        {
+          name: "Global USA",
+          desc: "Certified Installer For PPF & Window Tinting",
+          detail:
+            "Global USA provides premium PPF and automotive window tinting solutions designed for the UAE climate. Smart Auto offers professional installation for heat rejection, UV protection, and vehicle protection - a reliable choice when searching for PPF or window tinting near me.",
+        },
+
+      ].map((b) => (
+        <div
+          key={b.name}
+          className="flex-1 min-w-[280px] max-w-sm glass rounded-3xl p-10 hover:border-[#c9a84c]/40 hover:shadow-xl hover:shadow-[#c9a84c]/5 transition-all duration-300 group"
+        >
+          <p className="text-5xl font-extrabold text-[#f5f5f5] group-hover:gold-text transition-colors">
+            {b.name}
+          </p>
+          <p className="text-xs text-[#c9a84c] font-semibold tracking-[0.15em] uppercase mt-2">
+            {b.desc}
+          </p>
+          <div className="w-8 h-px bg-gradient-to-r from-[#c9a84c] to-transparent mt-5 mb-4" />
+          <p className="text-sm text-[#888] leading-relaxed">{b.detail}</p>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* ── TESTIMONIALS ───────────────────────────────────────────────────── */}
       <section id="testimonials" className="py-24" style={{ backgroundColor: "#080808" }}>

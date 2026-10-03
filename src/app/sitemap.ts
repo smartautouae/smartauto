@@ -28,7 +28,7 @@ const staticRoutes: {
   { url: '/testimonials',                                              priority: 0.6, changeFrequency: 'weekly'  },
   { url: '/why-us',                                                    priority: 0.6, changeFrequency: 'monthly' },
   { url: '/contact',                                                   priority: 0.7, changeFrequency: 'monthly' },
-  // /landing/* excluded — noindex
+  // /landing/* excluded - noindex
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

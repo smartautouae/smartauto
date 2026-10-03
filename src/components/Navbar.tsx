@@ -6,7 +6,7 @@ import { Menu, X, Phone, ChevronDown, Car, Home } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// ── SERVICE LINKS — 2 groups ───────────────────────────────────────────────
+// ── SERVICE LINKS - 2 groups ───────────────────────────────────────────────
 
 const carServices = [
   { label: "Car Window Tinting",        href: "/services/car-window-tinting-dubai-sharjah" },
@@ -135,7 +135,7 @@ export default function Navbar() {
                   />
                 </button>
 
-                {/* ── DROPDOWN — 2 columns ── */}
+                {/* ── DROPDOWN - 2 columns ── */}
                 <AnimatePresence>
                   {servicesOpen && (
                     <motion.div
@@ -172,7 +172,7 @@ export default function Navbar() {
                       {/* 2-column grid */}
                       <div className="grid grid-cols-2">
 
-                        {/* Left — Automotive */}
+                        {/* Left - Automotive */}
                         <div className="border-r py-3" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
                           <div
                             className="flex items-center gap-2 px-5 pb-2 mb-1"
@@ -204,7 +204,7 @@ export default function Navbar() {
                           ))}
                         </div>
 
-                        {/* Right — Property & Glass */}
+                        {/* Right - Property & Glass */}
                         <div className="py-3">
                           <div
                             className="flex items-center gap-2 px-5 pb-2 mb-1"

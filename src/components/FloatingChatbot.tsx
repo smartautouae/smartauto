@@ -58,7 +58,7 @@ const SERVICE_INFO: Record<string, string> = {
   "Paint Protection Film":
     "PPF shields your car's paint from rock chips, scratches & swirls. Invisible, self-healing film. Available at all branches.",
   "Colour PPF":
-    "Colour PPF lets you change your car's look while protecting the paint — available in matte, satin & gloss finishes.",
+    "Colour PPF lets you change your car's look while protecting the paint - available in matte, satin & gloss finishes.",
   "Nano Ceramic Coating":
     "Professional ceramic coating for long-lasting gloss, hydrophobic protection & UV resistance. Multi-year warranty available.",
   "Car Detailing & Polishing":
@@ -70,7 +70,7 @@ const SERVICE_INFO: Record<string, string> = {
   "Commercial Tinting":
     "Solar control & privacy films for offices, retail & commercial buildings. Energy-saving solutions across Dubai & Sharjah.",
   "Switchable Smart Film":
-    "PDLC switchable smart glass film — turns glass from clear to frosted at the touch of a button. Villas, offices & partitions.",
+    "PDLC switchable smart glass film - turns glass from clear to frosted at the touch of a button. Villas, offices & partitions.",
   "Surface Protection Film":
     "Clear protection films for marble, granite, glass, floors, lifts, wood & countertops. Removable & residue-free.",
 };
@@ -163,7 +163,7 @@ useEffect(() => {
     }
 
     if (value === "branch") {
-      botReply("We have 4 branches — all open every day 11AM–9PM. Which area suits you?", "options", BRANCHES);
+      botReply("We have 4 branches - all open every day 11AM–9PM. Which area suits you?", "options", BRANCHES);
       return;
     }
 
@@ -233,7 +233,7 @@ useEffect(() => {
 
     // ── CALL ──
     if (value === "call") {
-      botReply("Call us anytime — we're available every day 11AM–9PM.", "booking");
+      botReply("Call us anytime - we're available every day 11AM–9PM.", "booking");
       return;
     }
 
@@ -366,7 +366,7 @@ useEffect(() => {
         )}
       </AnimatePresence>
 
-      {/* Minimised button — always shows after dismiss so user can re-open */}
+      {/* Minimised button - always shows after dismiss so user can re-open */}
       <AnimatePresence>
         {!open && dismissed && (
           <motion.button

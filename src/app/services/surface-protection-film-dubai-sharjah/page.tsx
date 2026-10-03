@@ -33,7 +33,7 @@ const surfaces = [
   {
     icon: Sparkles,
     title: "Marble & Granite",
-    desc: "Marble and granite surfaces are beautiful but highly susceptible to staining, etching, and scratching from daily use, cleaning products, and renovation activity. Our protection film creates an invisible barrier — preserving the natural lustre of your stone surfaces for years.",
+    desc: "Marble and granite surfaces are beautiful but highly susceptible to staining, etching, and scratching from daily use, cleaning products, and renovation activity. Our protection film creates an invisible barrier - preserving the natural lustre of your stone surfaces for years.",
     points: [
       "Protects against stains & etching",
       "Shields from scratches & abrasion",
@@ -46,7 +46,7 @@ const surfaces = [
   {
     icon: Layers,
     title: "Glass & Mirrors",
-    desc: "Glass and mirror surfaces scratch easily during installation and daily use. Our glass protection films guard against abrasion, chemical splashes, and contamination — protecting your glazing from the moment of installation through to final handover.",
+    desc: "Glass and mirror surfaces scratch easily during installation and daily use. Our glass protection films guard against abrasion, chemical splashes, and contamination - protecting your glazing from the moment of installation through to final handover.",
     points: [
       "Scratch & abrasion protection",
       "Paint & plaster splash resistance",
@@ -59,7 +59,7 @@ const surfaces = [
   {
     icon: Home,
     title: "Floors & Tiles",
-    desc: "Flooring is one of the most expensive elements of any residential or commercial fit-out. Our floor protection films provide heavy-duty protection against foot traffic, tool impact, and material spillage — keeping tiles, hardwood, and polished floors pristine.",
+    desc: "Flooring is one of the most expensive elements of any residential or commercial fit-out. Our floor protection films provide heavy-duty protection against foot traffic, tool impact, and material spillage - keeping tiles, hardwood, and polished floors pristine.",
     points: [
       "Heavy-duty floor traffic protection",
       "Tool drop & impact resistance",
@@ -72,14 +72,14 @@ const surfaces = [
   {
     icon: Building2,
     title: "Lifts & Elevator Cabs",
-    desc: "Elevator interiors — stainless steel walls, mirror panels, floor surfaces, and door frames — are highly exposed to daily scratches, trolley damage, and moving equipment. Our protection films keep lift finishes flawless through fit-out and handover.",
+    desc: "Elevator interiors - stainless steel walls, mirror panels, floor surfaces, and door frames - are highly exposed to daily scratches, trolley damage, and moving equipment. Our protection films keep lift finishes flawless through fit-out and handover.",
     points: [
       "Stainless steel elevator walls",
       "Mirror panels & glass surfaces",
       "Lift floor & threshold protection",
       "Door frames & cab interiors",
       "Protects during fit-out & moving",
-      "Clean removal — no residue",
+      "Clean removal - no residue",
     ],
   },
   {
@@ -98,20 +98,20 @@ const surfaces = [
   {
     icon: Shield,
     title: "Wood & Joinery",
-    desc: "Wooden doors, kitchen cabinets, joinery, and fitted furniture with lacquered or high-gloss finishes are easily scratched during fit-out and transport. Our films are specifically suited to glossy coated wood — shielding the finish without any risk of adhesive transfer or surface dulling.",
+    desc: "Wooden doors, kitchen cabinets, joinery, and fitted furniture with lacquered or high-gloss finishes are easily scratched during fit-out and transport. Our films are specifically suited to glossy coated wood - shielding the finish without any risk of adhesive transfer or surface dulling.",
     points: [
       "Wooden doors & door frames",
       "Kitchen cabinets & joinery",
       "Fitted furniture & wardrobes",
       "Lacquered & high-gloss surfaces",
       "Fire-rated & specialist joinery",
-      "Clean removal — no residue",
+      "Clean removal - no residue",
     ],
   },
   {
     icon: Sparkles,
     title: "Bathroom & Kitchen Surfaces",
-    desc: "Bathtubs, sinks, bathroom vanities, countertops, and kitchen worktops are among the most used surfaces in any property. Our protection films guard against scratches, stains, and daily wear — keeping these high-value surfaces looking new for longer.",
+    desc: "Bathtubs, sinks, bathroom vanities, countertops, and kitchen worktops are among the most used surfaces in any property. Our protection films guard against scratches, stains, and daily wear - keeping these high-value surfaces looking new for longer.",
     points: [
       "Bathtubs & bathroom sinks",
       "Kitchen countertops & worktops",
@@ -127,27 +127,27 @@ const whyProtect = [
   {
     icon: ShieldCheck,
     title: "Prevent Costly Repairs",
-    desc: "A single scratch on a marble countertop or polished floor can cost thousands of dirhams to repair or replace. Surface protection film is a fraction of that cost — applied once, it prevents damage entirely.",
+    desc: "A single scratch on a marble countertop or polished floor can cost thousands of dirhams to repair or replace. Surface protection film is a fraction of that cost - applied once, it prevents damage entirely.",
   },
   {
     icon: Clock,
     title: "Faster Project Handover",
-    desc: "Surface damage causes snagging, delays, and budget overruns in fit-out projects. Protection films eliminate the need for repair and replacement — significantly reducing handover timelines.",
+    desc: "Surface damage causes snagging, delays, and budget overruns in fit-out projects. Protection films eliminate the need for repair and replacement - significantly reducing handover timelines.",
   },
   {
     icon: Layers,
     title: "Transparent & Invisible",
-    desc: "Our films are optically clear and low-profile — surfaces look completely normal with the film applied. Inspect finishes, show properties to clients, and operate normally — all while fully protected.",
+    desc: "Our films are optically clear and low-profile - surfaces look completely normal with the film applied. Inspect finishes, show properties to clients, and operate normally - all while fully protected.",
   },
   {
     icon: Award,
     title: "Removable & Residue-Free",
-    desc: "All our surface protection films are designed for clean, residue-free removal — peeling off without leaving adhesive, marks, or damage on any surface type, including polished stone, glass, and lacquered wood.",
+    desc: "All our surface protection films are designed for clean, residue-free removal - peeling off without leaving adhesive, marks, or damage on any surface type, including polished stone, glass, and lacquered wood.",
   },
   {
     icon: Home,
     title: "Residential & Commercial",
-    desc: "From a single villa bathroom to a full commercial fit-out spanning multiple floors — our surface protection film solutions scale to any project size across Dubai and Sharjah.",
+    desc: "From a single villa bathroom to a full commercial fit-out spanning multiple floors - our surface protection film solutions scale to any project size across Dubai and Sharjah.",
   },
   {
     icon: Sparkles,
@@ -164,12 +164,12 @@ const useCases = [
   },
   {
     title: "Commercial Fit-Outs",
-    desc: "Office buildings, retail fit-outs, hotels, and hospitality projects. Protect high-specification surfaces — stone flooring, glass partitions, aluminium profiles, lift cab interiors, and joinery — during installation and handover.",
+    desc: "Office buildings, retail fit-outs, hotels, and hospitality projects. Protect high-specification surfaces - stone flooring, glass partitions, aluminium profiles, lift cab interiors, and joinery - during installation and handover.",
     tags: ["Office fit-out", "Retail", "Hotels", "Hospitality", "Lifts & Elevators"],
   },
   {
     title: "Property Staging & Handover",
-    desc: "Protect completed surfaces during property snag inspections, client walkthroughs, and final handover — ensuring every surface is delivered in perfect condition without last-minute repair costs.",
+    desc: "Protect completed surfaces during property snag inspections, client walkthroughs, and final handover - ensuring every surface is delivered in perfect condition without last-minute repair costs.",
     tags: ["Snagging", "Handover", "Property staging", "Show units"],
   },
 ];
@@ -178,27 +178,27 @@ const process = [
   {
     num: "01",
     title: "Site Assessment",
-    desc: "Our team visits your villa or commercial space to assess all surfaces requiring protection — identifying the right film type, thickness, and adhesion level for each surface and application.",
+    desc: "Our team visits your villa or commercial space to assess all surfaces requiring protection - identifying the right film type, thickness, and adhesion level for each surface and application.",
   },
   {
     num: "02",
     title: "Film Selection",
-    desc: "We select the appropriate protection film for each surface — light-tack films for delicate polished stone, heavy-duty films for high-traffic floors, and specialist films for aluminium, glass, and wet areas.",
+    desc: "We select the appropriate protection film for each surface - light-tack films for delicate polished stone, heavy-duty films for high-traffic floors, and specialist films for aluminium, glass, and wet areas.",
   },
   {
     num: "03",
     title: "Surface Preparation",
-    desc: "Surfaces are cleaned and assessed before film application — ensuring perfect adhesion, no trapped particles, and clean removal at the end of the protection period.",
+    desc: "Surfaces are cleaned and assessed before film application - ensuring perfect adhesion, no trapped particles, and clean removal at the end of the protection period.",
   },
   {
     num: "04",
     title: "Professional Application",
-    desc: "Films are precision-cut and applied by our trained installers — covering every surface area completely with clean, bubble-free coverage and sealed edges.",
+    desc: "Films are precision-cut and applied by our trained installers - covering every surface area completely with clean, bubble-free coverage and sealed edges.",
   },
   {
     num: "05",
     title: "Clean Removal",
-    desc: "Once your project is complete, our team removes all protection films cleanly — leaving every surface pristine, residue-free, and ready for final inspection or client handover.",
+    desc: "Once your project is complete, our team removes all protection films cleanly - leaving every surface pristine, residue-free, and ready for final inspection or client handover.",
   },
 ];
 
@@ -209,7 +209,7 @@ const faqs = [
   },
   {
     q: "Will surface protection film damage or mark my marble or stone?",
-    a: "No — our surface protection films are specifically engineered for use on delicate polished surfaces including marble, granite, and stone. They use a light-tack, pressure-sensitive adhesive that bonds securely to protect against damage but releases cleanly without leaving adhesive residue, marks, or etching when removed. We select the correct film specification for each surface type during our site assessment.",
+    a: "No - our surface protection films are specifically engineered for use on delicate polished surfaces including marble, granite, and stone. They use a light-tack, pressure-sensitive adhesive that bonds securely to protect against damage but releases cleanly without leaving adhesive residue, marks, or etching when removed. We select the correct film specification for each surface type during our site assessment.",
   },
   {
     q: "How long can surface protection film stay on?",
@@ -217,19 +217,19 @@ const faqs = [
   },
   {
     q: "Do you supply and install surface protection films, or supply only?",
-    a: "Smart Auto UAE provides a full supply and professional installation service for surface protection films across Dubai and Sharjah. Our trained team handles site assessment, film selection, precise cutting, application, and clean removal at project completion — ensuring every surface is fully protected and perfectly presented at handover.",
+    a: "Smart Auto UAE provides a full supply and professional installation service for surface protection films across Dubai and Sharjah. Our trained team handles site assessment, film selection, precise cutting, application, and clean removal at project completion - ensuring every surface is fully protected and perfectly presented at handover.",
   },
   {
     q: "Do you offer surface protection film for marble countertops in Dubai?",
-    a: "Yes — marble countertop protection is one of our most in-demand residential services in Dubai. We supply and install clear, low-tack protection films on marble kitchen and bathroom countertops — guarding against staining, etching from cleaning products, and daily wear, while preserving the natural beauty and value of the marble surface.",
+    a: "Yes - marble countertop protection is one of our most in-demand residential services in Dubai. We supply and install clear, low-tack protection films on marble kitchen and bathroom countertops - guarding against staining, etching from cleaning products, and daily wear, while preserving the natural beauty and value of the marble surface.",
   },
   {
     q: "Can you protect lift and elevator interiors?",
-    a: "Yes — lift cab interiors are one of the most frequently requested surface protection applications in commercial fit-outs. We apply protection films to stainless steel elevator walls, mirror panels, lift floors, door frames, and thresholds — protecting every surface from scratches, trolley damage, and mishandling during fit-out, move-in, and handover.",
+    a: "Yes - lift cab interiors are one of the most frequently requested surface protection applications in commercial fit-outs. We apply protection films to stainless steel elevator walls, mirror panels, lift floors, door frames, and thresholds - protecting every surface from scratches, trolley damage, and mishandling during fit-out, move-in, and handover.",
   },
   {
     q: "Where can I get surface protection film near me in Dubai or Sharjah?",
-    a: "Smart Auto UAE has 4 branches — MotorCity Dubai, Al Quoz Dubai, Mirdif (Uptown Mall) Dubai, and Central Mall Sharjah. We offer free site visits and consultations for all surface protection film projects across Dubai and Sharjah — residential and commercial. Contact us on WhatsApp or call to book.",
+    a: "Smart Auto UAE has 4 branches - MotorCity Dubai, Al Quoz Dubai, Mirdif (Uptown Mall) Dubai, and Central Mall Sharjah. We offer free site visits and consultations for all surface protection film projects across Dubai and Sharjah - residential and commercial. Contact us on WhatsApp or call to book.",
   },
 ];
 
@@ -334,7 +334,7 @@ in UAE                  </span>
                   <strong style={{ color: "rgba(255,255,255,0.8)" }}>
                     marble, granite, glass, floors, lifts, aluminium profiles, wood, and countertops
                   </strong>{" "}
-                  from scratches, stains, and damage —
+                  from scratches, stains, and damage -
                   with clear, removable, residue-free protection films.
                 </p>
 
@@ -374,7 +374,7 @@ in UAE                  </span>
                   style={{ border: "1px solid rgba(201,168,76,0.15)", height: "480px" }}>
                   <img
                     src="/images/surface-protection.webp"
-                    alt="Surface protection film Dubai Sharjah — marble glass floor lift protection — Smart Auto UAE"
+                    alt="Surface protection film Dubai Sharjah - marble glass floor lift protection - Smart Auto UAE"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0"
@@ -398,7 +398,7 @@ in UAE                  </span>
                   </div>
                 </div>
 
-                {/* Floating — Invisible */}
+                {/* Floating - Invisible */}
                 <div className="absolute -top-5 -right-5 rounded-2xl px-5 py-4 border text-center"
                   style={{ background: "#0A0A0A", border: "1px solid rgba(201,168,76,0.2)", minWidth: "120px" }}>
                   <div className="font-bold text-[13px] leading-snug mb-0.5"
@@ -409,7 +409,7 @@ in UAE                  </span>
                   <div className="text-[9px] tracking-[0.1em] uppercase" style={{ color: "rgba(255,255,255,0.35)" }}>Crystal Clear Film</div>
                 </div>
 
-                {/* Floating — Residue Free */}
+                {/* Floating - Residue Free */}
                 <div className="absolute -bottom-5 -left-5 rounded-2xl px-5 py-4 border text-center"
                   style={{ background: "#0A0A0A", border: "1px solid rgba(201,168,76,0.2)", minWidth: "120px" }}>
                   <div className="font-bold text-[13px] leading-snug mb-0.5"
@@ -440,7 +440,7 @@ in UAE                  </span>
               </h2>
               <p className="max-w-xl mx-auto text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
                 From marble countertops and polished stone floors to glass partitions, lift interiors,
-                aluminium profiles, and high-gloss wooden joinery — we supply and install the right
+                aluminium profiles, and high-gloss wooden joinery - we supply and install the right
                 protection film for every surface type.
               </p>
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
@@ -625,7 +625,7 @@ in UAE                  </span>
               </span>
               <h2 className="font-bold leading-snug mb-4"
                 style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: "#fff" }}>
-                FAQs — Surface Protection Films{" "}
+                FAQs - Surface Protection Films{" "}
                 <span style={{ background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   Dubai &amp; Sharjah
                 </span>

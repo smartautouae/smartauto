@@ -332,7 +332,7 @@ export default function ContactPage() {
               </h2>
               <p className="max-w-xl mx-auto text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
                 Walk in, call ahead, or book a free on-site consultation.
-                Hours vary per branch — check below.
+                Hours vary per branch - check below.
               </p>
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
             </div>
