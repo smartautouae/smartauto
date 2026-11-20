@@ -12,7 +12,7 @@ import Footer from '@/components/Footer'
 const gold     = "#C9A84C";
 const goldGrad = "linear-gradient(135deg,#C9A84C,#E8C96A)";
 const WA_MSG   = encodeURIComponent("Hi, I'm interested in Anti-Shatter Safety Window Film for my property. Can you provide a quote?");
-const WA_LINK  = `https://wa.me/971547011800?text=${WA_MSG}`;
+const WA_LINK  = `https://wa.me/971567269666?text=${WA_MSG}`;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -408,10 +408,10 @@ function CTABar() {
         </svg>
         Get a Free Quote on WhatsApp
       </a>
-      <a href="tel:+971547011800"
+      <a href="tel:+971567269666"
         className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-sm tracking-wide no-underline transition-all hover:scale-105 active:scale-95"
         style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.3)", color: gold }}>
-        <Phone size={15} /> Call +971 54 701 1800
+        <Phone size={15} /> Call +971 56 726 9666
       </a>
     </div>
   );
