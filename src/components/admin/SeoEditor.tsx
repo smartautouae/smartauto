@@ -16,7 +16,7 @@ const SCHEMA_TEMPLATES: Record<string, (route: string) => Record<string, unknown
     '@type': 'AutoRepair',
     name: 'Smart Auto UAE',
     url: `https://www.smartautouae.ae${route}`,
-    telephone: '+971547011800',
+    telephone: '+971567269666',
     address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
     priceRange: '$$',
   }),

@@ -266,7 +266,7 @@ export default function Navbar() {
 
         {/* ── CTA ── */}
         <motion.a
-          href="tel:+971547011800"
+          href="tel:+971567269666"
           className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-black no-underline"
           style={{
             background: "linear-gradient(135deg,#C9A84C,#E8C96A)",
@@ -413,7 +413,7 @@ export default function Navbar() {
 
               {/* Mobile CTA */}
               <a
-                href="tel:+971547011800"
+                href="tel:+971567269666"
                 className="mt-4 flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-black no-underline"
                 style={{ background: "linear-gradient(135deg,#C9A84C,#E8C96A)" }}>
                 <Phone size={14} /> Call Now

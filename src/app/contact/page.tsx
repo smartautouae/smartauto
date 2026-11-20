@@ -33,11 +33,11 @@ const branches = [
     id: "motorcity",
     name: "MotorCity",
     city: "Dubai",
-    address: "MotorCity, Dubai, UAE",
-    phone: "+971 54 701 1800",
+    address: "First Avenue Mall, Basement Pink Parking, Tourin Boulevard Road, Motor City, Dubai",
+    phone: "+971 56 726 9666",
     hours: "11:00 AM – 9:00 PM",       // ← updated
-    mapsUrl: "https://maps.app.goo.gl/S1GYhMkPCPnLJyQYA",
-    embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.63049266578!2d55.24183177553462!3d25.046610937783374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6f43dbff2cc7%3A0x73ad529a52d1477d!2sSmart%20Auto%20Motorcity!5e0!3m2!1sen!2sae!4v1773157307773!5m2!1sen!2sae",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Smart+Auto+Motorcity+First+Avenue+Mall+Dubai",
+    embedUrl: "https://maps.google.com/maps?q=Smart+Auto+Motorcity+First+Avenue+Mall+Motor+City+Dubai&output=embed",
     color: "#60a5fa",
     colorBg: "rgba(96,165,250,0.06)",
     colorBdr: "rgba(96,165,250,0.2)",
@@ -47,8 +47,8 @@ const branches = [
     id: "alquoz",
     name: "Al Quoz",
     city: "Dubai",
-    address: "Al Quoz, Dubai, UAE",
-    phone: "+971 54 701 1800",
+    address: "D16, Warehouse 6, behind Jotun, Al Quoz, Dubai, UAE",
+    phone: "+971 56 726 9666",
     hours: "11:00 AM – 9:30 PM",       // ← updated
     mapsUrl: "https://maps.app.goo.gl/nxeHGMRVwp7G1o8u5",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.7793751533354!2d55.2221028755363!3d25.10932863525395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6bed89a4b123%3A0x9a47cac14e6217de!2sSmart%20Auto%20Accessories%20Fitting%20LLC!5e0!3m2!1sen!2sae!4v1773157404150!5m2!1sen!2sae",
@@ -91,9 +91,9 @@ const contactChannels = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "+971 54 701 1800",
+    value: "+971 56 726 9666",
     desc: "Chat with us instantly - fastest response",
-    href: "https://wa.me/971547011800",
+    href: "https://wa.me/971567269666",
     cta: "Message on WhatsApp",
     color: "#4ade80",
     colorBg: "rgba(74,222,128,0.06)",
@@ -102,9 +102,9 @@ const contactChannels = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+971 54 701 1800",
+    value: "+971 56 726 9666",
     desc: "Call us directly - any day 11AM–9PM",
-    href: "tel:+971547011800",
+    href: "tel:+971567269666",
     cta: "Call Now",
     color: "#60a5fa",
     colorBg: "rgba(96,165,250,0.06)",
@@ -218,15 +218,15 @@ export default function ContactPage() {
 
               {/* Quick contact pills */}
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-black no-underline"
                   style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}>
                   <MessageCircle size={14} /> WhatsApp Us
                 </a>
-                <a href="tel:+971547011800"
+                <a href="tel:+971567269666"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm no-underline border"
                   style={{ borderColor: "rgba(201,168,76,0.3)", color: gold, background: "rgba(201,168,76,0.04)" }}>
-                  <Phone size={14} /> +971 54 701 1800
+                  <Phone size={14} /> +971 56 726 9666
                 </a>
                 <a href="mailto:info@smartautouae.com"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm no-underline border"
@@ -420,7 +420,7 @@ export default function ContactPage() {
                         style={{ background: goldGrad }}>
                         <Navigation size={13} /> Get Directions
                       </a>
-                      <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
+                      <a href={`https://wa.me/${branch.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm no-underline border flex-1 justify-center"
                         style={{ borderColor: "rgba(201,168,76,0.3)", color: gold, background: "rgba(201,168,76,0.04)" }}>
                         <MessageCircle size={13} /> WhatsApp
@@ -453,7 +453,7 @@ export default function ContactPage() {
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                   Fill in the form and our team will get back to you within a few hours -
                   or contact us directly on{" "}
-                  <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
+                  <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                     className="no-underline font-semibold" style={{ color: gold }}>
                     WhatsApp
                   </a>{" "}

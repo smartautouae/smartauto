@@ -131,16 +131,16 @@ const brands = ["TotalGard", "STEK", "Global USA"];
 const branches = [
   {
     city: "MotorCity Branch",
-    address: "Detroit Line, Uptown Buildings Foxhill Parking 5, Spinneys Exit, Behind KFC - Dubai, UAE",
-    mapHref: "https://maps.app.goo.gl/smd7UDESbcqYXq4h7",
-    phone: "+971 54 701 1800",
+    address: "First Avenue Mall, Basement Pink Parking, Tourin Boulevard Road, Motor City, Dubai",
+    mapHref: "https://www.google.com/maps/search/?api=1&query=Smart+Auto+Motorcity+First+Avenue+Mall+Dubai",
+    phone: "+971 56 726 9666",
     hours: "11:00 AM – 9:00 PM",
   },
   {
     city: "Al Quoz Branch",
     address: "D16 Road, Al Quoz 4, Warehouse No. 6 Behind JOTUN Warehouse - Dubai, UAE",
     mapHref: "https://maps.app.goo.gl/iTvk9uV3U27XbzUd7",
-    phone: "+971 54 701 1800",
+    phone: "+971 56 726 9666",
     hours: "11:00 AM – 9:30 PM",
   },
   {
@@ -161,7 +161,7 @@ const branches = [
 
 
 const contactItems = [
-  { icon: Phone,     label: "Phone / WhatsApp", value: "+971 54 701 1800",     href: "tel:+971547011800" },
+  { icon: Phone,     label: "Phone / WhatsApp", value: "+971 56 726 9666",     href: "tel:+971567269666" },
   { icon: Phone,     label: "Phone 2",          value: "+971 55 782 3731",     href: "tel:+971557823731" },
   { icon: Mail,      label: "Email",            value: "info@smartautouae.com", href: "mailto:info@smartautouae.com" },
   { icon: MapPin,    label: "Branches",         value: "4 Locations - Dubai & Sharjah", href: "#branches" },
@@ -725,7 +725,7 @@ export default function Home() {
           <motion.div className="flex items-center justify-center gap-4 flex-wrap mb-16"
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
             <GoldBtn href="#services">Explore Services <ArrowRight size={15} /></GoldBtn>
-            <OutlineBtn href="https://wa.me/971547011800">
+            <OutlineBtn href="https://wa.me/971567269666">
               <Phone size={14} /> WhatsApp Us
             </OutlineBtn>
           </motion.div>
@@ -846,7 +846,7 @@ export default function Home() {
               </div>
               <div className="flex gap-3 flex-wrap">
                 <GoldBtn href="/contact">Get a Free Quote <ArrowRight size={16} /></GoldBtn>
-                <OutlineBtn href="https://wa.me/971547011800"><Phone size={15} /> WhatsApp</OutlineBtn>
+                <OutlineBtn href="https://wa.me/971567269666"><Phone size={15} /> WhatsApp</OutlineBtn>
               </div>
             </motion.div>
 
@@ -1077,8 +1077,8 @@ export default function Home() {
 <StatusBadge size="md" hours="10:00 AM – 10:00 PM" />
             </div>
             <div className="flex gap-4 justify-center flex-wrap relative z-10">
-              <GoldBtn href="https://wa.me/971547011800">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>
-              <OutlineBtn href="tel:+971547011800"><Phone size={16} /> +971 54 701 1800</OutlineBtn>
+              <GoldBtn href="https://wa.me/971567269666">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>
+              <OutlineBtn href="tel:+971567269666"><Phone size={16} /> +971 56 726 9666</OutlineBtn>
             </div>
           </motion.div>
         </div>

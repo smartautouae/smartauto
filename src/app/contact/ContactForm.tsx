@@ -172,7 +172,7 @@ export default function ContactForm() {
 
         <p className="text-center text-[11px]" style={{ color: "rgba(255,255,255,0.2)" }}>
           Or contact us directly on{" "}
-          <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
             className="no-underline" style={{ color: "rgba(201,168,76,0.6)" }}>
             WhatsApp
           </a>{" "}
