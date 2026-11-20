@@ -36,7 +36,7 @@ const branches = [
     city: "Dubai",
     tag: "Main Branch",
     address: "MotorCity, Dubai, UAE",
-    phone: "+971 56 726 9666",
+    phone: "+971 54 701 1800",
     hours: "11:00 AM – 9:00 PM · Every Day",
     mapsUrl: "https://maps.google.com/?q=Smart+Auto+UAE+MotorCity+Dubai",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.123!2d55.2376!3d25.0340!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zSmartAutoUAE!5e0!3m2!1sen!2sae!4v1234567890",
@@ -55,7 +55,7 @@ const branches = [
     city: "Dubai",
     tag: "Dubai",
     address: "Al Quoz, Dubai, UAE",
-    phone: "+971 56 726 9666",
+    phone: "+971 54 701 1800",
     hours: "11:00 AM – 9:30 PM · Every Day",
     mapsUrl: "https://maps.google.com/?q=Smart+Auto+UAE+Al+Quoz+Dubai",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.123!2d55.2376!3d25.0340",
@@ -379,7 +379,7 @@ export default function BranchesPage() {
                       style={{ background: goldGrad, boxShadow: "0 4px 16px rgba(201,168,76,0.25)" }}>
                       <Navigation size={13} /> Get Directions
                     </a>
-                    <a href="https://wa.me/971524403677" target="_blank" rel="noopener noreferrer"
+                    <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm no-underline border"
                       style={{ borderColor: "rgba(201,168,76,0.3)", color: gold, background: "rgba(201,168,76,0.04)" }}>
                       <MessageCircle size={13} /> WhatsApp
@@ -451,15 +451,15 @@ export default function BranchesPage() {
                   Or contact us on WhatsApp for an instant response.
                 </p>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <a href="https://wa.me/971524403677" target="_blank" rel="noopener noreferrer"
+                  <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm text-black no-underline"
                     style={{ background: goldGrad, boxShadow: "0 4px 24px rgba(201,168,76,0.35)" }}>
                     <MessageCircle size={15} /> WhatsApp Us <ArrowRight size={15} />
                   </a>
-                  <a href="tel:+971524403677"
+                  <a href="tel:+971547011800"
                     className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm no-underline border"
                     style={{ borderColor: "rgba(201,168,76,0.35)", color: gold, background: "rgba(201,168,76,0.04)" }}>
-                    <Phone size={15} /> +971 56 726 9666
+                    <Phone size={15} /> +971 54 701 1800
                   </a>
                 </div>
               </div>

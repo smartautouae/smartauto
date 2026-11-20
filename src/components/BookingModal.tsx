@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { MapPin, X, ChevronDown } from "lucide-react";
+import { submitLeadToWhatsApp } from "@/lib/leadToWhatsApp";
 
 // ── TYPES ──────────────────────────────────────────────────────────────────
 
@@ -145,33 +146,31 @@ export default function BookingModal({ branch, serviceName, onClose }: Props) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!form.name.trim() || !form.phone.trim()) return;
+
     const carTypeLabel =
       form.carType === "Others" && form.carTypeOther
         ? form.carTypeOther
         : form.carType;
 
-    const text = [
-      `Hi Smart Auto UAE (${branch.name}),`,
-      ``,
-      `*Service:* ${serviceName}`,
-      `*Branch:* ${branch.name}, ${branch.area}`,
-      ``,
-      `*Name:* ${form.name}`,
-      `*Phone:* ${form.phone}`,
-      `*Car Brand:* ${form.carBrand}`,
-      `*Car Model:* ${form.carModel}`,
-      `*Car Type:* ${carTypeLabel}`,
-      form.message ? `*Notes:* ${form.message}` : "",
-      ``,
-      `Please confirm my booking. Thank you!`,
-    ]
-      .filter((l) => l !== null)
-      .join("\n");
+    const branchLabel = `${branch.name}, ${branch.area}`;
 
-    window.open(
-      `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(text)}`,
-      "_blank"
-    );
+    submitLeadToWhatsApp({
+      formName: "booking_modal",
+      service: serviceName,
+      branch: branchLabel,
+      fields: {
+        "Service": serviceName,
+        "Branch": branchLabel,
+        "Name": form.name,
+        "Phone": form.phone,
+        "Car Brand": form.carBrand,
+        "Car Model": form.carModel,
+        "Car Type": carTypeLabel,
+        "Notes": form.message,
+      },
+      source: "smartautouae.ae",
+    });
     setSubmitted(true);
   };
 

@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { buildMetadata } from "@/lib/metadata";
+import ContactForm from "./ContactForm";
 
 // ── SEO METADATA ───────────────────────────────────────────────────────────
 
@@ -33,7 +34,7 @@ const branches = [
     name: "MotorCity",
     city: "Dubai",
     address: "MotorCity, Dubai, UAE",
-    phone: "+971 56 726 9666",
+    phone: "+971 54 701 1800",
     hours: "11:00 AM – 9:00 PM",       // ← updated
     mapsUrl: "https://maps.app.goo.gl/S1GYhMkPCPnLJyQYA",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.63049266578!2d55.24183177553462!3d25.046610937783374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6f43dbff2cc7%3A0x73ad529a52d1477d!2sSmart%20Auto%20Motorcity!5e0!3m2!1sen!2sae!4v1773157307773!5m2!1sen!2sae",
@@ -47,7 +48,7 @@ const branches = [
     name: "Al Quoz",
     city: "Dubai",
     address: "Al Quoz, Dubai, UAE",
-    phone: "+971 56 726 9666",
+    phone: "+971 54 701 1800",
     hours: "11:00 AM – 9:30 PM",       // ← updated
     mapsUrl: "https://maps.app.goo.gl/nxeHGMRVwp7G1o8u5",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.7793751533354!2d55.2221028755363!3d25.10932863525395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6bed89a4b123%3A0x9a47cac14e6217de!2sSmart%20Auto%20Accessories%20Fitting%20LLC!5e0!3m2!1sen!2sae!4v1773157404150!5m2!1sen!2sae",
@@ -90,9 +91,9 @@ const contactChannels = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "+971 52 440 3677",
+    value: "+971 54 701 1800",
     desc: "Chat with us instantly - fastest response",
-    href: "https://wa.me/971524403677",
+    href: "https://wa.me/971547011800",
     cta: "Message on WhatsApp",
     color: "#4ade80",
     colorBg: "rgba(74,222,128,0.06)",
@@ -101,9 +102,9 @@ const contactChannels = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+971 52 440 3677",
+    value: "+971 54 701 1800",
     desc: "Call us directly - any day 11AM–9PM",
-    href: "tel:+971524403677",
+    href: "tel:+971547011800",
     cta: "Call Now",
     color: "#60a5fa",
     colorBg: "rgba(96,165,250,0.06)",
@@ -217,15 +218,15 @@ export default function ContactPage() {
 
               {/* Quick contact pills */}
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-black no-underline"
                   style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}>
                   <MessageCircle size={14} /> WhatsApp Us
                 </a>
-                <a href="tel:+971567269666"
+                <a href="tel:+971547011800"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm no-underline border"
                   style={{ borderColor: "rgba(201,168,76,0.3)", color: gold, background: "rgba(201,168,76,0.04)" }}>
-                  <Phone size={14} /> +971 56 726 9666
+                  <Phone size={14} /> +971 54 701 1800
                 </a>
                 <a href="mailto:info@smartautouae.com"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm no-underline border"
@@ -419,7 +420,7 @@ export default function ContactPage() {
                         style={{ background: goldGrad }}>
                         <Navigation size={13} /> Get Directions
                       </a>
-                      <a href="https://wa.me/971524403677" target="_blank" rel="noopener noreferrer"
+                      <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm no-underline border flex-1 justify-center"
                         style={{ borderColor: "rgba(201,168,76,0.3)", color: gold, background: "rgba(201,168,76,0.04)" }}>
                         <MessageCircle size={13} /> WhatsApp
@@ -452,7 +453,7 @@ export default function ContactPage() {
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                   Fill in the form and our team will get back to you within a few hours -
                   or contact us directly on{" "}
-                  <a href="https://wa.me/971524403677" target="_blank" rel="noopener noreferrer"
+                  <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
                     className="no-underline font-semibold" style={{ color: gold }}>
                     WhatsApp
                   </a>{" "}
@@ -493,133 +494,7 @@ export default function ContactPage() {
               </div>
 
               {/* Right - form */}
-              <div className="rounded-2xl border p-8"
-                style={{ border: `1px solid ${cardBdr}`, background: cardBg }}>
-                <form
-                  action="https://formspree.io/f/YOUR_FORM_ID"
-                  method="POST"
-                  className="flex flex-col gap-5">
-
-                  {/* Name + Phone row */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[12px] font-semibold"
-                        style={{ color: "rgba(255,255,255,0.5)" }}>
-                        Full Name <span style={{ color: gold }}>*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="name"
-                        required
-                        placeholder="Your name"
-                        className="w-full rounded-xl px-4 py-3 text-[13px] outline-none transition-all duration-200 focus:border-[rgba(201,168,76,0.5)] placeholder:text-[rgba(255,255,255,0.18)]"
-                        style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#fff" }}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[12px] font-semibold"
-                        style={{ color: "rgba(255,255,255,0.5)" }}>
-                        Phone / WhatsApp <span style={{ color: gold }}>*</span>
-                      </label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        required
-                        placeholder="+971 5X XXX XXXX"
-                        className="w-full rounded-xl px-4 py-3 text-[13px] outline-none transition-all duration-200 focus:border-[rgba(201,168,76,0.5)] placeholder:text-[rgba(255,255,255,0.18)]"
-                        style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#fff" }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[12px] font-semibold"
-                      style={{ color: "rgba(255,255,255,0.5)" }}>
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="your@email.com"
-                      className="w-full rounded-xl px-4 py-3 text-[13px] outline-none transition-all duration-200 focus:border-[rgba(201,168,76,0.5)] placeholder:text-[rgba(255,255,255,0.18)]"
-                      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#fff" }}
-                    />
-                  </div>
-
-                  {/* Service dropdown */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[12px] font-semibold"
-                      style={{ color: "rgba(255,255,255,0.5)" }}>
-                      Service Required <span style={{ color: gold }}>*</span>
-                    </label>
-                    <select
-                      name="service"
-                      required
-                      defaultValue=""
-                      className="w-full rounded-xl px-4 py-3 text-[13px] outline-none transition-all duration-200"
-                      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)", appearance: "none" }}>
-                      <option value="" disabled style={{ background: "#111" }}>Select a service…</option>
-                      {services.map((s) => (
-                        <option key={s} value={s} style={{ background: "#111", color: "#fff" }}>{s}</option>
-                      ))}
-                      <option value="Other" style={{ background: "#111", color: "#fff" }}>Other / Not Sure</option>
-                    </select>
-                  </div>
-
-                  {/* Location dropdown */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[12px] font-semibold"
-                      style={{ color: "rgba(255,255,255,0.5)" }}>
-                      Nearest Branch / Location
-                    </label>
-                    <select
-                      name="branch"
-                      defaultValue=""
-                      className="w-full rounded-xl px-4 py-3 text-[13px] outline-none"
-                      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)", appearance: "none" }}>
-                      <option value="" style={{ background: "#111" }}>Select a branch…</option>
-                      <option value="MotorCity" style={{ background: "#111", color: "#fff" }}>MotorCity, Dubai · 11AM–9PM</option>
-                      <option value="Al Quoz" style={{ background: "#111", color: "#fff" }}>Al Quoz, Dubai · 11AM–9:30PM</option>
-                      <option value="Mirdif" style={{ background: "#111", color: "#fff" }}>Mirdif · Uptown Mall, Dubai · 11AM–10PM</option>
-                      <option value="Sharjah" style={{ background: "#111", color: "#fff" }}>Central Mall, Sharjah · 10AM–10PM</option>
-                      <option value="On-Site Visit" style={{ background: "#111", color: "#fff" }}>On-Site Visit (Villa / Commercial)</option>
-                    </select>
-                  </div>
-
-                  {/* Message */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[12px] font-semibold"
-                      style={{ color: "rgba(255,255,255,0.5)" }}>
-                      Message / Additional Details
-                    </label>
-                    <textarea
-                      name="message"
-                      rows={4}
-                      placeholder="Tell us about your project - number of windows, car model, property type, etc."
-                      className="w-full rounded-xl px-4 py-3 text-[13px] outline-none resize-none transition-all duration-200 focus:border-[rgba(201,168,76,0.5)] placeholder:text-[rgba(255,255,255,0.18)]"
-                      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#fff" }}
-                    />
-                  </div>
-
-                  {/* Submit */}
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-[14px] text-black cursor-pointer transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5"
-                    style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.3)", border: "none" }}>
-                    Send Enquiry <ArrowRight size={15} />
-                  </button>
-
-                  <p className="text-center text-[11px]" style={{ color: "rgba(255,255,255,0.2)" }}>
-                    Or contact us directly on{" "}
-                    <a href="https://wa.me/971524403677" target="_blank" rel="noopener noreferrer"
-                      className="no-underline" style={{ color: "rgba(201,168,76,0.6)" }}>
-                      WhatsApp
-                    </a>{" "}
-                    for an instant response.
-                  </p>
-                </form>
-              </div>
+              <ContactForm />
             </div>
           </div>
         </section>

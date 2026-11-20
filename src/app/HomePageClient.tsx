@@ -12,6 +12,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { galleryItems } from "@/components/GalleryGrid";
+import { submitLeadToWhatsApp } from "@/lib/leadToWhatsApp";
 
 // ── DATA ───────────────────────────────────────────────────────────────────
 
@@ -132,14 +133,14 @@ const branches = [
     city: "MotorCity Branch",
     address: "Detroit Line, Uptown Buildings Foxhill Parking 5, Spinneys Exit, Behind KFC - Dubai, UAE",
     mapHref: "https://maps.app.goo.gl/smd7UDESbcqYXq4h7",
-    phone: "+971 56 726 9666",
+    phone: "+971 54 701 1800",
     hours: "11:00 AM – 9:00 PM",
   },
   {
     city: "Al Quoz Branch",
     address: "D16 Road, Al Quoz 4, Warehouse No. 6 Behind JOTUN Warehouse - Dubai, UAE",
     mapHref: "https://maps.app.goo.gl/iTvk9uV3U27XbzUd7",
-    phone: "+971 56 726 9666",
+    phone: "+971 54 701 1800",
     hours: "11:00 AM – 9:30 PM",
   },
   {
@@ -160,7 +161,7 @@ const branches = [
 
 
 const contactItems = [
-  { icon: Phone,     label: "Phone / WhatsApp", value: "+971 56 726 9666",     href: "tel:+971524403677" },
+  { icon: Phone,     label: "Phone / WhatsApp", value: "+971 54 701 1800",     href: "tel:+971547011800" },
   { icon: Phone,     label: "Phone 2",          value: "+971 55 782 3731",     href: "tel:+971557823731" },
   { icon: Mail,      label: "Email",            value: "info@smartautouae.com", href: "mailto:info@smartautouae.com" },
   { icon: MapPin,    label: "Branches",         value: "4 Locations - Dubai & Sharjah", href: "#branches" },
@@ -601,6 +602,35 @@ export default function Home() {
   const ctaInView = useInView(ctaRef,          { once: true, margin: "-80px" });
   const cInView   = useInView(contactRef,      { once: true, margin: "-80px" });
 
+  const [quoteFormError, setQuoteFormError] = useState("");
+
+  const handleQuoteSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    if (!name || !phone) {
+      setQuoteFormError("Please fill in your name and phone number.");
+      return;
+    }
+    setQuoteFormError("");
+    submitLeadToWhatsApp({
+      formName: "home_quote",
+      service: String(data.get("service") || ""),
+      branch: String(data.get("branch") || ""),
+      fields: {
+        "Name": name,
+        "Phone": phone,
+        "Email": String(data.get("email") || ""),
+        "Car Model": String(data.get("carModel") || ""),
+        "Branch": String(data.get("branch") || ""),
+        "Service": String(data.get("service") || ""),
+        "Message": String(data.get("message") || ""),
+      },
+      source: "smartautouae.ae",
+    });
+  };
+
   return (
     <main>
       <Navbar />
@@ -695,7 +725,7 @@ export default function Home() {
           <motion.div className="flex items-center justify-center gap-4 flex-wrap mb-16"
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
             <GoldBtn href="#services">Explore Services <ArrowRight size={15} /></GoldBtn>
-            <OutlineBtn href="https://wa.me/971524403677">
+            <OutlineBtn href="https://wa.me/971547011800">
               <Phone size={14} /> WhatsApp Us
             </OutlineBtn>
           </motion.div>
@@ -816,7 +846,7 @@ export default function Home() {
               </div>
               <div className="flex gap-3 flex-wrap">
                 <GoldBtn href="/contact">Get a Free Quote <ArrowRight size={16} /></GoldBtn>
-                <OutlineBtn href="https://wa.me/971524403677"><Phone size={15} /> WhatsApp</OutlineBtn>
+                <OutlineBtn href="https://wa.me/971547011800"><Phone size={15} /> WhatsApp</OutlineBtn>
               </div>
             </motion.div>
 
@@ -1047,8 +1077,8 @@ export default function Home() {
 <StatusBadge size="md" hours="10:00 AM – 10:00 PM" />
             </div>
             <div className="flex gap-4 justify-center flex-wrap relative z-10">
-              <GoldBtn href="https://wa.me/971524403677">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>
-              <OutlineBtn href="tel:+971524403677"><Phone size={16} /> +971 56 726 9666</OutlineBtn>
+              <GoldBtn href="https://wa.me/971547011800">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>
+              <OutlineBtn href="tel:+971547011800"><Phone size={16} /> +971 54 701 1800</OutlineBtn>
             </div>
           </motion.div>
         </div>
@@ -1088,30 +1118,33 @@ export default function Home() {
 
             <motion.form
               className="rounded-2xl border border-white/8 bg-white/[0.03] backdrop-blur-xl p-10"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleQuoteSubmit}
               variants={fadeRight} initial="hidden" animate={cInView ? "show" : "hidden"}>
               <div className="grid grid-cols-2 gap-4 mb-5">
-                {["Full Name", "Phone Number"].map((f) => (
-                  <div key={f}>
-                    <label className="block text-[10px] uppercase tracking-[0.12em] text-white/35 mb-2">{f}</label>
-                    <input type="text" placeholder={f}
+                {[
+                  { label: "Full Name", name: "name" },
+                  { label: "Phone Number", name: "phone" },
+                ].map((f) => (
+                  <div key={f.name}>
+                    <label className="block text-[10px] uppercase tracking-[0.12em] text-white/35 mb-2">{f.label}</label>
+                    <input type="text" name={f.name} placeholder={f.label}
                       className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 outline-none focus:border-gold/45 focus:bg-gold/[0.03] transition-all duration-300" />
                   </div>
                 ))}
               </div>
               {[
-                { label: "Email Address",  type: "email", placeholder: "your@email.com" },
-                { label: "Your Car Model", type: "text",  placeholder: "e.g. Toyota Camry 2024" },
+                { label: "Email Address",  name: "email",     type: "email", placeholder: "your@email.com" },
+                { label: "Your Car Model", name: "carModel",  type: "text",  placeholder: "e.g. Toyota Camry 2024" },
               ].map((f) => (
                 <div key={f.label} className="mb-5">
                   <label className="block text-[10px] uppercase tracking-[0.12em] text-white/35 mb-2">{f.label}</label>
-                  <input type={f.type} placeholder={f.placeholder}
+                  <input type={f.type} name={f.name} placeholder={f.placeholder}
                     className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 outline-none focus:border-gold/45 focus:bg-gold/[0.03] transition-all duration-300" />
                 </div>
               ))}
               <div className="mb-5">
                 <label className="block text-[10px] uppercase tracking-[0.12em] text-white/35 mb-2">Preferred Branch</label>
-                <select className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold/45 transition-all duration-300" style={{ colorScheme: "dark" }}>
+                <select name="branch" className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold/45 transition-all duration-300" style={{ colorScheme: "dark" }}>
                   <option value="">Select Branch</option>
                   <option>MotorCity - Dubai</option>
                   <option>Al Quoz - Dubai</option>
@@ -1121,19 +1154,27 @@ export default function Home() {
               </div>
               <div className="mb-5">
                 <label className="block text-[10px] uppercase tracking-[0.12em] text-white/35 mb-2">Service Needed</label>
-                <select className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold/45 transition-all duration-300" style={{ colorScheme: "dark" }}>
+                <select name="service" className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold/45 transition-all duration-300" style={{ colorScheme: "dark" }}>
                   <option value="">Select a Service</option>
                   {services.map((s) => <option key={s.title}>{s.title}</option>)}
                 </select>
               </div>
               <div className="mb-6">
                 <label className="block text-[10px] uppercase tracking-[0.12em] text-white/35 mb-2">Message</label>
-                <textarea rows={4} placeholder="Tell us more about your requirements..."
+                <textarea rows={4} name="message" placeholder="Tell us more about your requirements..."
                   className="w-full bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 outline-none focus:border-gold/45 focus:bg-gold/[0.03] transition-all duration-300 resize-none" />
               </div>
-              <GoldBtn href="#" className="w-full !flex">
+              {quoteFormError && (
+                <p className="text-[12px] mb-4" style={{ color: "#f87171" }}>{quoteFormError}</p>
+              )}
+              <motion.button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm tracking-wide text-black no-underline w-full !flex"
+                style={{ background: "linear-gradient(135deg,#C9A84C,#E8C96A)", boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}
+                whileHover={{ scale: 1.05, boxShadow: "0 8px 30px rgba(201,168,76,0.5)" }}
+                whileTap={{ scale: 0.95 }}>
                 Send Message <ArrowRight size={16} />
-              </GoldBtn>
+              </motion.button>
             </motion.form>
           </div>
         </div>

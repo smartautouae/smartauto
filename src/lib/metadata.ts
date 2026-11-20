@@ -53,7 +53,7 @@ export async function getStructuredData(route: string): Promise<Record<string, u
       logo: `${SITE_URL}/images/logo.png`,
       image: `${SITE_URL}/og-image.jpg`,
       description: 'Premium car window tinting, PPF, ceramic coating, detailing and car wrapping in Dubai and Sharjah UAE.',
-      telephone: '+971567269666',
+      telephone: '+971547011800',
       email: 'info@smartautouae.com',
       address: {
         '@type': 'PostalAddress',

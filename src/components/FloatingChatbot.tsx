@@ -8,7 +8,7 @@ import { X, MessageCircle, Send, Phone, ChevronRight, Zap } from "lucide-react";
 
 const gold     = "#C9A84C";
 const goldGrad = "linear-gradient(135deg,#C9A84C,#E8C96A)";
-const WA_NUM   = "971567269666";
+const WA_NUM   = "971547011800";
 const waLink   = (msg: string) =>
   `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
 
@@ -564,14 +564,14 @@ useEffect(() => {
                           Book via WhatsApp
                         </a>
                         <a
-                          href="tel:+971567269666"
+                          href="tel:+971547011800"
                           className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[12.5px] font-semibold no-underline transition-all duration-200 hover:-translate-y-0.5"
                           style={{
                             background: "rgba(255,255,255,0.05)",
                             border: "1px solid rgba(255,255,255,0.1)",
                             color: "rgba(255,255,255,0.7)",
                           }}>
-                          <Phone size={13} /> Call +971 56 726 9666
+                          <Phone size={13} /> Call +971 54 701 1800
                         </a>
                       </div>
                     </motion.div>

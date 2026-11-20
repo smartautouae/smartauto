@@ -177,15 +177,15 @@ export default function GalleryPage() {
                   Open every day 11AM – 9PM across 4 branches in Dubai &amp; Sharjah.
                 </p>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <a href="https://wa.me/971524403677" target="_blank" rel="noopener noreferrer"
+                  <a href="https://wa.me/971547011800" target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm text-black no-underline"
                     style={{ background: "linear-gradient(135deg,#C9A84C,#E8C96A)", boxShadow: "0 4px 24px rgba(201,168,76,0.35)" }}>
                     <MessageCircle size={15} /> Book Free Consultation <ArrowRight size={15} />
                   </a>
-                  <a href="tel:+971524403677"
+                  <a href="tel:+971547011800"
                     className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm no-underline border"
                     style={{ borderColor: "rgba(201,168,76,0.35)", color: "#C9A84C", background: "rgba(201,168,76,0.04)" }}>
-                    <Phone size={15} /> +971 56 726 9666
+                    <Phone size={15} /> +971 54 701 1800
                   </a>
                 </div>
               </div>

@@ -71,7 +71,7 @@ function IconEmail() {
 
 const socialLinks = [
   { label: "Instagram", href: "https://instagram.com/smartautouae", Icon: IconInstagram },
-  { label: "WhatsApp",  href: "https://wa.me/971567269666",         Icon: IconWhatsApp },
+  { label: "WhatsApp",  href: "https://wa.me/971547011800",         Icon: IconWhatsApp },
   { label: "Facebook",  href: "#",                                  Icon: IconFacebook },
   { label: "Email",     href: "mailto:info@smartautouae.com",        Icon: IconEmail },
 ];
@@ -116,14 +116,14 @@ export default function Footer() {
             </div>
 
             <a
-              href="tel:+971567269666"
+              href="tel:+971547011800"
               className="inline-flex items-center gap-2 text-[13px] font-semibold px-5 py-2.5 rounded-full border no-underline transition-all duration-300"
               style={{
                 color: "#C9A84C",
                 borderColor: "rgba(201,168,76,0.3)",
                 background: "rgba(201,168,76,0.05)",
               }}>
-              <Phone size={14} /> +971 567 269 666
+              <Phone size={14} /> +971 54 701 1800
             </a>
           </div>
 
