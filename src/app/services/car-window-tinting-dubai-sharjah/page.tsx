@@ -582,7 +582,7 @@ export default function CarWindowTintingPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years serving car owners across Dubai and Sharjah and all over UAE, Smart Auto is the
+                  With 15+ years serving car owners across Dubai and Sharjah and all over UAE, Smart Auto is the
                   most trusted nano ceramic window tinting centre near you. We use only genuine TotalGard
                   and 3M films - delivering that signature dark-from-outside, clear-from-inside finish
                   our customers love, with full UAE RTA compliance guaranteed.

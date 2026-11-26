@@ -668,7 +668,7 @@ export default function CarWrappingPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years of experience and{" "}
+                  With 15+ years of experience and{" "}
                   <strong style={{ color: "rgba(255,255,255,0.75)" }}>100+ vinyl colours and finishes</strong>{" "}
                   available across our 4 Dubai and Sharjah branches, Smart Auto UAE delivers flawless vinyl
                   wrap installations with premium PVC films, precision panel removal, and heat-formed

@@ -15,8 +15,8 @@ import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/why-us', {
-    title: 'Why Choose Smart Auto UAE | 10+ Years · 4 Branches · Dubai',
-    description: 'Discover why Smart Auto UAE is Dubai\'s most trusted window tinting and PPF specialist. 3M certified, RTA compliant, 10+ years experience, 4 branches.',
+    title: 'Why Choose Smart Auto UAE | 15+ Years · 4 Branches · Dubai',
+    description: 'Discover why Smart Auto UAE is Dubai\'s most trusted window tinting and PPF specialist. 3M certified, RTA compliant, 15+ years experience, 4 branches.',
   })
 }
 
@@ -31,7 +31,7 @@ const cardBdr  = "rgba(255,255,255,0.06)";
 // ── DATA ───────────────────────────────────────────────────────────────────
 
 const stats = [
-  { value: "15+",  label: "Years Experience",   desc: "Over a decade of professional installations across Dubai & Sharjah" },
+  { value: "15+",  label: "Years Experience",   desc: "15+ years of professional installations across Dubai & Sharjah" },
   { value: "4",    label: "Branches",            desc: "MotorCity · Al Quoz · Mirdif · Sharjah - open every day" },
   { value: "600+", label: "5-Star Reviews",      desc: "Verified Google reviews from real customers across the UAE" },
   { value: "3",    label: "Authorised Brands",   desc: "3M USA · Global USA · Totalgard - UAE authorised applicator" },
@@ -48,8 +48,8 @@ const reasons = [
   {
     icon: Award,
     number: "02",
-    title: "Over 15 years of Professional Experience",
-    desc: "With more than 15 years of professional window film, smart film, surface protection, and PPF installation experience in the UAE market, our team has handled thousands of projects - from individual villa windows to full commercial building facades, construction fit-outs, and fleet vehicle tinting. Experience you can see in every installation.",
+    title: "15+ Years of Professional Experience",
+    desc: "With 15+ years of professional window film, smart film, surface protection, and PPF installation experience in the UAE market, our team has handled thousands of projects - from individual villa windows to full commercial building facades, construction fit-outs, and fleet vehicle tinting. Experience you can see in every installation.",
     highlight: "15+ Years · Thousands of Projects",
   },
   {
@@ -203,8 +203,7 @@ export default function WhyUsPage() {
                 style={{ color: "rgba(255,255,255,0.5)", fontSize: "clamp(0.95rem,1.3vw,1.1rem)" }}>
                 UAE authorised distributor and certified applicator of{" "}
                 <strong style={{ color: "rgba(255,255,255,0.8)" }}>3M USA, Global USA &amp; Totalgard</strong>.
-                Over{" "}
-                <strong style={{ color: "rgba(255,255,255,0.8)" }}>15 years</strong> of professional window film,
+                <strong style={{ color: "rgba(255,255,255,0.8)" }}>15+ years</strong> of professional window film,
                 smart film, surface protection, and PPF installation across{" "}
                 <strong style={{ color: "rgba(255,255,255,0.8)" }}>Dubai and Sharjah</strong>.
                 Trusted by thousands of homeowners, businesses, and fleet operators across the UAE.

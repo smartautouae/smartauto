@@ -898,7 +898,7 @@ export default function CarDetailingPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years of experience serving car owners across Dubai and Sharjah, Smart Auto
+                  With 15+ years of experience serving car owners across Dubai and Sharjah, Smart Auto
                   UAE delivers professional car detailing using{" "}
                   <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M, SIRIUS USA, and Polytop Germany</strong>{" "}
                   products. From a Silver interior refresh to our full Premium package with German compound

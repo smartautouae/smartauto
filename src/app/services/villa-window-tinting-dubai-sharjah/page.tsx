@@ -693,7 +693,7 @@ export default function VillaWindowTintingPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years of professional window film installation experience across Dubai and
+                  With 15+ years of professional window film installation experience across Dubai and
                   Sharjah, Smart Auto UAE installs only premium{" "}
                   <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M, Global USA, and Totalgard</strong>{" "}
                   films - ensuring maximum heat rejection, lasting UV protection, and flawless optical clarity

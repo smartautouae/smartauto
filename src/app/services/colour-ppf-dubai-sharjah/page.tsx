@@ -691,7 +691,7 @@ export default function ColourPpfPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years of PPF installation experience Dubai, Sharjah and across UAE, Smart Auto UAE
+                  With 15+ years of PPF installation experience Dubai, Sharjah and across UAE, Smart Auto UAE
                   delivers flawless colour PPF installations using premium films, precision cutting software,
                   and certified installers. Our{" "}
                   <strong style={{ color: "rgba(255,255,255,0.75)" }}>100+ colour options</strong>, combined

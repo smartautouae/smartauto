@@ -771,7 +771,7 @@ export default function NanoCeramicCoatingPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years of experience, Smart Auto UAE is the most trusted nano ceramic
+                  With 15+ years of experience, Smart Auto UAE is the most trusted nano ceramic
                   coating centre in Dubai and Sharjah. Our certified detailers use SIRIUS USA, GYEON,
                   JADE, and ONYX - applied with professional precision at all 4 branches, backed by
                   transparent package pricing and free annual service for every customer.

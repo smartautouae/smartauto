@@ -704,7 +704,7 @@ export default function CommercialWindowTintingPage() {
                   <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M USA, Global USA, and Totalgard</strong>{" "}
                   commercial window films, Smart Auto UAE delivers precision commercial installations
                   across offices, buildings, retail spaces, hotels, and schools throughout Dubai and Sharjah.
-                  Over 15 years of experience. Minimal disruption to your business operations.
+                  15+ years of experience. Minimal disruption to your business operations.
                   Full compliance with UAE building codes and safety standards.
                 </p>
                 <div className="flex flex-col gap-4 mb-9">

@@ -626,7 +626,7 @@ export default function PPFPage() {
                   </span>
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  With over 15 years of experience across Dubai and Sharjah, Smart Auto UAE is the most
+                  With 15+ years of experience across Dubai and Sharjah, Smart Auto UAE is the most
                   trusted destination for professional PPF installation near you. We carry 5 premium brands
                   including our own exclusive Smart Pro PPF - installed by certified technicians using
                   precision cut at all 4 locations.

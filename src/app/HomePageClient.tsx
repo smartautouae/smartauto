@@ -101,9 +101,9 @@ const services = [
 ];
 
 const whyFeatures = [
-  { icon: Award,    title: "Authorised Installers",    description: "Official installer for, TotalGard, 3M,  &  Global USA trusted by UAE car owners since 2011." },
+  { icon: Award,    title: "Authorised Installers",    description: "Official installer for, TotalGard, 3M,  &  Global USA trusted by UAE car owners for 15+ years." },
   { icon: Users,    title: "World-Class Products",     description: "Premium PPF, ceramic coatings & window films from globally certified brands - zero compromise on quality." },
-  { icon: Clock,    title: "15 Years of Expertise",   description: "30+ trained technicians, 50k Above trusted customers" },
+  { icon: Clock,    title: "15+ Years of Expertise",   description: "30+ trained technicians, 50k Above trusted customers" },
   { icon: ThumbsUp, title: "4 Branches - Always Near", description: "MotorCity, Al Quoz, Mirdif (Dubai) & Sharjah Central Mall - open every day 11AM to 9PM." },
 ];
 
@@ -697,7 +697,7 @@ export default function Home() {
             <strong className="text-white/75 font-medium">nano ceramic coating</strong>, car detailing, and car
             wrapping - serving car owners across{" "}
             <strong className="text-white/75 font-medium">MotorCity, Al Quoz, Mirdif</strong> and{" "}
-            <strong className="text-white/75 font-medium">Sharjah</strong> since 2011.
+            <strong className="text-white/75 font-medium">Sharjah</strong> for 15+ years.
           </motion.p>
 
           {/* Trust signals */}
@@ -824,7 +824,7 @@ export default function Home() {
               </h2>
               <p className="text-white/50 text-base leading-[1.8] mb-7">
                 Smart Auto has been the trusted Car Protection in UAE for thousands of vehicle
-                owners in Dubai, Sharjah and across the UAE since 2011. Whether you need the{" "}
+                owners in Dubai, Sharjah and across the UAE for 15+ years. Whether you need the{" "}
                 <strong className="text-white/70 font-medium">best PPF installer in Dubai</strong>,{" "}
                 professional <strong className="text-white/70 font-medium">ceramic coating for luxury cars</strong>, or
                 affordable <strong className="text-white/70 font-medium">window tinting</strong> - we deliver
