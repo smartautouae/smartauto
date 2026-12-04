@@ -541,7 +541,7 @@ useEffect(() => {
                         )}
                       </div>
                       <div className="pl-8 flex flex-col gap-2">
-                        <a
+                        <a data-track="book"
                           href={waLink(
                             msg.text.startsWith("Hi,")
                               ? msg.text

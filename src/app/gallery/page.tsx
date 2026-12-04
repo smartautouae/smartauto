@@ -177,7 +177,7 @@ export default function GalleryPage() {
                   Open every day 11AM – 9PM across 4 branches in Dubai &amp; Sharjah.
                 </p>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                  <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm text-black no-underline"
                     style={{ background: "linear-gradient(135deg,#C9A84C,#E8C96A)", boxShadow: "0 4px 24px rgba(201,168,76,0.35)" }}>
                     <MessageCircle size={15} /> Book Free Consultation <ArrowRight size={15} />

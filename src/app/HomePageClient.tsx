@@ -326,9 +326,10 @@ const SectionHeader = ({ eyebrow, title, highlight }: { eyebrow: string; title: 
   </div>
 );
 
-const GoldBtn = ({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) => (
+const GoldBtn = ({ href, children, className = "", track }: { href: string; children: React.ReactNode; className?: string; track?: "book" | "whatsapp" | "call" }) => (
   <motion.a
     href={href}
+    data-track={track}
     className={`inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm tracking-wide text-black no-underline ${className}`}
     style={{ background: "linear-gradient(135deg,#C9A84C,#E8C96A)", boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}
     whileHover={{ scale: 1.05, boxShadow: "0 8px 30px rgba(201,168,76,0.5)" }}
@@ -337,9 +338,10 @@ const GoldBtn = ({ href, children, className = "" }: { href: string; children: R
   </motion.a>
 );
 
-const OutlineBtn = ({ href, children }: { href: string; children: React.ReactNode }) => (
+const OutlineBtn = ({ href, children, track }: { href: string; children: React.ReactNode; track?: "book" | "whatsapp" | "call" }) => (
   <motion.a
     href={href}
+    data-track={track}
     className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm tracking-wide text-gold border border-gold/40 bg-gold/5 backdrop-blur-sm no-underline"
     whileHover={{ scale: 1.05, backgroundColor: "rgba(201,168,76,0.15)" }}
     whileTap={{ scale: 0.95 }}>
@@ -1077,7 +1079,7 @@ export default function Home() {
 <StatusBadge size="md" hours="10:00 AM – 10:00 PM" />
             </div>
             <div className="flex gap-4 justify-center flex-wrap relative z-10">
-              <GoldBtn href="https://wa.me/971567269666">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>
+              <GoldBtn href="https://wa.me/971567269666" track="book">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>
               <OutlineBtn href="tel:+971567269666"><Phone size={16} /> +971 56 726 9666</OutlineBtn>
             </div>
           </motion.div>

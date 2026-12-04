@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import ChatbotWrapper from "@/components/ChatbotWrapper";
+import ClickTracker from "@/components/ClickTracker";
 import { getSeoForRoute } from "@/lib/seo";
 
 const inter    = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -126,6 +127,7 @@ gtag('config', 'AW-877509719');`,
 
         {children}
         <ChatbotWrapper />
+        <ClickTracker />
       </body>
     </html>
   );
