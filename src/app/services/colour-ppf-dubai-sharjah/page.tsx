@@ -318,7 +318,7 @@ export default function ColourPpfPage() {
                 </div>
 
                 <div className="flex items-center gap-4 flex-wrap">
-                  <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                  <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm text-black no-underline"
                     style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}>
                     Get a Quote <ArrowRight size={15} />
@@ -715,7 +715,7 @@ export default function ColourPpfPage() {
                   ))}
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
-                  <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                  <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm text-black no-underline"
                     style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}>
                     Get a Quote <ArrowRight size={15} />
@@ -787,7 +787,7 @@ export default function ColourPpfPage() {
                   4 branches across Dubai &amp; Sharjah.
                 </p>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                  <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm text-black no-underline"
                     style={{ background: goldGrad, boxShadow: "0 4px 24px rgba(201,168,76,0.35)" }}>
                     Get a Quote on WhatsApp <ArrowRight size={15} />

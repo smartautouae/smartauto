@@ -479,7 +479,7 @@ export default function CarWindowTintingPage() {
                     </ul>
                   </div>
                   <div className="px-7 pb-7">
-                    <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                    <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-[13px] font-semibold no-underline transition-all duration-300 hover:gap-4"
                       style={{ background: "rgba(201,168,76,0.07)", border: "1px solid rgba(201,168,76,0.2)", color: gold }}>
                       Get a Quote <ArrowRight size={13} />

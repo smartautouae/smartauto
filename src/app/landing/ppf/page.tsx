@@ -292,7 +292,7 @@ function CTAButtons({ stacked = false }: { stacked?: boolean }) {
         stacked ? "flex-col sm:flex-row" : "flex-col sm:flex-row"
       } items-center gap-4 flex-wrap`}
     >
-      <a
+      <a data-track="book"
         href={WA_LINK}
         target="_blank"
         rel="noopener noreferrer"
@@ -347,7 +347,7 @@ function StickyOfferBar() {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <a
+          <a data-track="book"
             href={WA_LINK}
             target="_blank"
             rel="noopener noreferrer"
@@ -867,7 +867,7 @@ export default function PPFLandingPage() {
                   when you book your free slot today.
                 </div>
 
-                <a
+                <a data-track="book"
                   href={WA_LINK}
                   target="_blank"
                   rel="noopener noreferrer"

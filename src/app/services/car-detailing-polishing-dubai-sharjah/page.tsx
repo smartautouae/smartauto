@@ -684,7 +684,7 @@ export default function CarDetailingPage() {
                   </div>
 
                   <div className="px-6 pb-6">
-                    <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
+                    <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-[13px] font-bold no-underline transition-all duration-300 hover:gap-4"
                       style={
                         pkg.tier === "Premium"

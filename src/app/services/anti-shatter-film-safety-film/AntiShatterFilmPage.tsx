@@ -400,7 +400,7 @@ function InteractiveDemo() {
 function CTABar() {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap">
-      <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+      <a data-track="book" href={WA_LINK} target="_blank" rel="noopener noreferrer"
         className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-sm tracking-wide text-black no-underline transition-all hover:scale-105 active:scale-95"
         style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.35)" }}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
