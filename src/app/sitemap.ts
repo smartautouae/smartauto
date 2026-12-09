@@ -1,6 +1,8 @@
 // src/app/sitemap.ts
 import { MetadataRoute } from 'next'
-import { getPublishedPosts } from '@/lib/actions/blog'
+import { getPublishedPosts } from '@/lib/blog/public'
+
+export const revalidate = 300
 
 const BASE_URL = 'https://www.smartautouae.ae'
 

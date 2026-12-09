@@ -48,7 +48,7 @@ const services = [
     icon: Shield,
     title: "Paint Protection Film (PPF)",
     href: "/services/paint-protection-film-dubai-sharjah",
-    image: "images/ppf.webp",
+    image: "/images/ppf.webp",
     description:
       "Self-healing PPF in Dubai & Sharjah and across UAE - invisible TPU film that shields your car from scratches, stone chips, and UAE road hazards. TotalGard &  installer. 10-year warranty.",
     features: ["3M, TotalGard & Global USA ", "Self-healing clear PPF", "Gloss & matte PPF Dubai", "10-year warranty"],
@@ -65,7 +65,7 @@ const services = [
   {
     icon: Sparkles,
     title: "Car Detailing & Polishing",
-    href: "/services/car-detailing-polishing-dubai-sharjah/",
+    href: "/services/car-detailing-polishing-dubai-sharjah",
     image: "/images/detailing.webp",
     description:
       "Professional car detailing in Dubai & Sharjah and across UAE - interior deep clean, exterior polishing, car interior deep clean, engine bay wash, and odor elimination for a showroom-quality finish at all 4 branches.",
@@ -75,7 +75,7 @@ const services = [
     icon: Car,
     title: "Car Wrapping",
     href: "/services/car-wrapping-dubai-sharjah",
-    image: "images/car-wrapping.webp",
+    image: "/images/car-wrapping.webp",
     description:
       "Vinyl car wrapping in Dubai & Sharjah and across UAE - colour change car wrap, matte, gloss, satin, chrome wrap, and bespoke custom designs. Full & partial wraps with paint-safe removal guaranteed.",
     features: ["Colour change car wrap", "Matte & chrome wrap Dubai", "Full & partial vinyl wrap", "Paint-safe removal"],
@@ -84,7 +84,7 @@ const services = [
     icon: Zap,
     title: "Smart Film",
     href: "/services/switchable-smart-glass-film-dubai-sharjah",
-    image: "images/smart-film.webp",
+    image: "/images/smart-film.webp",
     description:
       "Electric smart film for offices, villas in Dubai & Sharjah and across UAE- switchable smart glass that switches from transparent to fully private at a touch. Energy efficient privacy glass UAE.",
     features: ["Instant on/off control", "Smart film for offices", "Smart film for villas"],
@@ -93,7 +93,7 @@ const services = [
     icon: Film,
     title: "Marble & Surface Protection Film",
     href: "/services/surface-protection-film-dubai-sharjah",
-    image: "images/marble-and-surface-protection.webp",
+    image: "/images/marble-and-surface-protection.webp",
     description:
       "Invisible marble protection film and surface protection film for Dubai & Sharjah and across UAE- guards stone, panels, door edges, and trims from chips, scratches, and daily wear. Crystal clear finish.",
     features: ["Marble protection film Dubai", "Stone protection film UAE", "Premium furniture protection", "Impact resistant · Easy removal"],

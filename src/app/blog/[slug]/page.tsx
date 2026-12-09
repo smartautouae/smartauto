@@ -1,185 +1,200 @@
-import { getPostBySlug } from '@/lib/actions/blog'
-import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { Tag, Calendar, ArrowLeft } from 'lucide-react'
-import BlogLayout from '@/components/blog/BlogLayout'
+import Image from 'next/image'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import {
+  getPublishedPostBySlug,
+  getPublishedPosts,
+  getAllPublishedSlugs,
+} from '@/lib/blog/public'
+import { sanitizePostBody } from '@/lib/blog/sanitize'
+import BlogPostCard from '@/components/blog/BlogPostCard'
 
-export const revalidate = 0
+export const revalidate = 300
+export const dynamicParams = true
+
+const SITE_URL = 'https://www.smartautouae.ae'
 
 type Props = { params: Promise<{ slug: string }> }
 
-// ── Metadata ─────────────────────────────────────────────────────────────────
+export async function generateStaticParams() {
+  const slugs = await getAllPublishedSlugs()
+  return slugs.map((slug) => ({ slug }))
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const post = await getPostBySlug(slug).catch(() => null)
+  const post = await getPublishedPostBySlug(slug)
   if (!post) return { title: 'Post Not Found' }
 
+  const canonical = `${SITE_URL}/blog/${post.slug}`
+  const description = post.meta_description ?? ''
+
   return {
-    title:       post.meta_title   || post.title,
-    description: post.meta_desc    || post.excerpt || '',
+    title: `${post.title} | Smart Auto UAE`,
+    description,
+    alternates: { canonical },
     openGraph: {
-      title:         post.meta_title  || post.title,
-      description:   post.meta_desc   || post.excerpt || '',
-      type:          'article',
+      type: 'article',
+      title: post.title,
+      description,
+      url: canonical,
       publishedTime: post.published_at ?? undefined,
-      tags:          post.tags ?? [],
-      images:        post.og_image || post.cover_image
-        ? [{ url: post.og_image || post.cover_image! }]
-        : [],
+      modifiedTime: post.updated_at,
+      images: post.cover_image_url ? [{ url: post.cover_image_url }] : [],
     },
     twitter: {
-      card:        'summary_large_image',
-      title:       post.meta_title || post.title,
-      description: post.meta_desc  || post.excerpt || '',
-      images:      post.og_image || post.cover_image
-        ? [post.og_image || post.cover_image!]
-        : [],
+      card: 'summary_large_image',
+      title: post.title,
+      description,
+      images: post.cover_image_url ? [post.cover_image_url] : [],
     },
   }
 }
 
-// ── Page ─────────────────────────────────────────────────────────────────────
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString('en-AE', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const post = await getPostBySlug(slug).catch(() => null)
+  const post = await getPublishedPostBySlug(slug)
+  if (!post) notFound()
 
-  if (!post || post.status !== 'published') notFound()
+  const canonical = `${SITE_URL}/blog/${post.slug}`
+  const body = sanitizePostBody(post.body)
+  const updated = post.published_at && post.updated_at > post.published_at
+
+  const otherPosts = (await getPublishedPosts())
+    .filter((p) => p.id !== post.id)
+    .slice(0, 3)
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.meta_description ?? undefined,
+    image: post.cover_image_url ?? undefined,
+    datePublished: post.published_at ?? undefined,
+    dateModified: post.updated_at,
+    author: { '@type': 'Organization', name: 'Smart Auto UAE' },
+    publisher: { '@type': 'Organization', name: 'Smart Auto UAE' },
+    mainEntityOfPage: canonical,
+  }
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 2, name: post.title, item: canonical },
+    ],
+  }
 
   return (
     <>
-      {post.schema_custom && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: post.schema_custom }}
-        />
-      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <main style={{ background: '#f7f6f2', minHeight: '100vh' }}>
+      <Navbar />
+      <main style={{ background: '#0A0A0A', minHeight: '100vh' }}>
+        <div className="w-full max-w-3xl mx-auto px-6" style={{ padding: '7rem 1.5rem 5rem' }}>
 
-        {/* Cover image */}
-        {post.cover_image && (
-          <div style={{ width: '100%', maxHeight: 480, overflow: 'hidden' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={post.cover_image}
-              alt={post.title}
-              width={1200}
-              height={480}
-              style={{ width: '100%', height: 480, objectFit: 'cover', display: 'block' }}
-            />
-          </div>
-        )}
+          <nav style={{ fontSize: '0.8rem', color: '#D4D4D4', marginBottom: '1.5rem' }}>
+            <Link href="/blog" style={{ color: '#C9A84C', textDecoration: 'none' }}>Blog</Link>
+            <span style={{ margin: '0 0.4rem' }}>/</span>
+            <span>{post.title}</span>
+          </nav>
 
-        {/* Outer container- wider to fit sidebar */}
-        <div style={{ maxWidth: 1080, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-
-          <Link
-            href="/blog"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              fontSize: '0.78rem', fontWeight: 500, color: '#7a7264',
-              textDecoration: 'none', marginBottom: '2rem',
-            }}
-          >
-            <ArrowLeft size={13} aria-hidden="true" />
-            Back to Blog
-          </Link>
-
-          {/* Header */}
-          <header style={{ marginBottom: '2.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-              {post.category && (
-                <span style={{
-                  fontSize: '0.68rem', fontWeight: 700,
-                  textTransform: 'uppercase', letterSpacing: '0.12em',
-                  color: '#b8860b', background: '#fdf8ee',
-                  border: '1px solid #e8d48a',
-                  padding: '0.2rem 0.65rem', borderRadius: 999,
-                }}>
-                  {post.category}
-                </span>
-              )}
-              {post.published_at && (
-                <time
-                  dateTime={post.published_at}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.78rem', color: '#7a7264' }}
-                >
-                  <Calendar size={12} aria-hidden="true" />
-                  {new Date(post.published_at).toLocaleDateString('en-AE', {
-                    year: 'numeric', month: 'long', day: 'numeric',
-                  })}
-                </time>
-              )}
-            </div>
-
-            <h1 style={{
-              fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-              fontWeight: 800, color: '#1a1814',
-              lineHeight: 1.2, marginBottom: '1rem',
-            }}>
+          <header style={{ marginBottom: '2rem' }}>
+            <h1
+              style={{
+                fontFamily: 'var(--font-playfair)',
+                fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
+                fontWeight: 700,
+                color: '#F5F5F5',
+                lineHeight: 1.25,
+                marginBottom: '0.75rem',
+              }}
+            >
               {post.title}
             </h1>
-
-            {post.excerpt && (
-              <p style={{ fontSize: '1.05rem', color: '#7a7264', lineHeight: 1.7, maxWidth: '65ch' }}>
-                {post.excerpt}
+            {post.published_at && (
+              <p style={{ fontSize: '0.85rem', color: '#C9A84C' }}>
+                {formatDate(post.published_at)}
+                {updated && <> · Updated {formatDate(post.updated_at)}</>}
               </p>
-            )}
-
-            {post.tags && post.tags.length > 0 && (
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: '1rem' }}>
-                {post.tags.map((tag: string) => (
-                  <span key={tag} style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 4,
-                    fontSize: '0.7rem', padding: '0.2rem 0.55rem', borderRadius: 999,
-                    background: '#f5f3ef', border: '1px solid #e8e3d8', color: '#7a7264',
-                  }}>
-                    <Tag size={9} aria-hidden="true" />
-                    {tag}
-                  </span>
-                ))}
-              </div>
             )}
           </header>
 
-          {/* Divider */}
-          <div style={{ height: 1, background: '#e8e3d8', marginBottom: '2.5rem' }} />
+          {post.cover_image_url && (
+            <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', marginBottom: '2.5rem', borderRadius: 8, overflow: 'hidden' }}>
+              <Image
+                src={post.cover_image_url}
+                alt={post.cover_alt || post.title}
+                fill
+                sizes="(min-width: 768px) 768px, 100vw"
+                style={{ objectFit: 'cover' }}
+                priority
+              />
+            </div>
+          )}
 
-          {/* ── Content + TOC ── */}
-          <BlogLayout content={post.content ?? ''} />
+          <article
+            className="blog-body"
+            style={{ maxWidth: '68ch', fontSize: '1.05rem', lineHeight: 1.7, color: '#D4D4D4' }}
+            dangerouslySetInnerHTML={{ __html: body }}
+          />
 
-          {/* Footer */}
-          <div style={{
-            marginTop: '4rem', paddingTop: '2rem',
-            borderTop: '1px solid #e8e3d8',
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            flexWrap: 'wrap', gap: '1rem',
-          }}>
-            <Link
-              href="/blog"
+          <div
+            style={{
+              marginTop: '3rem',
+              padding: '1.5rem',
+              background: '#111111',
+              border: '1px solid #1E1E1E',
+              borderRadius: 8,
+            }}
+          >
+            <p style={{ color: '#F5F5F5', fontWeight: 600, marginBottom: '0.75rem' }}>
+              Need help choosing?
+            </p>
+            <a
+              href="https://wa.me/971567269666"
+              target="_blank"
+              rel="noopener"
               style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                fontSize: '0.82rem', fontWeight: 600, color: '#b8860b',
+                display: 'inline-block',
+                color: '#0A0A0A',
+                background: '#C9A84C',
+                fontWeight: 600,
+                fontSize: '0.9rem',
+                padding: '0.6rem 1.25rem',
+                borderRadius: 6,
                 textDecoration: 'none',
-                padding: '0.5rem 1rem', borderRadius: 999,
-                border: '1px solid #e8d48a', background: '#fdf8ee',
               }}
             >
-              <ArrowLeft size={13} aria-hidden="true" />
-              Back to Blog
-            </Link>
-
-            <p style={{ fontSize: '0.75rem', color: '#b8b0a0' }}>
-              Smart Auto UAE
-              {post.published_at && (
-                <> · {new Date(post.published_at).toLocaleDateString('en-AE', { year: 'numeric', month: 'long' })}</>
-              )}
-            </p>
+              Chat with us on WhatsApp
+            </a>
           </div>
+
+          {otherPosts.length > 0 && (
+            <div style={{ marginTop: '3.5rem' }}>
+              <h2 style={{ fontFamily: 'var(--font-playfair)', fontSize: '1.3rem', color: '#F5F5F5', marginBottom: '1.25rem' }}>
+                More posts
+              </h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+                {otherPosts.map((p) => (
+                  <BlogPostCard key={p.id} post={p} />
+                ))}
+              </div>
+            </div>
+          )}
 
         </div>
       </main>
+      <Footer />
     </>
   )
 }
