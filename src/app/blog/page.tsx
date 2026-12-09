@@ -10,7 +10,7 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/blog', {
-    title: 'Blog | Smart Auto UAE | Window Tinting Tips & Guides Dubai',
+    title: 'Car Care & Protection Blog | Smart Auto UAE',
     description: 'Window tinting tips, PPF guides, ceramic coating advice and car care news from the Smart Auto UAE team in Dubai.',
   })
 }

@@ -85,8 +85,18 @@ export default async function BlogPostPage({ params }: Props) {
     image: post.cover_image_url ?? undefined,
     datePublished: post.published_at ?? undefined,
     dateModified: post.updated_at,
+    url: canonical,
     author: { '@type': 'Organization', name: 'Smart Auto UAE' },
-    publisher: { '@type': 'Organization', name: 'Smart Auto UAE' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Smart Auto UAE',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/icons/icon-512.png`,
+        width: 132,
+        height: 101,
+      },
+    },
     mainEntityOfPage: canonical,
   }
 
@@ -94,8 +104,9 @@ export default async function BlogPostPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Blog', item: `${SITE_URL}/blog` },
-      { '@type': 'ListItem', position: 2, name: post.title, item: canonical },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
     ],
   }
 
