@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
+import GoogleReviewButton from "@/components/GoogleReviewButton";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -413,10 +414,8 @@ export default function WhyUsPage() {
 
             {/* Google Reviews CTA */}
             <div className="flex justify-center mt-10">
-              <a
-                href="https://g.page/r/smartautouae/review"
-                target="_blank"
-                rel="noopener noreferrer"
+              <GoogleReviewButton
+                mode="reviews"
                 className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border text-[13px] font-semibold no-underline transition-all duration-200 hover:border-[rgba(201,168,76,0.5)]"
                 style={{
                   border: "1px solid rgba(255,255,255,0.1)",
@@ -426,7 +425,7 @@ export default function WhyUsPage() {
                 <Star size={13} fill="currentColor" />
                 View All Reviews on Google
                 <ArrowRight size={13} />
-              </a>
+              </GoogleReviewButton>
             </div>
           </div>
         </section>

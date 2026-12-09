@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
+import GoogleReviewButton from "@/components/GoogleReviewButton";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -399,20 +400,18 @@ export default function TestimonialsPage() {
               Read all our reviews on Google, or leave your own after your experience with Smart Auto UAE.
             </p>
             <div className="flex items-center justify-center gap-4 flex-wrap">
-              <a href="https://g.page/r/smartautouae/review"
-                target="_blank" rel="noopener noreferrer"
+              <GoogleReviewButton mode="reviews"
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold text-sm text-black no-underline"
                 style={{ background: goldGrad, boxShadow: "0 4px 20px rgba(201,168,76,0.3)" }}>
                 <Star size={14} fill="#000" strokeWidth={0} />
                 View All Google Reviews
                 <ArrowRight size={14} />
-              </a>
-              <a href="https://g.page/r/smartautouae/review"
-                target="_blank" rel="noopener noreferrer"
+              </GoogleReviewButton>
+              <GoogleReviewButton mode="leave"
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-sm no-underline border"
                 style={{ borderColor: "rgba(201,168,76,0.3)", color: gold, background: "rgba(201,168,76,0.04)" }}>
                 Leave a Review
-              </a>
+              </GoogleReviewButton>
             </div>
           </div>
         </section>
