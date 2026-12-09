@@ -665,7 +665,7 @@ export default function Home() {
             className="inline-flex items-center gap-2 border border-gold/30 rounded-full px-4 py-1.5 mb-10 bg-gold/[0.06] backdrop-blur-sm text-gold text-[10px] tracking-[0.25em] uppercase"
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
             <Star size={11} fill="#C9A84C" />
-            600+ Google Reviews · 4 Branches in Dubai &amp; Sharjah
+            600+ Google reviews across our 4 branches
             <Star size={11} fill="#C9A84C" />
           </motion.div>
 
@@ -976,10 +976,7 @@ export default function Home() {
         <div className="w-full max-w-7xl mx-auto px-6">
           <motion.div ref={testimonialsRef} variants={fadeUp} initial="hidden" animate={tInView ? "show" : "hidden"}>
             <SectionHeader eyebrow="600+ Verified Google Reviews" title="Trusted Car Protection in" highlight="the UAE" />
-            <div className="flex items-center justify-center gap-2 -mt-10 mb-14">
-              {[...Array(5)].map((_, i) => <Star key={i} size={20} fill="#C9A84C" className="text-gold" />)}
-              <span className="text-white/50 text-sm ml-2">4.9 / 5 · Smart Auto UAE</span>
-            </div>
+            <div className="mb-14" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (

@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { buildMetadata } from "@/lib/metadata";
+import { BRANCH_RATINGS, RATINGS_AS_OF_NOTE } from "@/constants/branches";
 import ContactForm from "./ContactForm";
 
 // ── SEO METADATA ───────────────────────────────────────────────────────────
@@ -335,6 +336,9 @@ export default function ContactPage() {
                 Walk in, call ahead, or book a free on-site consultation.
                 Hours vary per branch - check below.
               </p>
+              <p className="text-[11px] mt-3" style={{ color: "rgba(255,255,255,0.3)" }}>
+                {RATINGS_AS_OF_NOTE}
+              </p>
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
             </div>
 
@@ -412,6 +416,11 @@ export default function ContactPage() {
                           {branch.hours} · Every Day
                         </span>
                       </div>
+                      {BRANCH_RATINGS[branch.id] && (
+                        <div className="text-[12px] pl-[26px]" style={{ color: "rgba(255,255,255,0.4)" }}>
+                          {BRANCH_RATINGS[branch.id].rating} on Google ({BRANCH_RATINGS[branch.id].reviews} reviews)
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-3">

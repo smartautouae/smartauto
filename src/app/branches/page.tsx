@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { buildMetadata } from "@/lib/metadata";
+import { BRANCH_RATINGS, RATINGS_AS_OF_NOTE } from "@/constants/branches";
 
 
 //SEO
@@ -217,6 +218,9 @@ export default function BranchesPage() {
                 </div>
               ))}
             </div>
+            <p className="text-[11px] text-center mt-5" style={{ color: "rgba(255,255,255,0.3)" }}>
+              {RATINGS_AS_OF_NOTE}
+            </p>
           </div>
         </section>
 
@@ -336,6 +340,11 @@ export default function BranchesPage() {
                       </div>
                       <span className="text-[13px]" style={{ color: "rgba(255,255,255,0.55)" }}>{branch.hours}</span>
                     </div>
+                    {BRANCH_RATINGS[branch.id] && (
+                      <div className="text-[12px] pl-[50px]" style={{ color: "rgba(255,255,255,0.4)" }}>
+                        {BRANCH_RATINGS[branch.id].rating} on Google ({BRANCH_RATINGS[branch.id].reviews} reviews)
+                      </div>
+                    )}
                   </div>
 
                   {/* Services available */}
