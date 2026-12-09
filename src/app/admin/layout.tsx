@@ -18,7 +18,10 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     }}>
       <AdminSidebar />
 
-      <main style={{ flex: 1, minWidth: 0, padding: '2rem 1.5rem', overflowX: 'hidden' }}>
+      <main
+        className="pt-16 lg:pt-8"
+        style={{ flex: 1, minWidth: 0, paddingLeft: '1.5rem', paddingRight: '1.5rem', paddingBottom: '2rem', overflowX: 'hidden' }}
+      >
         {children}
       </main>
     </div>

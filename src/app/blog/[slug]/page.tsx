@@ -58,6 +58,12 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-AE', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
+const dubaiDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' })
+
+function sameDubaiDay(a: string, b: string) {
+  return dubaiDay.format(new Date(a)) === dubaiDay.format(new Date(b))
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = await getPublishedPostBySlug(slug)
@@ -65,7 +71,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const canonical = `${SITE_URL}/blog/${post.slug}`
   const body = sanitizePostBody(post.body)
-  const updated = post.published_at && post.updated_at > post.published_at
+  const updated = post.published_at && post.updated_at > post.published_at && !sameDubaiDay(post.updated_at, post.published_at)
 
   const otherPosts = (await getPublishedPosts())
     .filter((p) => p.id !== post.id)

@@ -72,7 +72,7 @@ function CharHint({ value, aimLow, aimHigh, max }: { value: string; aimLow: numb
   const color = over ? '#dc2626' : inAim ? '#16a34a' : '#b8b0a0'
   return (
     <span style={{ fontSize: '0.72rem', color, fontVariantNumeric: 'tabular-nums' }}>
-      {len} letters · aim for {aimLow}–{aimHigh}
+      {len} characters · aim for {aimLow}–{aimHigh}
     </span>
   )
 }
@@ -111,7 +111,7 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
     setError(null)
     try {
       const blob = await compressToBlob(file)
-      const url  = await uploadCover(blob, slug)
+      const url  = await uploadCover(blob, slug || slugify(title))
       setCoverImageUrl(url)
     } catch (err) {
       console.error(err)
@@ -213,7 +213,7 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
   )
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f7f6f2', paddingBottom: '5.5rem' }}>
+    <div className="editor-page" style={{ minHeight: '100vh', background: '#f7f6f2' }}>
 
       <header style={{
         position: 'sticky', top: 0, zIndex: 40,
@@ -339,8 +339,13 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
               </div>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.78rem', color: '#7a7264', fontFamily: 'monospace', wordBreak: 'break-all' }}>
-                  smartautouae.ae/blog/{slug || '…'}
+                <span style={{ fontSize: '0.78rem', color: '#7a7264', fontFamily: 'monospace', overflowWrap: 'break-word' }}>
+                  smartautouae.ae/blog/
+                  {slug
+                    ? slug.split('-').flatMap((part, i) =>
+                        i === 0 ? [part] : [`-`, <wbr key={`wbr-${i}`} />, part]
+                      )
+                    : '…'}
                 </span>
                 <button onClick={() => setSlugEditing(true)} style={{ fontSize: '0.78rem', color: GOLD, background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                   change
@@ -422,7 +427,9 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
       </div>
 
       <style>{`
+        .editor-page { padding-bottom: 96px; }
         @media (min-width: 769px) {
+          .editor-page            { padding-bottom: 0; }
           .editor-mobile-bar     { display: none !important; }
           .editor-desktop-actions { display: flex !important; }
         }
