@@ -142,7 +142,17 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     return { ok: false, error: 'Photo description is too long. Keep it under 300 letters.' }
   }
 
-  const status = input.intent === 'publish' ? 'published' : 'draft'
+  let id = input.id
+  let existing: { slug: string; status: string; published_at: string | null } | null = null
+  if (id) {
+    const { data } = await supabase.from('posts').select('slug, status, published_at').eq('id', id).maybeSingle()
+    existing = data ?? null
+  }
+  const oldSlug = existing?.slug ?? null
+
+  // Saving a live post as "draft" (i.e. without hitting Publish) must not take it offline.
+  const keepLive = existing?.status === 'published' && input.intent === 'draft'
+  const status = keepLive ? 'published' : (input.intent === 'publish' ? 'published' : 'draft')
 
   if (status === 'published') {
     if (!metaDescription) return { ok: false, error: 'Add a short description before publishing.' }
@@ -154,7 +164,7 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
 
   const body = sanitizePostBody(input.body || '')
   const publishedAt = status === 'published'
-    ? (input.publishedAt || new Date().toISOString())
+    ? (keepLive ? existing!.published_at : (input.publishedAt || new Date().toISOString()))
     : null
 
   const payload = {
@@ -168,13 +178,7 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     published_at: publishedAt,
   }
 
-  let id = input.id
-  let oldSlug: string | null = null
-
   if (id) {
-    const { data: existing } = await supabase.from('posts').select('slug').eq('id', id).maybeSingle()
-    oldSlug = existing?.slug ?? null
-
     const { error } = await supabase.from('posts').update(payload).eq('id', id)
     if (error) return { ok: false, error: friendlyDbError(error) }
   } else {

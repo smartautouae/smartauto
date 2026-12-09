@@ -137,9 +137,10 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
         intent,
       })
       if (!result.ok) { setError(result.error); return }
+      const keptLive = status === 'published' && intent === 'draft'
       setSlug(result.slug)
       if (intent === 'publish') setStatus('published')
-      setSuccess(intent === 'publish' ? 'Published.' : 'Saved as draft.')
+      setSuccess(intent === 'publish' ? 'Published.' : keptLive ? 'Changes saved.' : 'Saved as draft.')
       if (mode === 'new') router.replace(`/admin/blog/edit/${result.id}`)
     })
   }
@@ -166,7 +167,21 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
     })
   }
 
-  const saveButtons = (
+  const saveButtons = status === 'published' ? (
+    <button
+      onClick={() => save('draft')} disabled={isPending}
+      style={{
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+        padding: '0.6rem 1rem', borderRadius: '0.5rem', minHeight: 44, flex: 1,
+        fontSize: '0.85rem', fontWeight: 600,
+        background: GOLD, border: 'none', color: '#fff',
+        opacity: isPending ? 0.6 : 1, cursor: isPending ? 'not-allowed' : 'pointer',
+      }}
+    >
+      {isPending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} aria-hidden="true" />}
+      Save changes
+    </button>
+  ) : (
     <>
       <button
         onClick={() => save('draft')} disabled={isPending}

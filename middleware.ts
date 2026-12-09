@@ -5,21 +5,22 @@ import { createServerClient } from '@supabase/ssr'
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
+  // Always set from the matched request path - never trust a client-sent x-pathname header
+  const requestHeaders = new Headers(req.headers)
+  requestHeaders.set('x-pathname', pathname)
+
   // Let /admin/login through - otherwise infinite redirect loop
   if (pathname.startsWith('/admin/login')) {
-    return NextResponse.next()
+    return NextResponse.next({ request: { headers: requestHeaders } })
   }
 
   // Only protect /admin/*
   if (!pathname.startsWith('/admin')) {
-    // Still inject x-pathname header for services layout
-    const res = NextResponse.next()
-    res.headers.set('x-pathname', pathname)
-    return res
+    return NextResponse.next({ request: { headers: requestHeaders } })
   }
 
   // ── Check Supabase session ────────────────────────────────────────────────
-  let res = NextResponse.next()
+  let res = NextResponse.next({ request: { headers: requestHeaders } })
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -58,8 +59,6 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
-  // Inject x-pathname for server components that need it
-  res.headers.set('x-pathname', pathname)
   return res
 }
 

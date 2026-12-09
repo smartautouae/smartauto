@@ -37,9 +37,10 @@ export default async function BlogPage() {
             >
               Smart Auto Blog
             </h1>
-            <p style={{ fontSize: '1rem', color: '#D4D4D4', maxWidth: '55ch' }}>
+            <p className="blog-subtitle" style={{ fontSize: '1rem', color: '#D4D4D4', maxWidth: '55ch' }}>
               Simple guides on window tint, PPF and car care.
             </p>
+            <style>{`.blog-subtitle { text-wrap: balance; }`}</style>
           </header>
 
           {posts.length === 0 ? (
@@ -56,7 +57,7 @@ export default async function BlogPage() {
                 No posts yet. New guides are coming soon.
               </p>
               <Link href="/services" style={{ color: '#C9A84C', fontSize: '0.9rem', fontWeight: 600 }}>
-                See our services →
+                See our services
               </Link>
             </div>
           ) : (
