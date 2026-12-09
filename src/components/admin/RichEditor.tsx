@@ -27,8 +27,8 @@ import {
 const GOLD        = '#b8860b'
 const GOLD_BG     = '#fdf8ee'
 const GOLD_BORDER = '#e8d48a'
-const BUCKET      = 'blog-images'
-const FOLDER      = 'content'
+const BUCKET      = 'blog-media'
+const FOLDER      = 'inline'
 
 async function uploadImageToSupabase(file: File): Promise<string> {
   const supabase = createClient()

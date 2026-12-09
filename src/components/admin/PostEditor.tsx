@@ -4,69 +4,21 @@ import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import {
-  Loader2, Save, Send, Eye, ArrowLeft, Plus, Trash2, Wand2,
-  Image as ImageIcon, X,
+  Loader2, Save, Send, ArrowLeft, Image as ImageIcon, Trash2,
+  MoreHorizontal, EyeOff, X,
 } from 'lucide-react'
-import { createPost, updatePost } from '@/lib/actions/blog'
-import type { BlogPost } from '@/types/blog'
+import { savePost, unpublishPost, deletePost } from '@/lib/blog/admin'
+import type { Post } from '@/lib/blog/types'
 import RichEditor from '@/components/admin/RichEditor'
 
-const GOLD        = '#b8860b'
-const GOLD_BG     = '#fdf8ee'
-const GOLD_BORDER = '#e8d48a'
-
-const CATEGORIES = [
-  'General', 'Window Tinting', 'Smart Film', 'PPF',
-  'Ceramic Coating', 'Car Detailing', 'Car Wrapping', 'Marble Protection',
-]
-
-const SCHEMA_TEMPLATES: Record<string, string> = {
-  Article: JSON.stringify({
-    "@context": "https://schema.org", "@type": "Article", "headline": "", "description": "",
-    "author": { "@type": "Organization", "name": "Smart Auto UAE" },
-    "publisher": { "@type": "Organization", "name": "Smart Auto UAE", "logo": { "@type": "ImageObject", "url": "https://www.smartautouae.com/logo.png" } },
-    "datePublished": "", "dateModified": "", "image": ""
-  }, null, 2),
-  BlogPosting: JSON.stringify({
-    "@context": "https://schema.org", "@type": "BlogPosting", "headline": "", "description": "",
-    "author": { "@type": "Organization", "name": "Smart Auto UAE" }, "datePublished": "", "image": ""
-  }, null, 2),
-  FAQPage: JSON.stringify({
-    "@context": "https://schema.org", "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "Question 1?", "acceptedAnswer": { "@type": "Answer", "text": "Answer 1." } },
-      { "@type": "Question", "name": "Question 2?", "acceptedAnswer": { "@type": "Answer", "text": "Answer 2." } }
-    ]
-  }, null, 2),
-  HowTo: JSON.stringify({
-    "@context": "https://schema.org", "@type": "HowTo", "name": "", "description": "",
-    "step": [
-      { "@type": "HowToStep", "name": "Step 1", "text": "Description of step 1." },
-      { "@type": "HowToStep", "name": "Step 2", "text": "Description of step 2." }
-    ]
-  }, null, 2),
-  Service: JSON.stringify({
-    "@context": "https://schema.org", "@type": "Service", "name": "", "description": "",
-    "provider": { "@type": "Organization", "name": "Smart Auto UAE" },
-    "areaServed": { "@type": "City", "name": "Dubai" }, "serviceType": ""
-  }, null, 2),
-  Product: JSON.stringify({
-    "@context": "https://schema.org", "@type": "Product", "name": "", "description": "",
-    "brand": { "@type": "Brand", "name": "Smart Auto UAE" }
-  }, null, 2),
-  NewsArticle: JSON.stringify({
-    "@context": "https://schema.org", "@type": "NewsArticle", "headline": "", "description": "",
-    "datePublished": "", "author": { "@type": "Organization", "name": "Smart Auto UAE" }
-  }, null, 2),
-  Custom: '{\n  "@context": "https://schema.org",\n  "@type": ""\n}',
-}
+const GOLD = '#b8860b'
 
 function slugify(str: string) {
   return str.toLowerCase().trim()
     .replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '')
 }
 
-async function compressToBlob(file: File, maxW = 1200): Promise<Blob> {
+async function compressToBlob(file: File, maxW = 1600): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const img = new Image()
     const url = URL.createObjectURL(file)
@@ -80,7 +32,7 @@ async function compressToBlob(file: File, maxW = 1200): Promise<Blob> {
       const tryQ = (q: number) => {
         canvas.toBlob((b) => {
           if (!b) { reject(new Error('Blob failed')); return }
-          if (b.size < 200_000 || q <= 0.4) resolve(b)
+          if (b.size < 300_000 || q <= 0.4) resolve(b)
           else tryQ(Math.round((q - 0.1) * 100) / 100)
         }, 'image/webp', q)
       }
@@ -91,612 +43,373 @@ async function compressToBlob(file: File, maxW = 1200): Promise<Blob> {
   })
 }
 
-async function uploadToSupabase(blob: Blob, filename: string): Promise<string> {
-  const { createClient } = await import('@supabase/supabase-js')
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
+async function uploadCover(blob: Blob, slug: string): Promise<string> {
+  const { createClient } = await import('@/lib/supabase/client')
+  const supabase = createClient()
+  const path = `covers/${slug || 'post'}-${Date.now()}.webp`
   const { error } = await supabase.storage
-    .from('blog-images')
-    .upload(filename, blob, { upsert: true, contentType: 'image/webp' })
+    .from('blog-media')
+    .upload(path, blob, { upsert: false, contentType: 'image/webp' })
   if (error) throw error
-  const { data: { publicUrl } } = supabase.storage.from('blog-images').getPublicUrl(filename)
-  return publicUrl
+  return supabase.storage.from('blog-media').getPublicUrl(path).data.publicUrl
 }
 
 const card: React.CSSProperties = {
   background: '#ffffff', border: '1px solid #e8e3d8', borderRadius: '0.75rem', padding: '1.25rem',
 }
 const labelSt: React.CSSProperties = {
-  display: 'block', fontSize: '0.65rem', fontWeight: 600,
-  textTransform: 'uppercase', letterSpacing: '0.14em', color: '#7a7264', marginBottom: '0.4rem',
+  display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#1a1814', marginBottom: '0.4rem',
 }
 const inpSt: React.CSSProperties = {
-  width: '100%', padding: '0.5rem 0.75rem', border: '1px solid #e8e3d8', borderRadius: '0.4rem',
-  fontSize: '0.8rem', color: '#1a1814', background: '#fafaf9', outline: 'none',
-  transition: 'border-color 150ms',
+  width: '100%', padding: '0.65rem 0.8rem', border: '1px solid #e8e3d8', borderRadius: '0.5rem',
+  fontSize: '0.9rem', color: '#1a1814', background: '#fafaf9', outline: 'none', minHeight: 44,
 }
 
-function CharCount({ value, max }: { value: string; max: number }) {
-  const len   = value.length
-  const color = len > max ? '#dc2626' : len > max - 15 ? GOLD : '#b8b0a0'
-  return <span style={{ fontSize: '0.68rem', color, fontVariantNumeric: 'tabular-nums' }}>{len}/{max}</span>
+function CharHint({ value, aimLow, aimHigh, max }: { value: string; aimLow: number; aimHigh: number; max: number }) {
+  const len = value.length
+  const over = len > max
+  const inAim = len >= aimLow && len <= aimHigh
+  const color = over ? '#dc2626' : inAim ? '#16a34a' : '#b8b0a0'
+  return (
+    <span style={{ fontSize: '0.72rem', color, fontVariantNumeric: 'tabular-nums' }}>
+      {len} letters · aim for {aimLow}–{aimHigh}
+    </span>
+  )
 }
 
 type Mode = 'new' | 'edit'
 
-export default function PostEditor({ mode, post }: { mode: Mode; post?: BlogPost }) {
+export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [saved,        setSaved]        = useState(false)
-  const [preview,      setPreview]      = useState(false)
-  const [uploadingImg, setUploadingImg] = useState(false)
-  const [uploadingOg,  setUploadingOg]  = useState(false)
-  const [error,        setError]        = useState<string | null>(null)
-  const [sidebarOpen,  setSidebarOpen]  = useState(false)
 
-  const [title,        setTitle]        = useState(post?.title         ?? '')
-  const [slug,         setSlug]         = useState(post?.slug          ?? '')
-  const [excerpt,      setExcerpt]      = useState(post?.excerpt       ?? '')
-  const [content,      setContent]      = useState(post?.content       ?? '')
-  const [coverImage,   setCoverImage]   = useState(post?.cover_image   ?? '')
-  const [category,     setCategory]     = useState(post?.category      ?? 'General')
-  const [tags,         setTags]         = useState<string[]>(post?.tags ?? [])
-  const [tagInput,     setTagInput]     = useState('')
-  const [status,       setStatus]       = useState<'draft' | 'published'>(post?.status ?? 'draft')
-  const [metaTitle,    setMetaTitle]    = useState(post?.meta_title    ?? '')
-  const [metaDesc,     setMetaDesc]     = useState(post?.meta_desc     ?? '')
-  const [ogImage,      setOgImage]      = useState(post?.og_image      ?? '')
-  const [schemaType,   setSchemaType]   = useState(post?.schema_type   ?? 'Article')
-  const [schemaCustom, setSchemaCustom] = useState(post?.schema_custom ?? '')
-  const [schemaOpen,   setSchemaOpen]   = useState(false)
+  const [title,           setTitle]           = useState(post?.title ?? '')
+  const [slug,             setSlug]             = useState(post?.slug ?? '')
+  const [slugEditing,      setSlugEditing]      = useState(false)
+  const [metaDescription,  setMetaDescription]  = useState(post?.meta_description ?? '')
+  const [coverImageUrl,    setCoverImageUrl]    = useState(post?.cover_image_url ?? '')
+  const [coverAlt,         setCoverAlt]         = useState(post?.cover_alt ?? '')
+  const [body,             setBody]             = useState(post?.body ?? '')
+  const [publishedAt,      setPublishedAt]      = useState(() => (post?.published_at ?? '').slice(0, 10))
+  const [status,           setStatus]           = useState<'draft' | 'published'>(post?.status ?? 'draft')
+
+  const [uploadingCover, setUploadingCover] = useState(false)
+  const [error,          setError]          = useState<string | null>(null)
+  const [success,        setSuccess]        = useState<string | null>(null)
+  const [moreOpen,       setMoreOpen]       = useState(false)
+  const [confirmDelete,  setConfirmDelete]  = useState(false)
 
   const handleTitleChange = (val: string) => {
     setTitle(val)
-    if (mode === 'new') setSlug(slugify(val))
-    if (!metaTitle) setMetaTitle(val.slice(0, 60))
+    if (!slugEditing) setSlug(slugify(val))
   }
 
-  const addTag = () => {
-    const t = tagInput.trim().toLowerCase()
-    if (t && !tags.includes(t)) setTags(prev => [...prev, t])
-    setTagInput('')
-  }
-
-  const handleFeaturedImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCoverFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
-    setUploadingImg(true)
-    try {
-      const blob = await compressToBlob(file)
-      const url  = await uploadToSupabase(blob, `cover-${slug || Date.now()}.webp`)
-      setCoverImage(url)
-    } catch (err) { console.error(err); alert('Cover image upload failed.') }
-    setUploadingImg(false)
-    e.target.value = ''
-  }
-
-  const handleOgImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setUploadingOg(true)
-    try {
-      const blob = await compressToBlob(file)
-      const url  = await uploadToSupabase(blob, `og-${slug || Date.now()}.webp`)
-      setOgImage(url)
-    } catch (err) { console.error(err); alert('OG image upload failed.') }
-    setUploadingOg(false)
-    e.target.value = ''
-  }
-
-  const autoFillSEO = () => {
-    if (title   && !metaTitle) setMetaTitle(title.slice(0, 60))
-    if (excerpt && !metaDesc)  setMetaDesc(excerpt.slice(0, 160))
-  }
-
-  const save = (publishNow?: boolean) => {
-    if (!title.trim())   { setError('Title is required'); return }
-    if (!content.trim()) { setError('Content is required'); return }
+    setUploadingCover(true)
     setError(null)
-    const finalStatus: 'draft' | 'published' = publishNow ? 'published' : status
-    const payload = {
-      title, slug, excerpt: excerpt || null, content: content || null,
-      cover_image: coverImage || null, category, status: finalStatus,
-      meta_title: metaTitle || null, meta_desc: metaDesc || null,
-      og_image: ogImage || null, tags: tags.length ? tags : null,
-      schema_type: schemaType || null, schema_custom: schemaCustom || null,
-      published_at: finalStatus === 'published'
-        ? (post?.published_at ?? new Date().toISOString()) : null,
+    try {
+      const blob = await compressToBlob(file)
+      const url  = await uploadCover(blob, slug)
+      setCoverImageUrl(url)
+    } catch (err) {
+      console.error(err)
+      setError('Could not upload that photo. Try a different file.')
     }
+    setUploadingCover(false)
+    e.target.value = ''
+  }
+
+  const save = (intent: 'draft' | 'publish') => {
+    setError(null)
+    setSuccess(null)
     startTransition(async () => {
-      try {
-        if (mode === 'new') await createPost(payload)
-        else                await updatePost(post!.id, payload)
-        setSaved(true)
-        setTimeout(() => setSaved(false), 3000)
-        if (mode === 'new') router.push('/admin/blog')
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : 'Something went wrong')
-      }
+      const result = await savePost({
+        id: post?.id,
+        title,
+        slug,
+        metaDescription,
+        coverImageUrl,
+        coverAlt,
+        body,
+        publishedAt: publishedAt ? new Date(publishedAt).toISOString() : null,
+        intent,
+      })
+      if (!result.ok) { setError(result.error); return }
+      setSlug(result.slug)
+      if (intent === 'publish') setStatus('published')
+      setSuccess(intent === 'publish' ? 'Published.' : 'Saved as draft.')
+      if (mode === 'new') router.replace(`/admin/blog/edit/${result.id}`)
     })
   }
 
-  // Sidebar content - shared between desktop sticky sidebar and mobile drawer
-  const SidebarContent = () => (
+  const takeOffline = () => {
+    if (!post) return
+    setMoreOpen(false)
+    setError(null)
+    setSuccess(null)
+    startTransition(async () => {
+      const result = await unpublishPost(post.id)
+      if (!result.ok) { setError(result.error); return }
+      setStatus('draft')
+      setSuccess('Taken offline. It is now a draft.')
+    })
+  }
+
+  const confirmAndDelete = () => {
+    if (!post) return
+    startTransition(async () => {
+      const result = await deletePost(post.id)
+      if (!result.ok) { setError(result.error ?? 'Could not delete this post.'); setConfirmDelete(false); return }
+      router.push('/admin/blog')
+    })
+  }
+
+  const saveButtons = (
     <>
-      {/* Status */}
-      <div style={card}>
-        <label style={labelSt}>Status</label>
-        <select
-          value={status}
-          onChange={e => setStatus(e.target.value as 'draft' | 'published')}
-          style={{
-            ...inpSt, fontWeight: 600,
-            background: status === 'published' ? '#f0fdf4' : '#fafaf9',
-            color:      status === 'published' ? '#16a34a' : '#7a7264',
-            border: `1px solid ${status === 'published' ? '#86efac' : '#e8e3d8'}`,
-          }}
-        >
-          <option value="draft">Draft</option>
-          <option value="published">Published</option>
-        </select>
-        {mode === 'edit' && post?.status === 'published' && (
-          <a
-            href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
-            style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-              padding: '0.5rem', borderRadius: '0.4rem', marginTop: '0.75rem',
-              background: '#f5f3ef', border: '1px solid #e8e3d8',
-              color: '#7a7264', fontSize: '0.78rem', textDecoration: 'none',
-            }}
-          >
-            <Eye size={13} aria-hidden="true" /> View live post
-          </a>
-        )}
-      </div>
-
-      {/* Post settings */}
-      <div style={{ ...card, display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-        <p style={labelSt}>Post Settings</p>
-        <div>
-          <label style={labelSt}>Category</label>
-          <select value={category} onChange={e => setCategory(e.target.value)} style={inpSt}>
-            {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </div>
-        <div>
-          <label style={labelSt}>Tags</label>
-          <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.5rem' }}>
-            <input
-              value={tagInput}
-              onChange={e => setTagInput(e.target.value)}
-              onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTag() } }}
-              placeholder="Add tag…"
-              style={{ ...inpSt, flex: 1 }}
-            />
-            <button
-              onClick={addTag} aria-label="Add tag"
-              style={{
-                width: 36, height: 36, flexShrink: 0, borderRadius: '0.4rem', cursor: 'pointer',
-                background: GOLD_BG, border: `1px solid ${GOLD_BORDER}`, color: GOLD,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-              }}
-            >
-              <Plus size={14} aria-hidden="true" />
-            </button>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-            {tags.map(tag => (
-              <span key={tag} style={{
-                display: 'inline-flex', alignItems: 'center', gap: 4,
-                padding: '0.15rem 0.5rem', borderRadius: 999, fontSize: '0.7rem',
-                background: GOLD_BG, border: `1px solid ${GOLD_BORDER}`, color: GOLD,
-              }}>
-                {tag}
-                <button
-                  onClick={() => setTags(tags.filter(t => t !== tag))}
-                  aria-label={`Remove ${tag}`}
-                  style={{ background: 'none', border: 'none', color: GOLD, cursor: 'pointer', padding: 0, lineHeight: 1 }}
-                >✕</button>
-              </span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <label style={labelSt}>Cover Image</label>
-          <label style={{
-            display: 'flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.6rem 0.75rem', borderRadius: '0.4rem',
-            cursor: uploadingImg ? 'not-allowed' : 'pointer',
-            border: '1px dashed #e8e3d8', color: '#7a7264', fontSize: '0.78rem',
-            opacity: uploadingImg ? 0.6 : 1, minHeight: 44,
-          }}>
-            {uploadingImg ? <Loader2 size={14} className="animate-spin" /> : <ImageIcon size={14} aria-hidden="true" />}
-            {uploadingImg ? 'Uploading…' : coverImage ? 'Change image' : 'Upload - auto WebP compressed'}
-            <input type="file" accept="image/*" style={{ display: 'none' }} disabled={uploadingImg} onChange={handleFeaturedImage} />
-          </label>
-          {coverImage && (
-            <div style={{ marginTop: '0.5rem', position: 'relative' }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={coverImage} alt="Cover preview"
-                style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', borderRadius: '0.4rem', border: '1px solid #e8e3d8' }}
-                onError={e => ((e.target as HTMLImageElement).style.display = 'none')}
-              />
-              <button onClick={() => setCoverImage('')} style={{
-                position: 'absolute', top: 6, right: 6, background: '#fff', border: '1px solid #e8e3d8',
-                borderRadius: '50%', width: 24, height: 24, display: 'flex', alignItems: 'center',
-                justifyContent: 'center', cursor: 'pointer', color: '#dc2626',
-              }} aria-label="Remove cover image">
-                <Trash2 size={11} aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* SEO */}
-      <div style={{ ...card, display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <p style={labelSt}>SEO & Open Graph</p>
-          <button
-            onClick={autoFillSEO}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 4, padding: '0.2rem 0.6rem',
-              borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, minHeight: 28,
-              border: '1px solid #e8e3d8', background: '#fafaf9', color: '#7a7264', cursor: 'pointer',
-            }}
-          >
-            <Wand2 size={10} aria-hidden="true" /> Auto-fill
-          </button>
-        </div>
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-            <label style={labelSt}>Meta Title</label>
-            <CharCount value={metaTitle} max={60} />
-          </div>
-          <input value={metaTitle} onChange={e => setMetaTitle(e.target.value)} placeholder={title || 'SEO title…'} style={inpSt} />
-        </div>
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-            <label style={labelSt}>Meta Description</label>
-            <CharCount value={metaDesc} max={160} />
-          </div>
-          <textarea value={metaDesc} onChange={e => setMetaDesc(e.target.value)} rows={3}
-            placeholder="SEO description…" style={{ ...inpSt, resize: 'none' }} />
-        </div>
-        <div>
-          <label style={labelSt}>OG Image (1200×630px)</label>
-          <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-            <input value={ogImage} onChange={e => setOgImage(e.target.value)}
-              placeholder="https://… or upload →" style={{ ...inpSt, flex: 1 }} />
-            <label style={{
-              flexShrink: 0, display: 'flex', alignItems: 'center', gap: 4,
-              padding: '0.45rem 0.65rem', borderRadius: '0.4rem', minHeight: 36,
-              cursor: uploadingOg ? 'not-allowed' : 'pointer',
-              border: `1px solid ${GOLD_BORDER}`, background: GOLD_BG, color: GOLD,
-              fontSize: '0.72rem', fontWeight: 600, whiteSpace: 'nowrap',
-              opacity: uploadingOg ? 0.6 : 1,
-            }}>
-              {uploadingOg ? <Loader2 size={12} className="animate-spin" /> : <ImageIcon size={12} aria-hidden="true" />}
-              {uploadingOg ? 'Uploading…' : 'Upload'}
-              <input type="file" accept="image/*" style={{ display: 'none' }} disabled={uploadingOg} onChange={handleOgImage} />
-            </label>
-          </div>
-          {ogImage && (
-            <div style={{ marginTop: '0.5rem', position: 'relative' }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ogImage} alt="OG preview"
-                style={{ width: '100%', aspectRatio: '1200/630', objectFit: 'cover', borderRadius: '0.4rem', border: '1px solid #e8e3d8' }}
-                onError={e => ((e.target as HTMLImageElement).style.display = 'none')}
-              />
-              <button onClick={() => setOgImage('')} style={{
-                position: 'absolute', top: 6, right: 6, background: '#fff', border: '1px solid #e8e3d8',
-                borderRadius: '50%', width: 24, height: 24, display: 'flex', alignItems: 'center',
-                justifyContent: 'center', cursor: 'pointer', color: '#dc2626',
-              }} aria-label="Remove OG image">
-                <Trash2 size={11} aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
-        {(metaTitle || title) && (
-          <div style={{ background: '#fafaf9', border: '1px solid #e8e3d8', borderRadius: '0.4rem', padding: '0.75rem' }}>
-            <p style={{ fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#b8b0a0', marginBottom: '0.35rem' }}>
-              Google Preview
-            </p>
-            <p style={{ fontSize: '0.82rem', fontWeight: 500, color: '#1a6ef5', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {metaTitle || title}
-            </p>
-            <p style={{ fontSize: '0.68rem', color: '#16a34a' }}>smartautouae.com › blog › {slug || 'post-slug'}</p>
-            <p style={{ fontSize: '0.7rem', color: '#7a7264', marginTop: 2, lineHeight: 1.5,
-              display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-              {metaDesc || excerpt || 'No description set.'}
-            </p>
-          </div>
-        )}
-        {/* Structured Data */}
-        <div style={{ borderTop: '1px solid #f0ece4', paddingTop: '0.875rem' }}>
-          <button
-            onClick={() => setSchemaOpen(v => !v)}
-            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'none', border: 'none', cursor: 'pointer', padding: 0, minHeight: 32 }}
-          >
-            <label style={{ ...labelSt, marginBottom: 0, cursor: 'pointer' }}>Structured Data (Schema)</label>
-            <span style={{ fontSize: '0.68rem', color: '#b8b0a0' }}>{schemaOpen ? '▲ Hide' : '▼ Show'}</span>
-          </button>
-          {schemaOpen && (
-            <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <div>
-                <label style={labelSt}>Schema Type</label>
-                <select value={schemaType} onChange={e => { setSchemaType(e.target.value); if (!schemaCustom) setSchemaCustom(SCHEMA_TEMPLATES[e.target.value] ?? '') }} style={inpSt}>
-                  <option value="Article">Article</option>
-                  <option value="BlogPosting">Blog Posting</option>
-                  <option value="NewsArticle">News Article</option>
-                  <option value="FAQPage">FAQ Page</option>
-                  <option value="HowTo">HowTo</option>
-                  <option value="Product">Product</option>
-                  <option value="Service">Service</option>
-                  <option value="Custom">Custom JSON-LD</option>
-                </select>
-              </div>
-              <button
-                onClick={() => setSchemaCustom(SCHEMA_TEMPLATES[schemaType] ?? '')}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 4,
-                  padding: '0.3rem 0.75rem', borderRadius: 999, width: 'fit-content',
-                  fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer',
-                  border: `1px solid ${GOLD_BORDER}`, background: GOLD_BG, color: GOLD,
-                }}
-              >
-                <Wand2 size={10} aria-hidden="true" /> Load template
-              </button>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
-                  <label style={labelSt}>JSON-LD Code</label>
-                  {schemaCustom && (
-                    <button
-                      onClick={() => { try { JSON.parse(schemaCustom); alert('✓ Valid JSON') } catch (e: unknown) { alert(`Invalid JSON: ${e instanceof Error ? e.message : 'Parse error'}`) } }}
-                      style={{ fontSize: '0.65rem', color: '#7a7264', background: 'none', border: '1px solid #e8e3d8', borderRadius: 999, padding: '0.15rem 0.5rem', cursor: 'pointer' }}
-                    >Validate</button>
-                  )}
-                </div>
-                <textarea
-                  value={schemaCustom} onChange={e => setSchemaCustom(e.target.value)}
-                  rows={10} spellCheck={false}
-                  placeholder={'{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  ...\n}'}
-                  style={{ ...inpSt, fontFamily: 'ui-monospace, "Cascadia Code", monospace', fontSize: '0.72rem', lineHeight: 1.7, resize: 'vertical' }}
-                />
-                <p style={{ fontSize: '0.65rem', color: '#b8b0a0', marginTop: '0.3rem' }}>
-                  Paste or edit raw JSON-LD. Will be injected as{' '}
-                  <code style={{ background: '#f5f3ef', padding: '0 3px', borderRadius: 3 }}>{'<script type="application/ld+json">'}</code>
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+      <button
+        onClick={() => save('draft')} disabled={isPending}
+        style={{
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+          padding: '0.6rem 1rem', borderRadius: '0.5rem', minHeight: 44, flex: 1,
+          fontSize: '0.85rem', fontWeight: 600,
+          border: '1px solid #e8e3d8', background: '#f5f3ef', color: '#1a1814',
+          opacity: isPending ? 0.6 : 1, cursor: isPending ? 'not-allowed' : 'pointer',
+        }}
+      >
+        {isPending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} aria-hidden="true" />}
+        Save as draft
+      </button>
+      <button
+        onClick={() => save('publish')} disabled={isPending}
+        style={{
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+          padding: '0.6rem 1rem', borderRadius: '0.5rem', minHeight: 44, flex: 1,
+          fontSize: '0.85rem', fontWeight: 600,
+          background: GOLD, border: 'none', color: '#fff',
+          opacity: isPending ? 0.6 : 1, cursor: isPending ? 'not-allowed' : 'pointer',
+        }}
+      >
+        {isPending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} aria-hidden="true" />}
+        Publish now
+      </button>
     </>
   )
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f7f6f2' }}>
+    <div style={{ minHeight: '100vh', background: '#f7f6f2', paddingBottom: '5.5rem' }}>
 
-      {/* ── Sticky top bar ── */}
       <header style={{
         position: 'sticky', top: 0, zIndex: 40,
-        background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(12px)',
+        background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(12px)',
         borderBottom: '1px solid #e8e3d8',
         padding: '0 1rem', height: 56,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        gap: '0.5rem',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', minWidth: 0, flex: 1 }}>
-          <Link href="/admin/blog" aria-label="Back" style={{
+          <Link href="/admin/blog" aria-label="Back to posts" style={{
             width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             border: '1px solid #e8e3d8', color: '#7a7264', textDecoration: 'none', background: '#fff',
           }}>
-            <ArrowLeft size={13} aria-hidden="true" />
+            <ArrowLeft size={14} aria-hidden="true" />
           </Link>
-          <div style={{ minWidth: 0 }}>
-            <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#1a1814' }}>
-              {mode === 'new' ? 'New Post' : 'Edit Post'}
-            </span>
-            {/* Hide slug on mobile - too long */}
-            {slug && (
-              <span className="post-editor-slug" style={{ fontSize: '0.68rem', color: '#b8b0a0', marginLeft: '0.5rem', fontFamily: 'monospace' }}>
-                /blog/{slug}
-              </span>
-            )}
-          </div>
+          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#1a1814' }}>
+            {mode === 'new' ? 'New post' : status === 'published' ? 'Live post' : 'Draft'}
+          </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', flexShrink: 0 }}>
-          {/* Preview toggle - icon only on mobile */}
-          <button
-            onClick={() => setPreview(v => !v)}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 5,
-              padding: '0.35rem 0.75rem', borderRadius: 999, minHeight: 36,
-              fontSize: '0.75rem', fontWeight: 500, cursor: 'pointer',
-              border: '1px solid #e8e3d8', background: preview ? GOLD_BG : '#fff',
-              color: preview ? GOLD : '#7a7264', borderColor: preview ? GOLD_BORDER : '#e8e3d8',
-            }}
-          >
-            <Eye size={13} aria-hidden="true" />
-            <span className="post-editor-btn-label">{preview ? 'Edit' : 'Preview'}</span>
-          </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0, position: 'relative' }}>
+          <div className="editor-desktop-actions" style={{ display: 'none', gap: '0.5rem' }}>
+            {saveButtons}
+          </div>
 
-          <button
-            onClick={() => save()} disabled={isPending}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 5,
-              padding: '0.35rem 0.75rem', borderRadius: 999, minHeight: 36,
-              fontSize: '0.75rem', fontWeight: 600,
-              cursor: isPending ? 'not-allowed' : 'pointer',
-              border: '1px solid #e8e3d8', background: '#f5f3ef', color: '#1a1814',
-              opacity: isPending ? 0.6 : 1,
-            }}
-          >
-            {isPending ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} aria-hidden="true" />}
-            <span className="post-editor-btn-label">{saved ? '✓ Saved' : 'Save'}</span>
-          </button>
-
-          {status === 'draft' && (
+          {mode === 'edit' && (
             <button
-              onClick={() => save(true)} disabled={isPending}
+              onClick={() => setMoreOpen((v) => !v)}
               style={{
-                display: 'inline-flex', alignItems: 'center', gap: 5,
-                padding: '0.35rem 0.75rem', borderRadius: 999, minHeight: 36,
-                fontSize: '0.75rem', fontWeight: 600,
-                cursor: isPending ? 'not-allowed' : 'pointer',
-                background: GOLD, border: 'none', color: '#fff', opacity: isPending ? 0.6 : 1,
+                width: 40, height: 40, borderRadius: '0.5rem', flexShrink: 0,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                border: '1px solid #e8e3d8', background: '#fafaf9', color: '#7a7264', cursor: 'pointer',
               }}
+              aria-label="More actions"
             >
-              <Send size={13} aria-hidden="true" />
-              <span className="post-editor-btn-label">Publish</span>
+              <MoreHorizontal size={16} aria-hidden="true" />
             </button>
           )}
 
-          {/* Settings button - mobile only, opens sidebar drawer */}
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="post-editor-settings-btn"
-            style={{
-              display: 'none', // shown via CSS on mobile
-              width: 36, height: 36, borderRadius: '0.4rem', flexShrink: 0,
-              alignItems: 'center', justifyContent: 'center',
-              border: '1px solid #e8e3d8', background: '#fafaf9',
-              color: '#7a7264', cursor: 'pointer',
-            }}
-            aria-label="Post settings"
-          >
-            {/* Simple sliders icon */}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
-              <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/>
-              <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/>
-              <circle cx="9" cy="18" r="2" fill="currentColor" stroke="none"/>
-            </svg>
-          </button>
+          {moreOpen && (
+            <>
+              <div onClick={() => setMoreOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 45 }} aria-hidden="true" />
+              <div style={{
+                position: 'absolute', top: 48, right: 0, zIndex: 46, minWidth: 190,
+                background: '#fff', border: '1px solid #e8e3d8', borderRadius: '0.6rem',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.12)', overflow: 'hidden',
+              }}>
+                {status === 'published' && (
+                  <button
+                    onClick={takeOffline}
+                    style={{
+                      width: '100%', display: 'flex', alignItems: 'center', gap: 8,
+                      padding: '0.75rem 1rem', minHeight: 44, background: 'none', border: 'none',
+                      color: '#1a1814', fontSize: '0.82rem', cursor: 'pointer', textAlign: 'left',
+                    }}
+                  >
+                    <EyeOff size={14} aria-hidden="true" /> Take offline
+                  </button>
+                )}
+                <button
+                  onClick={() => { setMoreOpen(false); setConfirmDelete(true) }}
+                  style={{
+                    width: '100%', display: 'flex', alignItems: 'center', gap: 8,
+                    padding: '0.75rem 1rem', minHeight: 44, background: 'none', border: 'none',
+                    borderTop: status === 'published' ? '1px solid #f0ece4' : 'none',
+                    color: '#dc2626', fontSize: '0.82rem', cursor: 'pointer', textAlign: 'left',
+                  }}
+                >
+                  <Trash2 size={14} aria-hidden="true" /> Delete post
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </header>
 
-      {/* ── Mobile sidebar drawer overlay ── */}
-      {sidebarOpen && (
-        <div
-          onClick={() => setSidebarOpen(false)}
-          style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(2px)' }}
-          aria-hidden="true"
-        />
+      {confirmDelete && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 70, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', background: 'rgba(0,0,0,0.35)' }}>
+          <div style={{ background: '#fff', borderRadius: '0.75rem', padding: '1.5rem', maxWidth: 360, width: '100%' }}>
+            <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#1a1814', marginBottom: '0.5rem' }}>Delete this post?</p>
+            <p style={{ fontSize: '0.85rem', color: '#7a7264', marginBottom: '1.25rem' }}>This can&apos;t be undone.</p>
+            <div style={{ display: 'flex', gap: '0.75rem' }}>
+              <button onClick={() => setConfirmDelete(false)} style={{ flex: 1, minHeight: 44, padding: '0.6rem', borderRadius: '0.5rem', border: '1px solid #e8e3d8', background: '#fff', color: '#1a1814', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}>
+                Cancel
+              </button>
+              <button onClick={confirmAndDelete} disabled={isPending} style={{ flex: 1, minHeight: 44, padding: '0.6rem', borderRadius: '0.5rem', border: 'none', background: '#dc2626', color: '#fff', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer', opacity: isPending ? 0.6 : 1 }}>
+                {isPending ? 'Deleting…' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
-      {/* ── Mobile sidebar drawer ── */}
-      <div style={{
-        position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 60,
-        width: 'min(340px, 92vw)',
-        background: '#f7f6f2',
-        borderLeft: '1px solid #e8e3d8',
-        overflowY: 'auto',
-        display: 'flex', flexDirection: 'column',
-        transform: sidebarOpen ? 'translateX(0)' : 'translateX(100%)',
-        transition: 'transform 280ms cubic-bezier(0.16,1,0.3,1)',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem', borderBottom: '1px solid #e8e3d8', flexShrink: 0 }}>
-          <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#1a1814' }}>Post Settings</span>
-          <button onClick={() => setSidebarOpen(false)} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '0.5rem', color: '#7a7264', background: 'none', border: 'none', cursor: 'pointer' }} aria-label="Close">
-            <X size={16} />
-          </button>
-        </div>
-        <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <SidebarContent />
-        </div>
-      </div>
+      <main style={{ maxWidth: 720, margin: '0 auto', padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
 
-      {/* ── Body ── */}
-      <main style={{ maxWidth: 1100, margin: '0 auto', padding: '1.25rem 1rem' }}>
         {error && (
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.65rem 1rem', borderRadius: '0.5rem', marginBottom: '1rem',
-            background: '#fef2f2', border: '1px solid #fca5a5', color: '#dc2626', fontSize: '0.8rem',
-          }}>
+          <div style={{ padding: '0.75rem 1rem', borderRadius: '0.5rem', background: '#fef2f2', border: '1px solid #fca5a5', color: '#dc2626', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             {error}
-            <button onClick={() => setError(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#dc2626', cursor: 'pointer' }} aria-label="Dismiss">
-              <X size={13} aria-hidden="true" />
-            </button>
+            <button onClick={() => setError(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#dc2626', cursor: 'pointer' }} aria-label="Dismiss"><X size={14} /></button>
+          </div>
+        )}
+        {success && (
+          <div style={{ padding: '0.75rem 1rem', borderRadius: '0.5rem', background: '#f0fdf4', border: '1px solid #86efac', color: '#16a34a', fontSize: '0.85rem' }}>
+            {success}
           </div>
         )}
 
-        {/* 2-col on desktop, 1-col on mobile */}
-        <div className="post-editor-grid">
-          {/* Main column */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {/* Title + slug */}
-            <div style={card}>
-              <label style={labelSt}>Title *</label>
-              <input
-                value={title} onChange={e => handleTitleChange(e.target.value)}
-                placeholder="Your post title…"
-                style={{ ...inpSt, fontSize: '1.1rem', fontWeight: 700, background: 'transparent', border: 'none', padding: '0', marginBottom: '0.5rem' }}
-              />
-              {slug && (
-                <p style={{ fontSize: '0.68rem', color: '#b8b0a0', fontFamily: 'monospace', marginBottom: '0.5rem' }}>
-                  /blog/{slug}
-                </p>
-              )}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #f0ece4', flexWrap: 'wrap' }}>
-                <label style={{ ...labelSt, marginBottom: 0, whiteSpace: 'nowrap' }}>Slug</label>
+        <div style={card}>
+          <label style={labelSt} htmlFor="post-title">Title</label>
+          <input id="post-title" value={title} onChange={(e) => handleTitleChange(e.target.value)} placeholder="Your post title" style={inpSt} />
+
+          <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #f0ece4' }}>
+            <label style={labelSt}>Web address</label>
+            {slugEditing ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.78rem', color: '#b8b0a0' }}>smartautouae.ae/blog/</span>
                 <input
-                  value={slug} onChange={e => setSlug(slugify(e.target.value))}
-                  readOnly={mode === 'edit'} placeholder="post-slug"
-                  style={{ ...inpSt, flex: 1, fontSize: '0.78rem', minWidth: 120 }}
+                  value={slug} onChange={(e) => setSlug(slugify(e.target.value))}
+                  style={{ ...inpSt, flex: 1, minWidth: 140 }}
                 />
-              </div>
-            </div>
-
-            {/* Excerpt */}
-            <div style={card}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                <label style={labelSt}>Excerpt</label>
-                <CharCount value={excerpt} max={200} />
-              </div>
-              <textarea value={excerpt} onChange={e => setExcerpt(e.target.value)} rows={2}
-                placeholder="Short description for post cards and SEO…"
-                style={{ ...inpSt, resize: 'none' }} />
-            </div>
-
-            {/* Editor / Preview */}
-            {preview ? (
-              <div style={card}>
-                <p style={{ ...labelSt, marginBottom: '1rem' }}>Preview</p>
-                <div className="prose prose-neutral max-w-none text-sm" dangerouslySetInnerHTML={{ __html: content }} />
+                <button onClick={() => setSlugEditing(false)} style={{ fontSize: '0.78rem', color: GOLD, background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>Done</button>
               </div>
             ) : (
-              <RichEditor value={content} onChange={setContent} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.78rem', color: '#7a7264', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+                  smartautouae.ae/blog/{slug || '…'}
+                </span>
+                <button onClick={() => setSlugEditing(true)} style={{ fontSize: '0.78rem', color: GOLD, background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                  change
+                </button>
+              </div>
             )}
           </div>
+        </div>
 
-          {/* Desktop sidebar */}
-          <div className="post-editor-sidebar" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', position: 'sticky', top: 68 }}>
-            <SidebarContent />
+        <div style={card}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.4rem' }}>
+            <label style={{ ...labelSt, marginBottom: 0 }} htmlFor="post-meta">Short description for Google</label>
+            <CharHint value={metaDescription} aimLow={120} aimHigh={155} max={320} />
+          </div>
+          <textarea
+            id="post-meta" value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)}
+            rows={3} placeholder="What this post is about, in one or two sentences…"
+            style={{ ...inpSt, resize: 'none' }}
+          />
+        </div>
+
+        <div style={card}>
+          <label style={labelSt}>Cover photo</label>
+          <label style={{
+            display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+            padding: '0.65rem 1rem', borderRadius: '0.5rem', minHeight: 44,
+            cursor: uploadingCover ? 'not-allowed' : 'pointer',
+            border: '1px dashed #e8e3d8', color: '#7a7264', fontSize: '0.82rem',
+            opacity: uploadingCover ? 0.6 : 1,
+          }}>
+            {uploadingCover ? <Loader2 size={15} className="animate-spin" /> : <ImageIcon size={15} aria-hidden="true" />}
+            {uploadingCover ? 'Uploading…' : coverImageUrl ? 'Change photo' : 'Upload photo'}
+            <input type="file" accept="image/*" style={{ display: 'none' }} disabled={uploadingCover} onChange={handleCoverFile} />
+          </label>
+
+          {coverImageUrl && (
+            <div style={{ marginTop: '0.75rem', position: 'relative' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={coverImageUrl} alt={coverAlt}
+                style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', borderRadius: '0.5rem', border: '1px solid #e8e3d8' }}
+              />
+              <button onClick={() => setCoverImageUrl('')} style={{
+                position: 'absolute', top: 8, right: 8, background: '#fff', border: '1px solid #e8e3d8',
+                borderRadius: '50%', width: 30, height: 30, display: 'flex', alignItems: 'center',
+                justifyContent: 'center', cursor: 'pointer', color: '#dc2626',
+              }} aria-label="Remove cover photo">
+                <Trash2 size={13} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          <div style={{ marginTop: '0.75rem' }}>
+            <label style={labelSt} htmlFor="cover-alt">Describe the photo</label>
+            <input id="cover-alt" value={coverAlt} onChange={(e) => setCoverAlt(e.target.value)} placeholder="e.g. Black car with ceramic coating in Dubai" style={inpSt} />
           </div>
         </div>
+
+        <div style={card}>
+          <label style={labelSt}>Post text</label>
+          <RichEditor value={body} onChange={setBody} />
+        </div>
+
+        <div style={card}>
+          <label style={labelSt} htmlFor="post-date">Publish date</label>
+          <input id="post-date" type="date" value={publishedAt} onChange={(e) => setPublishedAt(e.target.value)} style={{ ...inpSt, maxWidth: 220 }} />
+          <p style={{ fontSize: '0.75rem', color: '#b8b0a0', marginTop: '0.4rem' }}>Defaults to today when you publish.</p>
+        </div>
+
       </main>
 
+      <div className="editor-mobile-bar" style={{
+        display: 'flex', gap: '0.6rem',
+        position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 50,
+        padding: '0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom))',
+        background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(12px)',
+        borderTop: '1px solid #e8e3d8',
+      }}>
+        {saveButtons}
+      </div>
+
       <style>{`
-        .post-editor-grid {
-          display: grid;
-          grid-template-columns: 1fr 300px;
-          gap: 1.25rem;
-          align-items: start;
-        }
-        @media (max-width: 768px) {
-          .post-editor-grid            { grid-template-columns: 1fr; }
-          .post-editor-sidebar         { display: none !important; }
-          .post-editor-settings-btn    { display: inline-flex !important; }
-          .post-editor-btn-label       { display: none; }
-          .post-editor-slug            { display: none; }
+        @media (min-width: 769px) {
+          .editor-mobile-bar     { display: none !important; }
+          .editor-desktop-actions { display: flex !important; }
         }
       `}</style>
     </div>

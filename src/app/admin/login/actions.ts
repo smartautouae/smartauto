@@ -3,7 +3,7 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 
-export async function loginAction(email: string, password: string): Promise<string | null> {
+export async function loginAction(email: string, password: string, redirectTo?: string): Promise<string | null> {
   const cookieStore = await cookies()
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -23,5 +23,8 @@ export async function loginAction(email: string, password: string): Promise<stri
 
   if (error) return error.message
 
-  redirect('/admin/seo')
+  const target = redirectTo && redirectTo.startsWith('/admin') && !redirectTo.startsWith('//')
+    ? redirectTo
+    : '/admin/blog'
+  redirect(target)
 }

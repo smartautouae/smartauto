@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { Eye, EyeOff, LogIn, AlertCircle, Loader2 } from 'lucide-react'
 import { loginAction } from './actions'
 
@@ -22,11 +23,15 @@ const inputBase: React.CSSProperties = {
 }
 
 export default function AdminLoginPage() {
+  const searchParams = useSearchParams()
+  const redirectTo   = searchParams.get('redirect') ?? undefined
+  const denied       = searchParams.get('denied') === '1'
+
   const [email,    setEmail]    = useState('')
   const [password, setPassword] = useState('')
   const [showPass, setShowPass] = useState(false)
   const [loading,  setLoading]  = useState(false)
-  const [error,    setError]    = useState('')
+  const [error,    setError]    = useState(denied ? "You're signed in, but this account can't access the admin area." : '')
   const [shake,    setShake]    = useState(false)
 
   const emailRef = useRef<HTMLInputElement>(null)
@@ -47,7 +52,7 @@ export default function AdminLoginPage() {
     setLoading(true)
     setError('')
 
-    const err = await loginAction(email, password)
+    const err = await loginAction(email, password, redirectTo)
     if (err) {
       setError('Invalid email or password.')
       triggerShake()

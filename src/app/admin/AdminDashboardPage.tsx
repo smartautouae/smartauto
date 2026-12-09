@@ -7,6 +7,7 @@ import {
   Clock, TrendingUp, ArrowRight, RefreshCw,
   Globe, Layers, MessageSquare, Star,
 } from 'lucide-react'
+import { getAdminDashboardSummary } from '@/lib/blog/admin'
 
 const GOLD      = '#b8860b'
 const GOLD2     = '#d4a017'
@@ -29,7 +30,7 @@ type RecentPost = {
   title:      string
   slug:       string
   status:     'published' | 'draft'
-  created_at: string
+  updated_at: string
 }
 
 type DashboardData = {
@@ -169,18 +170,12 @@ export default function AdminDashboardPage() {
   setLoading(true)
   setError('')
   try {
-    const [seoRes, blogRes] = await Promise.all([
-      fetch('/api/admin/seo',          { credentials: 'include' }),
-      fetch('/api/admin/blog?limit=5', { credentials: 'include' }),
+    const [seoRes, blogSummary] = await Promise.all([
+      fetch('/api/admin/seo', { credentials: 'include' }),
+      getAdminDashboardSummary(),
     ])
 
-    console.log('SEO status:',  seoRes.status)
-    console.log('Blog status:', blogRes.status)
-
     const seoPages: Record<string, unknown>[] = seoRes.ok ? await seoRes.json() : []
-    const blogData = blogRes.ok ? await blogRes.json() : { posts: [], total: 0 }
-
-    console.log('Blog data:', blogData)
 
     const complete  = seoPages.filter((p) => p.title && p.description && p.og_image).length
     const noTitle   = seoPages.filter((p) => !p.title).length
@@ -189,8 +184,8 @@ export default function AdminDashboardPage() {
 
     setData({
       seo: { total: seoPages.length, complete, incomplete: seoPages.length - complete, noTitle, noDesc, noOgImage },
-      recentPosts: blogData.posts ?? [],
-      totalPosts:  blogData.total ?? 0,
+      recentPosts: blogSummary.recentPosts,
+      totalPosts:  blogSummary.totalPosts,
     })
   } catch (err) {
     console.error('Dashboard load error:', err)
@@ -390,7 +385,7 @@ return (
                         <p style={{ fontSize: '0.82rem', fontWeight: 500, color: '#1a1814', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {post.title}
                         </p>
-                        <p style={{ fontSize: '0.7rem', color: '#b8b0a0' }}>{timeAgo(post.created_at)}</p>
+                        <p style={{ fontSize: '0.7rem', color: '#b8b0a0' }}>{timeAgo(post.updated_at)}</p>
                       </div>
                       <span style={{
                         fontSize: '0.65rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em',

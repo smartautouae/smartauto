@@ -10,17 +10,30 @@ const supabaseAdmin = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 )
 
+async function isBlogAdminUser(userId: string): Promise<boolean> {
+  const { data, error } = await supabaseAdmin
+    .from('blog_admins')
+    .select('user_id')
+    .eq('user_id', userId)
+    .maybeSingle()
+  if (error) {
+    console.log('❌ blog_admins lookup failed:', error.message)
+    return false
+  }
+  return !!data
+}
+
 async function isAuthorized(req: NextRequest): Promise<boolean> {
   // 1. Try Bearer token first
   const authHeader = req.headers.get('authorization')
   if (authHeader?.startsWith('Bearer ')) {
     const token = authHeader.slice(7)
     const { data: { user }, error } = await supabaseAdmin.auth.getUser(token)
-    if (!error && user) {
+    if (!error && user && (await isBlogAdminUser(user.id))) {
       console.log('✅ Authorized via Bearer token:', user.email)
       return true
     }
-    console.log('❌ Bearer token invalid:', error?.message)
+    console.log('❌ Bearer token invalid or not a blog admin:', error?.message)
   }
 
   // 2. Fall back to cookie session
@@ -39,7 +52,8 @@ async function isAuthorized(req: NextRequest): Promise<boolean> {
   )
   const { data: { user } } = await supabase.auth.getUser()
   console.log('🍪 Cookie auth user:', user?.email ?? 'null')
-  return !!user
+  if (!user) return false
+  return isBlogAdminUser(user.id)
 }
 
 // [...route] gives string[] e.g. ['services', 'ceramic-coating']

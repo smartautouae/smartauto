@@ -1,19 +1,14 @@
 import { notFound } from 'next/navigation'
-import { supabaseAdmin } from '@/lib/supabase'
+import { getAdminPostById } from '@/lib/blog/admin'
 import PostEditor from '@/components/admin/PostEditor'
 
 type Props = { params: Promise<{ id: string }> }
 
 export default async function EditPostPage({ params }: Props) {
   const { id } = await params
+  const post = await getAdminPostById(id)
 
-  const { data: post, error } = await supabaseAdmin
-    .from('blog_posts')
-    .select('*')
-    .eq('id', id)
-    .single()
-
-  if (!post || error) notFound()
+  if (!post) notFound()
 
   return <PostEditor mode="edit" post={post} />
 }

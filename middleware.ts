@@ -50,6 +50,14 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
+  const { data: isBlogAdmin, error: isBlogAdminError } = await supabase.rpc('is_blog_admin')
+  if (isBlogAdminError || !isBlogAdmin) {
+    const loginUrl = new URL('/admin/login', req.url)
+    loginUrl.searchParams.set('redirect', pathname)
+    loginUrl.searchParams.set('denied', '1')
+    return NextResponse.redirect(loginUrl)
+  }
+
   // Inject x-pathname for server components that need it
   res.headers.set('x-pathname', pathname)
   return res
