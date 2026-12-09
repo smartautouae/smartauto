@@ -247,7 +247,7 @@ export default function TestimonialsPage() {
               <p className="mb-10 leading-[1.9] max-w-2xl mx-auto"
                 style={{ color: "rgba(255,255,255,0.5)", fontSize: "clamp(0.95rem,1.3vw,1.05rem)" }}>
                 Over{" "}
-                <strong style={{ color: "rgba(255,255,255,0.8)" }}>168 Google reviews</strong>{" "}
+                <strong style={{ color: "rgba(255,255,255,0.8)" }}>600 Google reviews</strong>{" "}
                 from real customers across Dubai and Sharjah. Car tinting, villa tinting,
                 commercial window films, smart film, and surface protection -
                 read what our customers say about every service we offer.
