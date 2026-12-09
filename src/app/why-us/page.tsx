@@ -33,7 +33,7 @@ const cardBdr  = "rgba(255,255,255,0.06)";
 const stats = [
   { value: "15+",  label: "Years Experience",   desc: "15+ years of professional installations across Dubai & Sharjah" },
   { value: "4",    label: "Branches",            desc: "MotorCity · Al Quoz · Mirdif · Sharjah - open every day" },
-  { value: "600+", label: "5-Star Reviews",      desc: "Verified Google reviews from real customers across the UAE" },
+  { value: "600+", label: "Google Reviews",      desc: "Google reviews from real customers across the UAE" },
   { value: "3",    label: "Authorised Brands",   desc: "3M USA · Global USA · Totalgard - UAE authorised applicator" },
 ];
 
@@ -62,8 +62,8 @@ const reasons = [
   {
     icon: Star,
     number: "04",
-    title: "600+ Verified 5-Star Reviews",
-    desc: "Over 600 verified 5-star Google reviews from real customers across Dubai and Sharjah. Our reviews reflect consistent feedback on three things: exceptional product quality, professional installation standards, and outstanding customer service. Every review is from a real person with a real experience - not curated or filtered.",
+    title: "600+ Google Reviews",
+    desc: "Over 600 Google reviews from real customers across Dubai and Sharjah. Our reviews reflect consistent feedback on three things: exceptional product quality, professional installation standards, and outstanding customer service. Every review is from a real person with a real experience - not curated or filtered.",
     highlight: "600+ Google Reviews · Real Customers",
   },
   {
@@ -188,7 +188,7 @@ export default function WhyUsPage() {
               <div className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8 text-[10px] tracking-[0.3em] uppercase"
                 style={{ borderColor: "rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.05)", color: gold }}>
                 <Star size={10} fill={gold} strokeWidth={0} />
-                UAE Authorised · 15+ Years · 4 Branches · 600+ 5-Star Reviews
+                UAE Authorised · 15+ Years · 4 Branches · 600+ Google Reviews
               </div>
 
               <h1 className="font-bold leading-[1.05] mb-5"
@@ -297,7 +297,7 @@ export default function WhyUsPage() {
               </h2>
               <p className="max-w-xl mx-auto text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
                 From authorised brand partnerships and certified installation teams
-                to 4 convenient branches and 600+ verified reviews -
+                to 4 convenient branches and 600+ reviews -
                 here's exactly what sets us apart.
               </p>
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
@@ -360,9 +360,9 @@ export default function WhyUsPage() {
               </span>
               <h2 className="font-bold leading-snug mb-4"
                 style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
-                600+ Verified 5-Star{" "}
+                600+{" "}
                 <span style={{ background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                  Reviews
+                  Google Reviews
                 </span>
               </h2>
               <p className="max-w-xl mx-auto text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
@@ -495,7 +495,7 @@ export default function WhyUsPage() {
                 </h2>
                 <p className="mb-8 max-w-lg mx-auto text-sm leading-[1.9]"
                   style={{ color: "rgba(255,255,255,0.4)" }}>
-                  15+ years · 4 branches · 600+ 5-star reviews · UAE authorised applicator.
+                  15+ years · 4 branches · 600+ Google reviews · UAE authorised applicator.
                   Free consultation for all residential, commercial &amp; automotive services.
                   Open every day 11AM – 9PM across Dubai &amp; Sharjah.
                 </p>

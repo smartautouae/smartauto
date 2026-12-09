@@ -374,27 +374,20 @@ export default function ContactPage() {
 
                   {/* Branch info */}
                   <div className="p-7">
-                    <div className="flex items-start justify-between gap-4 mb-5">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-widest uppercase"
-                            style={{ background: branch.colorBg, border: `1px solid ${branch.colorBdr}`, color: branch.color }}>
-                            {branch.tag}
-                          </span>
-                        </div>
-                        <h3 className="font-bold text-[20px]"
-                          style={{ fontFamily: "var(--font-playfair),serif", color: "#fff" }}>
-                          {branch.name}
-                        </h3>
-                        <p className="text-[13px] mt-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>
-                          {branch.city}, UAE
-                        </p>
+                    <div className="mb-5">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-widest uppercase"
+                          style={{ background: branch.colorBg, border: `1px solid ${branch.colorBdr}`, color: branch.color }}>
+                          {branch.tag}
+                        </span>
                       </div>
-                      <div className="flex items-center gap-1 flex-shrink-0 mt-1">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} size={10} fill={gold} strokeWidth={0} style={{ color: gold }} />
-                        ))}
-                      </div>
+                      <h3 className="font-bold text-[20px]"
+                        style={{ fontFamily: "var(--font-playfair),serif", color: "#fff" }}>
+                        {branch.name}
+                      </h3>
+                      <p className="text-[13px] mt-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>
+                        {branch.city}, UAE
+                      </p>
                     </div>
 
                     <div className="flex flex-col gap-3 mb-6">

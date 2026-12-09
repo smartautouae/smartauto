@@ -870,7 +870,7 @@ export default function CarDetailingPage() {
                   style={{ background: "linear-gradient(to right,rgba(0,0,0,0.4) 0%,transparent 70%)" }} />
                 <div className="absolute bottom-6 left-6 flex gap-3">
                   {[
-                    { val: "600+", label: "Reviews" },
+                    { val: "600+", label: "Google Reviews" },
                     { val: "4",    label: "Branches" },
                     { val: "15+",  label: "Yrs Exp." },
                   ].map((s) => (

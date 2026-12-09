@@ -82,7 +82,7 @@ export default function GalleryPage() {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 {[
                   { v: "1000+", l: "Projects Completed" },
-                  { v: "600+",  l: "5-Star Reviews" },
+                  { v: "600+",  l: "Google Reviews" },
                   { v: "15+",   l: "Years Experience" },
                   { v: "4",     l: "Branches" },
                 ].map((s) => (

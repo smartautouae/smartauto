@@ -646,7 +646,7 @@ export default function SwitchableSmartFilmPage() {
                   {[
                     { val: "15+",  label: "Yrs Exp." },
                     { val: "4",    label: "Branches" },
-                    { val: "600+", label: "Reviews" },
+                    { val: "600+", label: "Google Reviews" },
                   ].map((s) => (
                     <div key={s.label} className="rounded-xl px-4 py-3 text-center border backdrop-blur-md"
                       style={{ background: "rgba(0,0,0,0.8)", border: "1px solid rgba(201,168,76,0.2)" }}>

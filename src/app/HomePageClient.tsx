@@ -115,12 +115,12 @@ const steps = [
 ];
 
 const testimonials = [
-  { name: "Mohammed Maaeez",         role: "Verified Google Review", date: "Feb 2026", rating: 5, text: "Amazing service with amazing staff (Subeer and Team). Being very genuine to their work. Loved the service." },
+  { name: "Mohammed Maaeez",         role: "Google Review", date: "Feb 2026", rating: 5, text: "Amazing service with amazing staff (Subeer and Team). Being very genuine to their work. Loved the service." },
   { name: "Ratheesh Vadakkeveliyil", role: "Harley Davidson Owner",  date: "Dec 2025", rating: 5, text: "Outstanding quality for my Harley Davidson - ceramic coating and polishing done to perfection. Reasonable charges and they offer yearly boosting for free. Highly recommend Smart Auto Care!" },
-  { name: "Suraj Nair",              role: "Verified Google Review", date: "Dec 2025", rating: 5, text: "They are fast and reasonably priced. Have done tinting for 3 cars from them. They provide 5 years warranty. Will keep coming back." },
-  { name: "Abdullah Rehman",         role: "Verified Google Review", date: "Nov 2025", rating: 5, text: "Amazing service for detailing and tints. Given them all my cars and they've always taken care of me. Best in Dubai." },
+  { name: "Suraj Nair",              role: "Google Review", date: "Dec 2025", rating: 5, text: "They are fast and reasonably priced. Have done tinting for 3 cars from them. They provide 5 years warranty. Will keep coming back." },
+  { name: "Abdullah Rehman",         role: "Google Review", date: "Nov 2025", rating: 5, text: "Amazing service for detailing and tints. Given them all my cars and they've always taken care of me. Best in Dubai." },
   { name: "Maryam Yousuf",           role: "Uptown Mall Visit",      date: "Nov 2025", rating: 5, text: "Visited the Uptown Mall branch - Subeer was cooperative and did an excellent job at a very affordable price. Will visit again." },
-  { name: "Jesto Joseph",            role: "Verified Google Review", date: "Oct 2025", rating: 5, text: "Excellent work in tinting - it's crystal clear from inside. I can drive my car now with much more safety and comfort. Highly recommended!" },
+  { name: "Jesto Joseph",            role: "Google Review", date: "Oct 2025", rating: 5, text: "Excellent work in tinting - it's crystal clear from inside. I can drive my car now with much more safety and comfort. Highly recommended!" },
 ];
 
 const goldGrad = "linear-gradient(135deg,#C9A84C,#E8C96A)";
@@ -739,7 +739,7 @@ export default function Home() {
               { value: "600+", label: "Google Reviews" },
               { value: "4",    label: "Branches" },
               { value: "15+",  label: "Years in UAE" },
-              { value: "5★",   label: "Avg Rating" },
+              { value: "4.7+", label: "on Google" },
             ].map((s, i) => (
               <div key={s.label} className={`text-center px-3 ${i !== 3 ? "border-r border-gold/15" : ""}`}>
                 <div className="gold-text font-bold leading-none mb-1.5"
@@ -975,7 +975,7 @@ export default function Home() {
       <section id="testimonials" className="py-24" style={{ backgroundColor: "#080808" }}>
         <div className="w-full max-w-7xl mx-auto px-6">
           <motion.div ref={testimonialsRef} variants={fadeUp} initial="hidden" animate={tInView ? "show" : "hidden"}>
-            <SectionHeader eyebrow="600+ Verified Google Reviews" title="Trusted Car Protection in" highlight="the UAE" />
+            <SectionHeader eyebrow="600+ Google Reviews" title="Trusted Car Protection in" highlight="the UAE" />
             <div className="mb-14" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

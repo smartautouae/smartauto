@@ -12,7 +12,7 @@ import { buildMetadata } from "@/lib/metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/testimonials', {
     title: 'Customer Reviews | Smart Auto UAE | Dubai & Sharjah',
-    description: 'See what our customers say about Smart Auto UAE. Hundreds of 5-star reviews for window tinting, PPF, ceramic coating and smart film in Dubai & Sharjah.',
+    description: 'See what our customers say about Smart Auto UAE. Hundreds of Google reviews for window tinting, PPF, ceramic coating and smart film in Dubai & Sharjah.',
   })
 }
 
@@ -26,8 +26,7 @@ const cardBdr  = "rgba(255,255,255,0.06)";
 // ── DATA ───────────────────────────────────────────────────────────────────
 
 const overallStats = [
-  { value: "600+", label: "5-Star Reviews",    sub: "Verified on Google" },
-  { value: "4.9",  label: "Average Rating",    sub: "Out of 5 stars" },
+  { value: "600+", label: "Google Reviews",    sub: "On Google" },
   { value: "15+",  label: "Years Trusted",     sub: "Dubai & Sharjah" },
   { value: "4",    label: "Branches",          sub: "MotorCity · Al Quoz · Mirdif · Sharjah" },
 ];
@@ -234,7 +233,7 @@ export default function TestimonialsPage() {
 
               <div className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8 text-[10px] tracking-[0.3em] uppercase"
                 style={{ borderColor: "rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.05)", color: gold }}>
-                600+ Verified Google Reviews · 4.9 Star Rating · Dubai & Sharjah
+                600+ Google reviews
               </div>
 
               <h1 className="font-bold leading-[1.05] mb-5"
@@ -248,7 +247,7 @@ export default function TestimonialsPage() {
               <p className="mb-10 leading-[1.9] max-w-2xl mx-auto"
                 style={{ color: "rgba(255,255,255,0.5)", fontSize: "clamp(0.95rem,1.3vw,1.05rem)" }}>
                 Over{" "}
-                <strong style={{ color: "rgba(255,255,255,0.8)" }}>168 verified 5-star Google reviews</strong>{" "}
+                <strong style={{ color: "rgba(255,255,255,0.8)" }}>168 Google reviews</strong>{" "}
                 from real customers across Dubai and Sharjah. Car tinting, villa tinting,
                 commercial window films, smart film, and surface protection -
                 read what our customers say about every service we offer.
@@ -397,7 +396,7 @@ export default function TestimonialsPage() {
               Join 600+ Happy Customers
             </h2>
             <p className="text-sm mb-7 leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
-              Read all our verified reviews on Google, or leave your own after your experience with Smart Auto UAE.
+              Read all our reviews on Google, or leave your own after your experience with Smart Auto UAE.
             </p>
             <div className="flex items-center justify-center gap-4 flex-wrap">
               <a href="https://g.page/r/smartautouae/review"
@@ -438,7 +437,7 @@ export default function TestimonialsPage() {
                 </div>
                 <p className="text-[10px] tracking-[0.35em] uppercase mb-5"
                   style={{ color: "rgba(201,168,76,0.6)" }}>
-                  600+ 5-Star Reviews · UAE Authorised · Dubai &amp; Sharjah
+                  600+ Google Reviews · UAE Authorised · Dubai &amp; Sharjah
                 </p>
                 <h2 className="font-bold mb-4"
                   style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
