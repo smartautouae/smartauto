@@ -92,9 +92,9 @@ export default async function BlogPostPage({ params }: Props) {
       name: 'Smart Auto UAE',
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/icons/icon-512.png`,
-        width: 132,
-        height: 101,
+        url: `${SITE_URL}/images/logo.png`,
+        width: 660,
+        height: 505,
       },
     },
     mainEntityOfPage: canonical,
