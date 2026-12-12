@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
+import { branchEntities, faqSchema, JsonLd } from "@/lib/schema";
+import { homeFaqs } from "@/lib/homeFaqs";
 import HomePageClient from "./HomePageClient"
 
 export const dynamic = 'force-dynamic'
@@ -14,5 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 
 export default function Page() {
-  return <HomePageClient />
+  return (
+    <>
+      <JsonLd data={branchEntities()} />
+      <JsonLd data={faqSchema(homeFaqs)} />
+      <HomePageClient />
+    </>
+  )
 }

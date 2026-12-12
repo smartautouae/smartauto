@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Self-healing PPF installation in Dubai & Sharjah. 3M & TotalGard certified. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/paint-protection-film-dubai-sharjah', {
     title: 'Paint Protection Film Dubai & Sharjah | Smart Auto UAE',
-    description: 'Self-healing PPF installation in Dubai & Sharjah. 3M & TotalGard certified. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 
@@ -251,6 +254,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function PPFPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Paint Protection Film (PPF)',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/paint-protection-film-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 
@@ -636,7 +645,7 @@ export default function PPFPage() {
                     { icon: Award,       text: "5 premium PPF brands including exclusive Smart Pro" },
                     { icon: ShieldCheck, text: "5-year warranty on all PPF installations" },
                     { icon: MapPin,      text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
-                    { icon: Clock,       text: "Open every day 10AM – 10PM, walk-ins welcome" },
+                    { icon: Clock,       text: "Open every day 11AM – 9PM, walk-ins welcome" },
                   ].map((item) => (
                     <div key={item.text} className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"

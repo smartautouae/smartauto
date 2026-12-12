@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Professional nano ceramic coating in Dubai & Sharjah. 9H hardness, long-lasting gloss & protection. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/nano-ceramic-coating-dubai-sharjah', {
     title: 'Nano Ceramic Coating Dubai & Sharjah | Smart Auto UAE',
-    description: 'Professional nano ceramic coating in Dubai & Sharjah. 9H hardness, long-lasting gloss & protection. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 // ── CONSTANTS ──────────────────────────────────────────────────────────────
@@ -283,6 +286,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function NanoCeramicCoatingPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Nano Ceramic Coating',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/nano-ceramic-coating-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

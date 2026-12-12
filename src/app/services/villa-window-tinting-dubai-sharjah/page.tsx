@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Professional villa and residential window tinting in Dubai & Sharjah. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/villa-window-tinting-dubai-sharjah', {
     title: 'Villa Window Tinting Dubai & Sharjah | Smart Auto UAE',
-    description: 'Professional villa and residential window tinting in Dubai & Sharjah. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 
@@ -212,7 +215,7 @@ const faqs = [
   },
   {
     q: "Will window tinting make my villa darker inside?",
-    a: "Not significantly. Our premium 3M, Global USA, and Totalgard films are engineered to reject heat and UV rays while maintaining excellent visible light transmission. Many films are virtually invisible from the inside - your rooms remain bright and naturally lit while solar heat and glare are dramatically reduced.",
+    a: "Not significantly. Our premium 3M, Global USA, and Totalgard films are engineered to reject heat and UV rays while keeping rooms bright. Many films are virtually invisible from the inside - your rooms remain bright and naturally lit while solar heat and glare are dramatically reduced.",
   },
   {
     q: "How much heat does villa window tinting block?",
@@ -265,6 +268,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function VillaWindowTintingPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Villa Window Tinting',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/villa-window-tinting-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

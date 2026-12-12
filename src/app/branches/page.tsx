@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { buildMetadata } from "@/lib/metadata";
+import { branchEntities, JsonLd } from "@/lib/schema";
 import { BRANCH_RATINGS, RATINGS_AS_OF_NOTE } from "@/constants/branches";
 
 
@@ -57,7 +58,7 @@ const branches = [
     tag: "Dubai",
     address: "D16, Warehouse 6, behind Jotun, Al Quoz, Dubai, UAE",
     phone: "+971 56 726 9666",
-    hours: "11:00 AM – 9:30 PM · Every Day",
+    hours: "11:00 AM – 9:00 PM · Every Day",
     mapsUrl: "https://maps.google.com/?q=Smart+Auto+UAE+Al+Quoz+Dubai",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.123!2d55.2376!3d25.0340",
     color: "#60a5fa",
@@ -76,7 +77,7 @@ const branches = [
     tag: "Dubai",
     address: "Uptown Mall, Mirdif, Dubai, UAE",
     phone: "+971 55 782 3731",
-    hours: "11:00 AM – 10:00 PM · Every Day",
+    hours: "11:00 AM – 9:00 PM · Every Day",
     mapsUrl: "https://maps.google.com/?q=Smart+Auto+UAE+Mirdif+Uptown+Mall+Dubai",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.123!2d55.2376!3d25.0340",
     color: "#a78bfa",
@@ -95,7 +96,7 @@ const branches = [
     tag: "Sharjah",
     address: "Central Mall, Sharjah, UAE",
     phone: "+971 56 425 5770",
-    hours: "10:00 AM – 10:00 PM · Every Day",
+    hours: "11:00 AM – 9:00 PM · Every Day",
     mapsUrl: "https://maps.google.com/?q=Smart+Auto+UAE+Central+Mall+Sharjah",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.123!2d55.2376!3d25.0340",
     color: "#34d399",
@@ -121,6 +122,7 @@ const allServices = [
 export default function BranchesPage() {
   return (
     <>
+      <JsonLd data={branchEntities()} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

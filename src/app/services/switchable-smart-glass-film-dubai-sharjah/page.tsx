@@ -10,14 +10,17 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 import SmartFilmDemo from "@/components/SmartFilmDemo";
 
 export const dynamic = 'force-dynamic'
 
+const DESCRIPTION = 'Switchable smart glass film installation in Dubai & Sharjah. Privacy on demand. Smart Auto UAE.';
+
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/switchable-smart-glass-film-dubai-sharjah', {
     title: 'Switchable Smart Glass Film Dubai & Sharjah | Smart Auto UAE',
-    description: 'Switchable smart glass film installation in Dubai & Sharjah. Privacy on demand. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 
@@ -233,6 +236,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function SwitchableSmartFilmPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Switchable Smart Glass Film',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/switchable-smart-glass-film-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

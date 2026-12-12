@@ -136,9 +136,9 @@ export default function ContactForm() {
             style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)", appearance: "none" }}>
             <option value="" style={{ background: "#111" }}>Select a branch…</option>
             <option value="MotorCity" style={{ background: "#111", color: "#fff" }}>MotorCity, Dubai · 11AM–9PM</option>
-            <option value="Al Quoz" style={{ background: "#111", color: "#fff" }}>Al Quoz, Dubai · 11AM–9:30PM</option>
-            <option value="Mirdif" style={{ background: "#111", color: "#fff" }}>Mirdif · Uptown Mall, Dubai · 11AM–10PM</option>
-            <option value="Sharjah" style={{ background: "#111", color: "#fff" }}>Central Mall, Sharjah · 10AM–10PM</option>
+            <option value="Al Quoz" style={{ background: "#111", color: "#fff" }}>Al Quoz, Dubai · 11AM–9PM</option>
+            <option value="Mirdif" style={{ background: "#111", color: "#fff" }}>Mirdif · Uptown Mall, Dubai · 11AM–9PM</option>
+            <option value="Sharjah" style={{ background: "#111", color: "#fff" }}>Central Mall, Sharjah · 11AM–9PM</option>
             <option value="On-Site Visit" style={{ background: "#111", color: "#fff" }}>On-Site Visit (Villa / Commercial)</option>
           </select>
         </div>

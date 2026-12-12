@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Professional vinyl car wrapping in Dubai & Sharjah. Matte, gloss, satin & colour change wraps. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/car-wrapping-dubai-sharjah', {
     title: 'Car Wrapping Dubai & Sharjah | Smart Auto UAE',
-    description: 'Professional vinyl car wrapping in Dubai & Sharjah. Matte, gloss, satin & colour change wraps. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 
@@ -235,6 +238,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function CarWrappingPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Car Wrapping',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/car-wrapping-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

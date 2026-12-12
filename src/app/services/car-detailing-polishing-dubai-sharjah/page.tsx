@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Professional car detailing and polishing in Dubai & Sharjah. 3M, SIRIUS & Polytop products. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/car-detailing-polishing-dubai-sharjah', {
     title: 'Car Detailing & Polishing Dubai & Sharjah- Smart Auto',
-    description: 'Professional car detailing and polishing in Dubai & Sharjah. 3M, SIRIUS & Polytop products. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 
@@ -368,6 +371,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function CarDetailingPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Car Detailing & Polishing',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/car-detailing-polishing-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

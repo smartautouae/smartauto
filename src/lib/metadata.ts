@@ -40,33 +40,3 @@ export async function buildMetadata(
   }
 }
 
-export async function getStructuredData(route: string): Promise<Record<string, unknown> | null> {
-  const seo = await getSeoForRoute(route)
-  if (seo?.structured_data) return seo.structured_data
-
-  if (route === '/') {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'AutoRepair',
-      name: 'Smart Auto UAE',
-      url: SITE_URL,
-      logo: `${SITE_URL}/images/logo.png`,
-      image: `${SITE_URL}/og-image.jpg`,
-      description: 'Premium car window tinting, PPF, ceramic coating, detailing and car wrapping in Dubai and Sharjah UAE.',
-      telephone: '+971567269666',
-      email: 'info@smartautouae.com',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dubai',
-        addressCountry: 'AE',
-      },
-      geo: { '@type': 'GeoCoordinates', latitude: 25.2048, longitude: 55.2708 },
-      openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '09:00', closes: '21:00' },
-      ],
-      priceRange: '$$',
-      sameAs: ['https://instagram.com/smartautouae'],
-    }
-  }
-  return null
-}

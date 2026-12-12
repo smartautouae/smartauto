@@ -9,13 +9,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Professional commercial window tinting for offices and buildings in Dubai & Sharjah. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/commercial-window-tinting-dubai-sharjah', {
     title: 'Commercial Window Tinting Dubai & Sharjah | Smart Auto UAE',
-    description: 'Professional commercial window tinting for offices and buildings in Dubai & Sharjah. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 // ── CONSTANTS ──────────────────────────────────────────────────────────────
@@ -53,7 +56,7 @@ const filmBrands = [
       "Signal-friendly - no interference",
       "Long-term colour stability",
       "High-rise & commercial grade",
-      "Optimal visible light transmission",
+      "Keeps rooms bright and naturally lit",
     ],
   },
   {
@@ -204,7 +207,7 @@ const faqs = [
   },
   {
     q: "Will commercial window tinting make offices darker?",
-    a: "Not significantly. Our premium 3M, Global USA, and Totalgard commercial films are specifically engineered to reject heat and UV rays while maintaining high visible light transmission - keeping offices bright and naturally lit. Many of our commercial films are virtually invisible from the inside, with no noticeable change in interior light levels.",
+    a: "Not significantly. Our premium 3M, Global USA, and Totalgard commercial films are specifically engineered to reject heat and UV rays while keeping offices bright and naturally lit. Many of our commercial films are virtually invisible from the inside, with no noticeable change in interior light levels.",
   },
   {
     q: "Do you do office window tinting in Dubai?",
@@ -253,6 +256,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function CommercialWindowTintingPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Commercial Window Tinting',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/commercial-window-tinting-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

@@ -8,6 +8,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { buildMetadata } from "@/lib/metadata";
+import { branchEntities, JsonLd } from "@/lib/schema";
 import { BRANCH_RATINGS, RATINGS_AS_OF_NOTE } from "@/constants/branches";
 import ContactForm from "./ContactForm";
 
@@ -36,7 +37,7 @@ const branches = [
     city: "Dubai",
     address: "First Avenue Mall, Basement Pink Parking, Tourin Boulevard Road, Motor City, Dubai",
     phone: "+971 56 726 9666",
-    hours: "11:00 AM – 9:00 PM",       // ← updated
+    hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Smart+Auto+Motorcity+First+Avenue+Mall+Dubai",
     embedUrl: "https://maps.google.com/maps?q=Smart+Auto+Motorcity+First+Avenue+Mall+Motor+City+Dubai&output=embed",
     color: "#60a5fa",
@@ -50,7 +51,7 @@ const branches = [
     city: "Dubai",
     address: "D16, Warehouse 6, behind Jotun, Al Quoz, Dubai, UAE",
     phone: "+971 56 726 9666",
-    hours: "11:00 AM – 9:30 PM",       // ← updated
+    hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://maps.app.goo.gl/nxeHGMRVwp7G1o8u5",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.7793751533354!2d55.2221028755363!3d25.10932863525395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6bed89a4b123%3A0x9a47cac14e6217de!2sSmart%20Auto%20Accessories%20Fitting%20LLC!5e0!3m2!1sen!2sae!4v1773157404150!5m2!1sen!2sae",
     color: "#34d399",
@@ -64,7 +65,7 @@ const branches = [
     city: "Dubai",
     address: "Uptown Mall, Mirdif, Dubai, UAE",
     phone: "+971 55 782 3731",
-    hours: "11:00 AM – 10:00 PM",      // ← updated
+    hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://maps.app.goo.gl/LpNiSaMwZV8DAt2W9",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.385589712929!2d55.42180467553928!3d25.223934630616956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6097cebfd409%3A0x309d624d599b7c42!2sSmart%20Auto%20Mirdif%20%7C%20Window%20Tinting%2C%20Car%20Detailing%2C%20Nano%20Ceramic%20Coating%2C%20Paint%20Protection%20Film%2C%20Car%20Polishing!5e0!3m2!1sen!2sae!4v1773157457465!5m2!1sen!2sae",
     color: "#a78bfa",
@@ -78,7 +79,7 @@ const branches = [
     city: "Sharjah",
     address: "Central Mall, Sharjah, UAE",
     phone: "+971 56 425 5770",
-    hours: "10:00 AM – 10:00 PM",      // ← updated
+    hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://maps.app.goo.gl/11HqtjsP4gbsSyaRA",
     embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3605.9518525218955!2d55.41463777554239!3d25.339396625926117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f599640e3e9b3%3A0xacb155b55f797862!2sSmart%20Auto%20Sharjah%20-%20Window%20Tinting%2C%20Car%20Paint%20Protection%20Film!5e0!3m2!1sen!2sae!4v1773157505231!5m2!1sen!2sae",
     color: "#f97316",
@@ -166,6 +167,7 @@ const services = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={branchEntities()} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

@@ -13,6 +13,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { galleryItems } from "@/components/GalleryGrid";
 import { submitLeadToWhatsApp } from "@/lib/leadToWhatsApp";
+import { homeFaqs } from "@/lib/homeFaqs";
 
 // ── DATA ───────────────────────────────────────────────────────────────────
 
@@ -24,7 +25,7 @@ const services = [
     image: "/images/car-window-tinting.webp",
     description:
       "Premium nano ceramic & carbon window tints for Dubai & Sharjah and across UAE - blocks 99% UV rays and heat, keeping your car cool in UAE's extreme climate. 3M,  &  films. UAE RTA law compliant. upto 15-year warranty.",
-    features: ["Nano ceramic & carbon films", "UAE RTA compliant VLT", "99% UV & heat rejection", "3M, TotalGard & Global USA "],
+    features: ["Nano ceramic & carbon films", "UAE RTA compliant", "99% UV & heat rejection", "3M, TotalGard & Global USA "],
   },
   {
     icon: Building2,
@@ -141,21 +142,21 @@ const branches = [
     address: "D16 Road, Al Quoz 4, Warehouse No. 6 Behind JOTUN Warehouse - Dubai, UAE",
     mapHref: "https://maps.app.goo.gl/iTvk9uV3U27XbzUd7",
     phone: "+971 56 726 9666",
-    hours: "11:00 AM – 9:30 PM",
+    hours: "11:00 AM – 9:00 PM",
   },
   {
     city: "Mirdif Branch",
     address: "Uptown Mall, Algeria 47 Street Basement Parking, Near Spinneys & Apple Parking - Dubai, UAE",
     mapHref: "https://maps.app.goo.gl/kcZJj1x3t3wyMRoy9",
     phone: "+971 55 782 3731",
-    hours: "11:00 AM – 10:00 PM",
+    hours: "11:00 AM – 9:00 PM",
   },
   {
     city: "Sharjah Branch",
     address: "Central Mall, Basement Level 1, Samnan, Halwan - Sharjah, UAE",
     mapHref: "https://maps.app.goo.gl/un6Gnywt5TdPJSbk7",
     phone: "+971 56 425 5770",
-    hours: "10:00 AM – 10:00 PM",
+    hours: "11:00 AM – 9:00 PM",
   },
 ];
 
@@ -177,44 +178,7 @@ const stripItems = [
 
 const allCategories = ["All", ...Array.from(new Set(galleryItems.map((g) => g.category)))];
 
-const faqs = [
-  {
-    q: "How much does car window tinting cost in Dubai?",
-    a: "Car window tinting in Dubai starts from AED 299 depending on film type and vehicle size. We offer nano ceramic, carbon, and 3M /  films - all UAE RTA traffic law compliant with legal VLT levels. All tints come with a 5-year warranty at all 4 Dubai & Sharjah branches.",
-  },
-  {
-    q: "What is the best PPF for cars in UAE?",
-    a: "For UAE's extreme heat and harsh roads, self-healing TPU films - 3M and TotalGard - are the top choices. Smart Auto UAE is an authorised PPF installer in Dubai (MotorCity, Al Quoz, Mirdif) and Sharjah. We offer both clear PPF and matte PPF in Dubai.",
-  },
-  {
-    q: "Is ceramic coating worth it in UAE?",
-    a: "Absolutely. UAE's intense UV, sandstorms, and extreme heat make nano ceramic coating one of the best investments for your car. It provides a 9H hardness shield, repels water, dust, and sand - and keeps your car looking showroom-new year-round. We use Gyeon, Gtechniq, and IGL coatings.",
-  },
-  {
-    q: "How long does nano ceramic coating last in Dubai?",
-    a: "A professional nano ceramic coating in Dubai lasts 2–5 years depending on product tier and maintenance. Our 9H coatings from Gyeon, Gtechniq, and IGL are specifically chosen for UAE's harsh climate conditions.",
-  },
-  {
-    q: "What is the legal window tint percentage in Dubai?",
-    a: "UAE traffic law requires a minimum of 30% VLT (Visible Light Transmission) for front side windows and 50% for the windshield. All Smart Auto window tint films are RTA law compliant across Dubai and Sharjah branches.",
-  },
-  {
-    q: "Do you offer villa and commercial window tinting?",
-    a: "Yes. Smart Auto UAE offers premium villa window tinting and commercial/office building tinting across Dubai and Sharjah. We also install switchable smart glass film for offices and villas - instant electric privacy control at the touch of a button.",
-  },
-  {
-    q: "How long does a full car wrap take in Dubai?",
-    a: "A full vinyl wrap typically takes 2–4 days depending on vehicle size. Partial wraps and colour accents can be done in 1 day at any of our Dubai (MotorCity, Al Quoz, Mirdif) or Sharjah branches.",
-  },
-  {
-    q: "PPF vs ceramic coating - which is better for UAE?",
-    a: "They serve different purposes. PPF (paint protection film) physically shields against stone chips, scratches, and road debris - ideal for front bumpers and bonnets. Ceramic coating provides a chemical hydrophobic layer for gloss, UV protection, and easy cleaning. Many UAE car owners use both for maximum protection.",
-  },
-  {
-    q: "How to Visit or Contact Smart Auto for PPF, Window tinting near me?",
-    a: "Smart Auto have branches across Dubai & Sharjah. Call +971 56 425 5770, WhatsApp us, or email info@smartautouae.com. Open 7 days a week.",
-  },
-];
+const faqs = homeFaqs;
 
 // ── ANIMATION VARIANTS ─────────────────────────────────────────────────────
 
@@ -1022,7 +986,7 @@ export default function Home() {
 
           <motion.div className="flex justify-center mb-10"
             initial={{ opacity: 0, y: 10 }} animate={brInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }}>
-<StatusBadge size="md" hours="10:00 AM – 10:00 PM" />
+<StatusBadge size="md" hours="11:00 AM – 9:00 PM" />
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1073,7 +1037,7 @@ export default function Home() {
               4 branches across Dubai &amp; Sharjah. Free inspection. No hidden charges.
             </p>
             <div className="flex justify-center mb-9 relative z-10">
-<StatusBadge size="md" hours="10:00 AM – 10:00 PM" />
+<StatusBadge size="md" hours="11:00 AM – 9:00 PM" />
             </div>
             <div className="flex gap-4 justify-center flex-wrap relative z-10">
               <GoldBtn href="https://wa.me/971567269666" track="book">Book on WhatsApp <ArrowRight size={16} /></GoldBtn>

@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Colour paint protection film installation in Dubai & Sharjah. Style and protection in one. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/colour-ppf-dubai-sharjah', {
     title: 'Colour PPF Dubai & Sharjah | Smart Auto UAE',
-    description: 'Colour paint protection film installation in Dubai & Sharjah. Style and protection in one. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 
@@ -230,6 +233,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function ColourPpfPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Colour PPF',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/colour-ppf-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 
@@ -703,7 +712,7 @@ export default function ColourPpfPage() {
                     { icon: Palette,     text: "100+ colour options - gloss, matte, satin, metallic, chrome, custom" },
                     { icon: ShieldCheck, text: "Self-healing PPF - stone chip & scratch resistant, 5–10 yr lifespan" },
                     { icon: MapPin,      text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
-                    { icon: Clock,       text: "Open every day 10AM – 10PM - walk-ins & bookings welcome" },
+                    { icon: Clock,       text: "Open every day 11AM – 9PM - walk-ins & bookings welcome" },
                   ].map((item) => (
                     <div key={item.text} className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"

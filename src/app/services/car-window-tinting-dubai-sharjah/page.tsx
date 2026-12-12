@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Premium car window tinting in Dubai & Sharjah. 3M & TotalGard films. RTA compliant. Smart Auto UAE.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/car-window-tinting-dubai-sharjah', {
     title: 'Car Window Tinting Dubai & Sharjah | Smart Auto UAE',
-    description: 'Premium car window tinting in Dubai & Sharjah. 3M & TotalGard films. RTA compliant. Smart Auto UAE.',
+    description: DESCRIPTION,
   })
 }
 // ── CONSTANTS ──────────────────────────────────────────────────────────────
@@ -70,7 +73,7 @@ const filmTypes = [
     features: [
       "Dark from outside, clear from inside",
       "Maximum heat & UV rejection",
-      "UAE RTA compliant VLT",
+      "UAE RTA compliant",
       "No GPS or mobile signal interference",
       "Upto 15-year warranty",
     ],
@@ -97,7 +100,7 @@ const process = [
   {
     num: "01",
     title: "Vehicle Inspection",
-    desc: "We assess your car's glass condition and discuss your privacy and VLT preferences - recommending the ideal TotalGard or 3M nano ceramic film shade that meets UAE RTA law.",
+    desc: "We assess your car's glass condition and discuss your privacy and tint preferences - recommending the ideal TotalGard or 3M nano ceramic film shade that meets UAE RTA law.",
   },
   {
     num: "02",
@@ -127,7 +130,7 @@ const faqs = [
   },
   {
     q: "What is the legal window tint percentage in Dubai?",
-    a: "UAE RTA traffic law requires a minimum of 30% VLT (Visible Light Transmission) for front and rear side windows, and 50% VLT for the windshield. All TotalGard and 3M nano ceramic films we install at Smart Auto UAE are fully RTA compliant across Dubai and Sharjah. We can help you choose the darkest legal shade for maximum privacy.",
+    a: "The legal tint limit in the UAE is 50%. All our films are installed to meet UAE (RTA) rules. All TotalGard and 3M nano ceramic films we install at Smart Auto UAE are fully RTA compliant across Dubai and Sharjah. We can help you choose a dark shade within the 50% legal limit for maximum privacy.",
   },
   {
     q: "Does nano ceramic window tint affect GPS or mobile signal?",
@@ -135,7 +138,7 @@ const faqs = [
   },
   {
     q: "What is the best window tint for privacy in Dubai?",
-    a: "For maximum privacy in Dubai and Sharjah, we recommend TotalGard nano ceramic film at the darkest legally permitted VLT shade (30% for side windows). It gives your car a sleek dark appearance from outside while you retain perfect outward clarity from inside - and it fully complies with UAE RTA law.",
+    a: "For maximum privacy in Dubai and Sharjah, we recommend TotalGard nano ceramic film in a dark shade within the 50% legal limit. It gives your car a sleek dark appearance from outside while you retain perfect outward clarity from inside - and it fully complies with UAE RTA law.",
   },
   {
     q: "How long does nano ceramic window tinting last in UAE?",
@@ -143,7 +146,7 @@ const faqs = [
   },
   {
     q: "Where can I get nano ceramic window tinting near me in Dubai or Sharjah?",
-    a: "Smart Auto UAE has 4 convenient branches - MotorCity Dubai, Al Quoz Dubai, Mirdif (Uptown Mall) Dubai, and Central Mall Sharjah. All branches are open every day from 10AM to 10PM. Walk-ins are welcome with no appointment needed.",
+    a: "Smart Auto UAE has 4 convenient branches - MotorCity Dubai, Al Quoz Dubai, Mirdif (Uptown Mall) Dubai, and Central Mall Sharjah. All branches are open every day from 11AM to 9PM. Walk-ins are welcome with no appointment needed.",
   },
 ];
 
@@ -176,6 +179,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function CarWindowTintingPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Car Window Tinting',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/car-window-tinting-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 
@@ -246,7 +255,7 @@ export default function CarWindowTintingPage() {
                     "Dark outside, clear inside",
                     "Maximum privacy",
                     "99% UV & heat rejection",
-                    "UAE RTA compliant VLT",
+                    "UAE RTA compliant",
                     "TotalGard & 3M",
                     "Premium nano ceramic films",
                   ].map((f) => (
@@ -592,7 +601,7 @@ export default function CarWindowTintingPage() {
                     { icon: Award,       text: "Provides World class material for withstanding in UAE Temperature" },
                     { icon: ShieldCheck, text: "Upto 15-year warranty on every window tinting job" },
                     { icon: MapPin,      text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
-                    { icon: Clock,       text: "Open every day 10AM – 10PM, walk-ins welcome" },
+                    { icon: Clock,       text: "Open every day 11AM – 9PM, walk-ins welcome" },
                   ].map((item) => (
                     <div key={item.text} className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"

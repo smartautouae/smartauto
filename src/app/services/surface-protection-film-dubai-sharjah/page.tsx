@@ -10,13 +10,16 @@ import Footer from "@/components/Footer";
 import BranchCards from "@/components/BranchCards";
 import { BRANCHES } from "@/constants/branches";
 import { buildMetadata } from "@/lib/metadata";
+import { serviceSchema, faqSchema, JsonLd } from "@/lib/schema";
 
 export const dynamic = 'force-dynamic'
+
+const DESCRIPTION = 'Professional surface protection film in Dubai & Sharjah.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata('/services/surface-protection-film-dubai-sharjah', {
     title: 'Surface Protection Films Dubai & Sharjah | Smart Auto UAE',
-    description: 'Professional surface protection film in Dubai & Sharjah.',
+    description: DESCRIPTION,
   })
 }
 
@@ -266,6 +269,12 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export default function SurfaceProtectionFilmsPage() {
   return (
     <>
+      <JsonLd data={serviceSchema({
+        name: 'Marble & Surface Protection Film',
+        description: DESCRIPTION,
+        url: 'https://www.smartautouae.ae/services/surface-protection-film-dubai-sharjah',
+      })} />
+      <JsonLd data={faqSchema(faqs)} />
       <Navbar />
       <main style={{ backgroundColor: "#080808", color: "#fff", fontFamily: "var(--font-inter),sans-serif" }}>
 

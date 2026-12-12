@@ -83,20 +83,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
 
-        {/* ── Structured Data ── */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "AutoRepair",
-                "name": "Smart Auto UAE - Dubai",
-                // ... (keep your existing structured data exactly as-is)
-              },
-            ]),
-          }}
-        />
       </head>
       <body
         style={{ backgroundColor: "#0A0A0A" }}
