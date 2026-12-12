@@ -60,7 +60,7 @@ const benefits = [
   {
     icon: Award,
     title: "UAE RTA Compliant",
-    desc: "A per UAE law it is allowed to tint upto 50% in all sides and rear",
+    desc: "As per UAE law, tint up to 50% is allowed on the sides and rear",
   },
 ];
 
