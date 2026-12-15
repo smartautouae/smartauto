@@ -87,6 +87,8 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
   const [slug,             setSlug]             = useState(post?.slug ?? '')
   const [slugEditing,      setSlugEditing]      = useState(false)
   const [metaDescription,  setMetaDescription]  = useState(post?.meta_description ?? '')
+  const [seoTitle,         setSeoTitle]         = useState(post?.seo_title ?? '')
+  const [faqJsonld,        setFaqJsonld]        = useState(post?.faq_jsonld ?? '')
   const [coverImageUrl,    setCoverImageUrl]    = useState(post?.cover_image_url ?? '')
   const [coverAlt,         setCoverAlt]         = useState(post?.cover_alt ?? '')
   const [body,             setBody]             = useState(post?.body ?? '')
@@ -130,6 +132,8 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
         title,
         slug,
         metaDescription,
+        seoTitle,
+        faqJsonld,
         coverImageUrl,
         coverAlt,
         body,
@@ -365,6 +369,29 @@ export default function PostEditor({ mode, post }: { mode: Mode; post?: Post }) 
             rows={3} placeholder="What this post is about, in one or two sentences…"
             style={{ ...inpSt, resize: 'none' }}
           />
+        </div>
+
+        <div style={card}>
+          <label style={labelSt} htmlFor="post-seo-title">Google title (optional)</label>
+          <input
+            id="post-seo-title" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)}
+            placeholder="Leave empty to use the post title" style={inpSt}
+          />
+          <p style={{ fontSize: '0.75rem', color: '#b8b0a0', marginTop: '0.4rem' }}>
+            Leave empty to use the post title.
+          </p>
+        </div>
+
+        <div style={card}>
+          <label style={labelSt} htmlFor="post-faq-jsonld">FAQ schema (optional, JSON-LD)</label>
+          <textarea
+            id="post-faq-jsonld" value={faqJsonld} onChange={(e) => setFaqJsonld(e.target.value)}
+            rows={6} placeholder='{"@context": "https://schema.org", "@type": "FAQPage", ...}'
+            style={{ ...inpSt, resize: 'vertical', fontFamily: 'monospace', fontSize: '0.8rem' }}
+          />
+          <p style={{ fontSize: '0.75rem', color: '#b8b0a0', marginTop: '0.4rem' }}>
+            Paste the FAQ JSON-LD. Leave empty if the post has no FAQ schema.
+          </p>
         </div>
 
         <div style={card}>

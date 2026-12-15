@@ -31,14 +31,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonical = `${SITE_URL}/blog/${post.slug}`
   const description = post.meta_description ?? ''
+  const seoTitle = post.seo_title?.trim() || ''
+  const ogTwitterTitle = seoTitle || post.title
 
   return {
-    title: `${post.title} | Smart Auto UAE`,
+    title: seoTitle ? { absolute: seoTitle } : `${post.title} | Smart Auto UAE`,
     description,
     alternates: { canonical },
     openGraph: {
       type: 'article',
-      title: post.title,
+      title: ogTwitterTitle,
       description,
       url: canonical,
       publishedTime: post.published_at ?? undefined,
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: ogTwitterTitle,
       description,
       images: post.cover_image_url ? [post.cover_image_url] : [],
     },
@@ -100,6 +102,16 @@ export default async function BlogPostPage({ params }: Props) {
     mainEntityOfPage: canonical,
   }
 
+  let faqJsonld: string | null = null
+  if (post.faq_jsonld) {
+    try {
+      JSON.parse(post.faq_jsonld)
+      faqJsonld = post.faq_jsonld.replace(/</g, '\\u003c')
+    } catch {
+      faqJsonld = null
+    }
+  }
+
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -114,6 +126,9 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {faqJsonld && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonld }} />
+      )}
 
       <Navbar />
       <main style={{ background: '#0A0A0A', minHeight: '100vh' }}>

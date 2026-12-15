@@ -1,7 +1,7 @@
 // components/admin/RichEditor.tsx
 'use client'
 
-import { useEditor, EditorContent, Extension } from '@tiptap/react'
+import { useEditor, EditorContent, Extension, Node, mergeAttributes } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import TiptapLink from '@tiptap/extension-link'
@@ -12,7 +12,7 @@ import { Table } from '@tiptap/extension-table'
 import { TableRow } from '@tiptap/extension-table-row'
 import { TableCell } from '@tiptap/extension-table-cell'
 import { TableHeader } from '@tiptap/extension-table-header'
-import { Plugin, PluginKey } from '@tiptap/pm/state'
+import { Plugin, PluginKey, NodeSelection } from '@tiptap/pm/state'
 import { useEffect, useCallback, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import {
@@ -21,8 +21,36 @@ import {
   List, ListOrdered, Quote, Code, Minus,
   AlignLeft, AlignCenter, AlignRight,
   Link as LinkIcon, ImagePlus, Table as TableIcon,
-  Undo, Redo, Loader2, X,
+  Undo, Redo, Loader2, X, Type as CaptionIcon,
 } from 'lucide-react'
+
+// Keeps <figure><img><figcaption> round-tripping through the editor.
+const Figcaption = Node.create({
+  name: 'figcaption',
+  content: 'inline*',
+  selectable: false,
+  isolating: true,
+  parseHTML() {
+    return [{ tag: 'figcaption' }]
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['figcaption', mergeAttributes(HTMLAttributes), 0]
+  },
+})
+
+const Figure = Node.create({
+  name: 'figure',
+  group: 'block',
+  content: 'image figcaption?',
+  draggable: true,
+  isolating: true,
+  parseHTML() {
+    return [{ tag: 'figure' }]
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['figure', mergeAttributes(HTMLAttributes), 0]
+  },
+})
 
 const GOLD        = '#b8860b'
 const GOLD_BG     = '#fdf8ee'
@@ -146,6 +174,8 @@ export default function RichEditor({ value, onChange }: RichEditorProps) {
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       TiptapLink.configure({ openOnClick: false, autolink: true }),
       TiptapImage.configure({ inline: false, allowBase64: false }),
+      Figure,
+      Figcaption,
       Table.configure({ resizable: true }),
       TableRow, TableHeader, TableCell,
       Placeholder.configure({ placeholder: 'Start writing your post…' }),
@@ -176,6 +206,42 @@ export default function RichEditor({ value, onChange }: RichEditorProps) {
 
   const insertTable = useCallback(() => {
     editor?.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
+  }, [editor])
+
+  const setCaption = useCallback(() => {
+    if (!editor) return
+    const { state, view } = editor
+    const { selection, schema } = state
+
+    if (!(selection instanceof NodeSelection) || selection.node.type.name !== 'image') {
+      window.alert('Click an image first, then use Caption.')
+      return
+    }
+
+    const imageNode = selection.node
+    const imagePos = selection.from
+    const $pos = state.doc.resolve(imagePos)
+    const parent = $pos.parent
+    const isFigure = parent.type.name === 'figure'
+
+    let existing = ''
+    if (isFigure) {
+      parent.forEach((child) => { if (child.type.name === 'figcaption') existing = child.textContent })
+    }
+
+    const caption = window.prompt('Image caption:', existing)
+    if (caption === null) return
+
+    const children = caption
+      ? [imageNode, schema.nodes.figcaption.create(null, schema.text(caption))]
+      : [imageNode]
+    const newFigure = schema.nodes.figure.create(null, children)
+
+    const from = isFigure ? $pos.before($pos.depth) : imagePos
+    const to   = isFigure ? $pos.after($pos.depth)  : imagePos + imageNode.nodeSize
+
+    view.dispatch(state.tr.replaceWith(from, to, newFigure))
+    editor.commands.focus()
   }, [editor])
 
   const wordCount = editor
@@ -225,6 +291,7 @@ export default function RichEditor({ value, onChange }: RichEditorProps) {
         <TBtn onClick={() => { setUploadError(''); fileInputRef.current?.click() }} title="Upload Image" disabled={uploading}>
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <ImagePlus size={14} />}
         </TBtn>
+        <TBtn onClick={setCaption} title="Add/Edit Caption (select an image first)"><CaptionIcon size={14} /></TBtn>
         <TBtn onClick={insertTable} title="Insert Table"><TableIcon size={14} /></TBtn>
         <TBtn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule"><Minus size={14} /></TBtn>
       </div>
@@ -281,6 +348,21 @@ export default function RichEditor({ value, onChange }: RichEditorProps) {
           e.target.value = ''
         }}
       />
+
+      <style>{`
+        .ProseMirror figure { margin: 1rem 0; }
+        .ProseMirror figure img { display: block; }
+        .ProseMirror figcaption {
+          font-size: 0.78rem;
+          color: #7a7264;
+          padding: 0.3rem 0.1rem 0;
+          text-align: center;
+        }
+        .ProseMirror figcaption:empty::before {
+          content: 'Add a caption…';
+          color: #b8b0a0;
+        }
+      `}</style>
     </div>
   )
 }

@@ -656,6 +656,12 @@ export default function CarWindowTintingPage() {
                 <FaqItem key={i} question={faq.q} answer={faq.a} />
               ))}
             </div>
+            <p className="text-center text-sm mt-8" style={{ color: "rgba(255,255,255,0.4)" }}>
+              Want to know the legal tint limit? Read our guide on{" "}
+              <Link href="/blog/how-much-tint-is-allowed-in-uae" style={{ color: gold }} className="underline">
+                how much tint is allowed in the UAE
+              </Link>.
+            </p>
           </div>
         </section>
 

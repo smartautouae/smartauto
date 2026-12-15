@@ -107,6 +107,8 @@ export type SavePostInput = {
   title: string
   slug: string
   metaDescription: string
+  seoTitle: string
+  faqJsonld: string
   coverImageUrl: string
   coverAlt: string
   body: string
@@ -142,6 +144,23 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     return { ok: false, error: 'Photo description is too long. Keep it under 300 letters.' }
   }
 
+  const seoTitle = input.seoTitle.trim()
+  if (seoTitle.length > 200) {
+    return { ok: false, error: 'Google title is too long. Keep it under 200 letters.' }
+  }
+
+  const faqJsonld = input.faqJsonld.trim()
+  if (faqJsonld.length > 20000) {
+    return { ok: false, error: 'FAQ schema is too long. Keep it under 20000 letters.' }
+  }
+  if (faqJsonld) {
+    try {
+      JSON.parse(faqJsonld)
+    } catch {
+      return { ok: false, error: 'FAQ schema is not valid JSON.' }
+    }
+  }
+
   let id = input.id
   let existing: { slug: string; status: string; published_at: string | null } | null = null
   if (id) {
@@ -171,6 +190,8 @@ export async function savePost(input: SavePostInput): Promise<SaveResult> {
     title,
     slug,
     meta_description: metaDescription || null,
+    seo_title: seoTitle || null,
+    faq_jsonld: faqJsonld || null,
     cover_image_url: input.coverImageUrl || null,
     cover_alt: coverAlt || null,
     body,

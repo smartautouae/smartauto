@@ -7,6 +7,7 @@ export function sanitizePostBody(html: string): string {
       'p', 'h2', 'h3', 'h4', 'strong', 'em', 'u', 's', 'a',
       'ul', 'ol', 'li', 'blockquote', 'br', 'hr', 'img',
       'table', 'thead', 'tbody', 'tr', 'th', 'td', 'code', 'pre',
+      'figure', 'figcaption',
     ],
     allowedAttributes: {
       a:   ['href', 'title', 'target', 'rel'],
