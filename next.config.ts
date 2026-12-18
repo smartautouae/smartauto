@@ -4,6 +4,17 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
+  // Force blocking metadata so <title>, canonical, description, robots, og and
+  // twitter tags always render inside <head> in the initial HTML — including on
+  // our `force-dynamic` pages (/ and /services/*). Next.js 15.2+ otherwise
+  // "streams" metadata (appended late in <body>) for dynamic responses unless
+  // the UA matches `htmlLimitedBots`. The default list excludes Googlebot, so
+  // crawlers and browsers were receiving metadata outside <head>. Matching every
+  // UA (/.*/) treats all requests as html-limited, making metadata blocking for
+  // all visitors. Only consumer is shouldServeStreamingMetadata(); no other
+  // behaviour changes.
+  htmlLimitedBots: /.*/,
+
   images: {
     remotePatterns: [
       {
