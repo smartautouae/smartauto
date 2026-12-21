@@ -226,6 +226,14 @@ export default function BranchesPage() {
           </div>
         </section>
 
+        {/* ── REVIEWS NOTE ──────────────────────────────────────────────── */}
+        <div className="pt-10" style={{ backgroundColor: "#0A0A0A" }}>
+          <p className="max-w-3xl mx-auto px-6 text-center leading-[1.8]"
+            style={{ color: "rgba(255,255,255,0.7)", fontSize: "clamp(0.9rem,1.2vw,1rem)" }}>
+            Smart Auto UAE has 600+ Google reviews across all 4 branches. The review counts shown for each branch below are for that branch only.
+          </p>
+        </div>
+
         {/* ── BRANCH CARDS ──────────────────────────────────────────────── */}
         {branches.map((branch, idx) => (
           <section
