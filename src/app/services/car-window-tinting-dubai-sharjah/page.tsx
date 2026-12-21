@@ -328,8 +328,8 @@ export default function CarWindowTintingPage() {
                   </div>
                 </div>
 
-                <div className="absolute -bottom-5 -left-5 rounded-2xl px-4 py-3 border text-center"
-                  style={{ background: "#0A0A0A", border: "1px solid rgba(201,168,76,0.2)", maxWidth: "150px" }}>
+                <div className="absolute -bottom-28 -right-5 rounded-2xl px-4 py-3 border text-center"
+                  style={{ background: "#0A0A0A", border: "1px solid rgba(201,168,76,0.2)", maxWidth: "160px" }}>
                   <div className="font-semibold text-[12px] leading-snug"
                     style={{ background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                     Warranty depends on the film, up to 15 years.
