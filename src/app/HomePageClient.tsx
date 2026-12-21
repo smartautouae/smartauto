@@ -895,22 +895,35 @@ export default function Home() {
         Smart Auto works with leading automotive protection brands, delivering premium materials, expert installation, and reliable long-lasting protection for vehicles across the UAE.
       </p>
     </div>
-    <div className="flex flex-wrap justify-center gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       {[
         {
           name: "STEK",
+          logo: "/brands/stek.png",
+          logoWidth: 150,
           desc: "Certified Installer, Matte PPF & Gloss PPF",
           detail:
             "STEK offers premium matte and gloss paint protection film (PPF), professionally installed by Smart Auto for superior paint protection and a flawless finish. Ideal for drivers looking for professional PPF installation near me in the UAE.",
         },
         {
+          name: "TotalGard",
+          logo: "/brands/totalgard.png",
+          logoWidth: 130,
+          desc: "",
+          detail: "",
+        },
+        {
           name: "3M",
+          logo: "/brands/3m.png",
+          logoWidth: 150,
           desc: "Window Films, PPF & Automotive Solutions",
           detail:
             "3M is a trusted global brand for automotive window films, paint protection film (PPF), and automotive solutions. Smart Auto provides professional 3M window tinting and PPF installation, combining quality materials with expert workmanship.",
         },
         {
           name: "Global USA",
+          logo: "/brands/global.png",
+          logoWidth: 150,
           desc: "Certified Installer For PPF & Window Tinting",
           detail:
             "Global USA provides premium PPF and automotive window tinting solutions designed for the UAE climate. Smart Auto offers professional installation for heat rejection, UV protection, and vehicle protection - a reliable choice when searching for PPF or window tinting near me.",
@@ -919,16 +932,23 @@ export default function Home() {
       ].map((b) => (
         <div
           key={b.name}
-          className="flex-1 min-w-[280px] max-w-sm glass rounded-3xl p-10 hover:border-[#c9a84c]/40 hover:shadow-xl hover:shadow-[#c9a84c]/5 transition-all duration-300 group"
+          className="glass rounded-3xl p-8 hover:border-[#c9a84c]/40 hover:shadow-xl hover:shadow-[#c9a84c]/5 transition-all duration-300 group"
         >
-          <p className="text-5xl font-extrabold text-[#f5f5f5] group-hover:gold-text transition-colors">
-            {b.name}
-          </p>
-          <p className="text-xs text-[#c9a84c] font-semibold tracking-[0.15em] uppercase mt-2">
-            {b.desc}
-          </p>
-          <div className="w-8 h-px bg-gradient-to-r from-[#c9a84c] to-transparent mt-5 mb-4" />
-          <p className="text-sm text-[#888] leading-relaxed">{b.detail}</p>
+          <div className="h-14 flex items-center" style={{ width: b.logoWidth }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.logo} alt={b.name} className="w-full h-full object-contain object-left" />
+          </div>
+          {b.desc && (
+            <p className="text-xs text-[#c9a84c] font-semibold tracking-[0.15em] uppercase mt-2">
+              {b.desc}
+            </p>
+          )}
+          {b.detail && (
+            <>
+              <div className="w-8 h-px bg-gradient-to-r from-[#c9a84c] to-transparent mt-5 mb-4" />
+              <p className="text-sm text-[#888] leading-relaxed">{b.detail}</p>
+            </>
+          )}
         </div>
       ))}
     </div>

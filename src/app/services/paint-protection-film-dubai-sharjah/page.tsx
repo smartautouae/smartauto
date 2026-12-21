@@ -65,12 +65,29 @@ const benefits = [
   },
 ];
 
-const ppfBrands = [
+const ppfBrands: {
+  name: string;
+  tag?: string;
+  tagColor?: string;
+  origin: string;
+  logo?: string;
+  logoWidth?: number;
+  features?: string[];
+  desc?: string;
+}[] = [
+  {
+    name: "STEK PPF",
+    origin: "STEK",
+    logo: "/brands/stek.png",
+    logoWidth: 150,
+  },
   {
     name: "TotalGard PPF",
     tag: "Most Popular",
     tagColor: "#C9A84C",
     origin: "TotalGard",
+    logo: "/brands/totalgard.png",
+    logoWidth: 130,
     features: [
       "Self-healing top coat",
       "High gloss finish",
@@ -80,6 +97,41 @@ const ppfBrands = [
       "Upto 5-year warranty",
     ],
     desc: "TotalGard PPF is our most popular paint protection film across Dubai and Sharjah. It delivers outstanding clarity, self-healing capability, and long-term durability - engineered to withstand UAE's extreme heat, sand, and UV conditions.",
+  },
+  {
+    name: "3M PPF",
+    tag: "Global Brand",
+    tagColor: "#a78bfa",
+    origin: "3M",
+    logo: "/brands/3m.png",
+    logoWidth: 150,
+    features: [
+      "3M precision engineering",
+      "Proven global performance",
+      "Self-healing capability",
+      "OEM-grade optical clarity",
+      "Excellent UV protection",
+      "10 year warranty",
+      "Available in gloss & matte finish"
+    ],
+    desc: "3M's Paint Protection Film range is globally trusted for its precision engineering and consistent performance. A reliable premium option for car owners across Dubai and Sharjah who want a proven international brand with decades of track record.",
+  },
+  {
+    name: "GLOBAL PPF",
+    tag: "USA Certified",
+    tagColor: "#34d399",
+    origin: "GLOBAL USA",
+    logo: "/brands/global.png",
+    logoWidth: 150,
+    features: [
+      "USA-engineered film",
+      "Superior stain resistance",
+      "Self-healing top coat",
+      "UV & yellowing resistant",
+      "Flexible installation",
+      "Upto 10 year warranty",
+    ],
+    desc: "GLOBAL USA PPF offers outstanding stain resistance and impact protection with a premium USA-engineered formula. Trusted by car owners across Dubai and Sharjah for its long-term colour stability and durability in harsh UAE conditions.",
   },
   {
     name: "SIRIUS PPF",
@@ -95,37 +147,6 @@ const ppfBrands = [
       "Upto 5-year warranty",
     ],
     desc: "SIRIUS is a premium American-made PPF brand renowned for its advanced self-healing technology and exceptional optical clarity. A top choice for prestige and luxury car owners in Dubai and Sharjah who demand the very best protection.",
-  },
-  {
-    name: "GLOBAL PPF",
-    tag: "USA Certified",
-    tagColor: "#34d399",
-    origin: "GLOBAL USA",
-    features: [
-      "USA-engineered film",
-      "Superior stain resistance",
-      "Self-healing top coat",
-      "UV & yellowing resistant",
-      "Flexible installation",
-      "Upto 10 year warranty",
-    ],
-    desc: "GLOBAL USA PPF offers outstanding stain resistance and impact protection with a premium USA-engineered formula. Trusted by car owners across Dubai and Sharjah for its long-term colour stability and durability in harsh UAE conditions.",
-  },
-  {
-    name: "3M PPF",
-    tag: "Global Brand",
-    tagColor: "#a78bfa",
-    origin: "3M",
-    features: [
-      "3M precision engineering",
-      "Proven global performance",
-      "Self-healing capability",
-      "OEM-grade optical clarity",
-      "Excellent UV protection",
-      "10 year warranty",
-      "Available in gloss & matte finish"
-    ],
-    desc: "3M's Paint Protection Film range is globally trusted for its precision engineering and consistent performance. A reliable premium option for car owners across Dubai and Sharjah who want a proven international brand with decades of track record.",
   },
   {
     name: "Smart Pro PPF",
@@ -473,15 +494,16 @@ export default function PPFPage() {
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
             </div>
 
-            {/* 5 brand cards - 3 + 2 layout */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-              {ppfBrands.slice(0, 3).map((brand) => (
+            {/* 4 main brand cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+              {ppfBrands.slice(0, 4).map((brand) => (
                 <BrandCard key={brand.name} brand={brand} />
               ))}
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-              {ppfBrands.slice(3).map((brand) => (
-                <BrandCard key={brand.name} brand={brand} />
+            {/* secondary brands - low-key */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+              {ppfBrands.slice(4).map((brand) => (
+                <BrandCard key={brand.name} brand={brand} small />
               ))}
             </div>
 
@@ -753,52 +775,71 @@ export default function PPFPage() {
 
 // ── BRAND CARD SUBCOMPONENT ────────────────────────────────────────────────
 
-function BrandCard({ brand }: { brand: typeof ppfBrands[0] }) {
+function BrandCard({ brand, small }: { brand: typeof ppfBrands[0]; small?: boolean }) {
   return (
     <div
       className="rounded-2xl border overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
-      style={{ border: `1px solid ${cardBdr}`, background: cardBg }}>
+      style={{ border: `1px solid ${cardBdr}`, background: cardBg, opacity: small ? 0.7 : 1 }}>
 
-      <div className="px-7 pt-7 pb-5 border-b" style={{ borderColor: cardBdr }}>
-        <div className="flex items-center justify-between mb-4">
-          <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-wide"
-            style={{ background: `${brand.tagColor}20`, border: `1px solid ${brand.tagColor}50`, color: brand.tagColor }}>
-            {brand.tag}
-          </span>
-          {brand.tag === "Our Brand" && (
-            <span className="text-[10px] tracking-[0.15em] uppercase px-2 py-1 rounded-lg"
-              style={{ background: "rgba(201,168,76,0.1)", color: gold }}>
-              Exclusive
+      <div className={small ? "px-5 pt-5 pb-4 border-b" : "px-7 pt-7 pb-5 border-b"} style={{ borderColor: cardBdr }}>
+        {brand.tag && (
+          <div className="flex items-center justify-between mb-4">
+            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-wide"
+              style={{ background: `${brand.tagColor}20`, border: `1px solid ${brand.tagColor}50`, color: brand.tagColor }}>
+              {brand.tag}
             </span>
-          )}
-        </div>
-        <h3 className="font-bold text-[19px] mb-1"
-          style={{ fontFamily: "var(--font-playfair),serif", color: "#fff" }}>
-          {brand.name}
-        </h3>
+            {brand.tag === "Our Brand" && (
+              <span className="text-[10px] tracking-[0.15em] uppercase px-2 py-1 rounded-lg"
+                style={{ background: "rgba(201,168,76,0.1)", color: gold }}>
+                Exclusive
+              </span>
+            )}
+          </div>
+        )}
+        {brand.logo ? (
+          <div className={small ? "h-6 flex items-center mb-1" : "h-8 flex items-center mb-1"} style={{ width: brand.logoWidth ?? 140 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={brand.logo} alt={brand.origin} className="w-full h-full object-contain object-left" />
+          </div>
+        ) : (
+          <h3 className={small ? "font-bold text-[15px] mb-1" : "font-bold text-[19px] mb-1"}
+            style={{ fontFamily: "var(--font-playfair),serif", color: "#fff" }}>
+            {brand.name}
+          </h3>
+        )}
         <p className="text-[11px] tracking-wide uppercase" style={{ color: "rgba(201,168,76,0.6)" }}>
           {brand.origin}
         </p>
       </div>
 
-      <div className="px-7 py-6 flex-1">
-        <p className="text-[13px] leading-[1.7] mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>
-          {brand.desc}
-        </p>
-        <ul className="flex flex-col gap-2.5">
-          {brand.features.map((f) => (
-            <li key={f} className="flex items-center gap-2.5 text-[13px]"
-              style={{ color: "rgba(255,255,255,0.55)" }}>
-              <CheckCircle size={13} style={{ color: gold, flexShrink: 0 }} />
-              {f}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {(brand.desc || brand.features) ? (
+        <div className={small ? "px-5 py-4 flex-1" : "px-7 py-6 flex-1"}>
+          {brand.desc && (
+            <p className={small ? "text-[12px] leading-[1.6] mb-4" : "text-[13px] leading-[1.7] mb-5"} style={{ color: "rgba(255,255,255,0.4)" }}>
+              {brand.desc}
+            </p>
+          )}
+          {brand.features && (
+            <ul className="flex flex-col gap-2.5">
+              {brand.features.map((f) => (
+                <li key={f} className="flex items-center gap-2.5 text-[13px]"
+                  style={{ color: "rgba(255,255,255,0.55)" }}>
+                  <CheckCircle size={13} style={{ color: gold, flexShrink: 0 }} />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <div className="flex-1" />
+      )}
 
-      <div className="px-7 pb-7">
+      <div className={small ? "px-5 pb-5" : "px-7 pb-7"}>
         <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-[13px] font-semibold no-underline transition-all duration-300 hover:gap-4"
+          className={small
+            ? "flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-[12px] font-semibold no-underline transition-all duration-300 hover:gap-4"
+            : "flex items-center justify-center gap-2 w-full py-3 rounded-xl text-[13px] font-semibold no-underline transition-all duration-300 hover:gap-4"}
           style={{ background: "rgba(201,168,76,0.07)", border: "1px solid rgba(201,168,76,0.2)", color: gold }}>
           Get a Quote <ArrowRight size={13} />
         </a>
