@@ -478,7 +478,7 @@ export default function CarWindowTintingPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
               <span className="text-[11px] tracking-[0.35em] uppercase mb-4 block" style={{ color: gold }}>
-                TotalGard &amp; 3M Films
+                Our Window Films
               </span>
               <h2 className="font-bold leading-snug mb-4"
                 style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
@@ -489,7 +489,7 @@ export default function CarWindowTintingPage() {
               </h2>
               <p className="max-w-xl mx-auto text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
                 We use genuine 3M, TotalGard, Global USA &amp; more window films.
-                Both deliver the signature dark-outside, clear-inside finish UAE drivers love.
+                They deliver the signature dark-outside, clear-inside finish UAE drivers love.
               </p>
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
             </div>
