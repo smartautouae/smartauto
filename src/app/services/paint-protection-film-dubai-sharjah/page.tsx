@@ -488,7 +488,7 @@ export default function PPFPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
               <span className="text-[11px] tracking-[0.35em] uppercase mb-4 block" style={{ color: gold }}>
-                5 Premium PPF Brands
+                6 Premium PPF Brands
               </span>
               <h2 className="font-bold leading-snug mb-4"
                 style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
