@@ -1,7 +1,7 @@
 export const homeFaqs = [
   {
     q: "How much does car window tinting cost in Dubai?",
-    a: "Car window tinting in Dubai starts from AED 299 depending on film type and vehicle size. We offer nano ceramic, carbon, and 3M /  films - all UAE RTA traffic law compliant with legal tint levels. All tints come with a 5-year warranty at all 4 Dubai & Sharjah branches.",
+    a: "Car window tinting in Dubai starts from AED 299 depending on film type and vehicle size. We offer nano ceramic, carbon, and 3M, TotalGard, Global USA & more films - all UAE RTA traffic law compliant with legal tint levels. Warranty depends on the film, up to 15 years. Available at all 4 Dubai & Sharjah branches.",
   },
   {
     q: "What is the best PPF for cars in UAE?",

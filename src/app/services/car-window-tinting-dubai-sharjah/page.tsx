@@ -75,7 +75,7 @@ const filmTypes = [
       "Maximum heat & UV rejection",
       "UAE RTA compliant",
       "No GPS or mobile signal interference",
-      "Upto 15-year warranty",
+      "Warranty depends on the film, up to 15 years.",
     ],
     desc: "TotalGard nano ceramic film is our most popular window tinting choice across Dubai and Sharjah. It delivers a premium dark exterior appearance with outstanding outward clarity - giving you full privacy without sacrificing driver visibility. Purpose-built for UAE's extreme heat.",
   },
@@ -115,7 +115,7 @@ const process = [
   {
     num: "04",
     title: "Quality Check & Warranty",
-    desc: "Full inspection before handover. We issue your official TotalGard or 3M warranty card plus a 5-year Smart Auto installer warranty - so your tint is protected long-term.",
+    desc: "Full inspection before handover. We issue your official TotalGard or 3M warranty card. Warranty depends on the film, up to 15 years.",
   },
 ];
 
@@ -133,6 +133,10 @@ const faqs = [
     a: "The legal tint limit in the UAE is 50%. All our films are installed to meet UAE (RTA) rules. All TotalGard and 3M nano ceramic films we install at Smart Auto UAE are fully RTA compliant across Dubai and Sharjah. We can help you choose a dark shade within the 50% legal limit for maximum privacy.",
   },
   {
+    q: "Can I tint my front windscreen in the UAE?",
+    a: "No film is allowed on the front windscreen in the UAE, not even clear film, unless you have RTA permission, which is usually for medical reasons.",
+  },
+  {
     q: "Does nano ceramic window tint affect GPS or mobile signal?",
     a: "No. TotalGard and 3M nano ceramic films are non-metallic, meaning they have zero interference with GPS navigation, mobile phone signal, or radio reception. This makes them the ideal upgrade from older metalised films which could disrupt in-car connectivity.",
   },
@@ -142,7 +146,7 @@ const faqs = [
   },
   {
     q: "How long does nano ceramic window tinting last in UAE?",
-    a: "TotalGard and 3M nano ceramic window tints are engineered for long-term durability and typically last 7–15 years in UAE conditions. All Smart Auto UAE installations come with a 5-year warranty covering peeling, bubbling, and colour fade.",
+    a: "TotalGard and 3M nano ceramic window tints are engineered for long-term durability and typically last 7–15 years in UAE conditions. Warranty depends on the film, up to 15 years.",
   },
   {
     q: "Where can I get nano ceramic window tinting near me in Dubai or Sharjah?",
@@ -226,10 +230,10 @@ export default function CarWindowTintingPage() {
 
               {/* Left - Copy */}
               <div>
-                <div className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8 text-[10px] tracking-[0.3em] uppercase"
+                <div className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8 text-[10px] tracking-[0.15em] uppercase text-center flex-wrap justify-center max-w-full"
                   style={{ borderColor: "rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.05)", color: gold }}>
                   <Star size={10} fill={gold} strokeWidth={0} />
-                  TotalGard &amp; 3M Nano Ceramic · 4 Branches · 5-Year Warranty
+                  3M, TotalGard, Global USA &amp; more · Nano Ceramic · 4 Branches · Warranty depends on the film, up to 15 years.
                 </div>
 
                 <h1 className="font-bold leading-[1.05] mb-6"
@@ -245,8 +249,7 @@ export default function CarWindowTintingPage() {
                   Professional nano ceramic window tinting across{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Dubai,</strong>{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Sharjah & all over UAE</strong> using genuine{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>TotalGard</strong> and{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>3M</strong> films.{" "}
+                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>3M, TotalGard, Global USA &amp; more</strong> films.{" "}
                   Dark from outside. Crystal clear from inside. Maximum privacy - RTA compliant.
                 </p>
 
@@ -256,7 +259,7 @@ export default function CarWindowTintingPage() {
                     "Maximum privacy",
                     "99% UV & heat rejection",
                     "UAE RTA compliant",
-                    "TotalGard & 3M",
+                    "3M, TotalGard, Global USA & more",
                     "Premium nano ceramic films",
                   ].map((f) => (
                     <div key={f} className="flex items-center gap-2.5">
@@ -303,7 +306,7 @@ export default function CarWindowTintingPage() {
                           Dark Outside · Clear Inside · RTA Compliant
                         </div>
                         <div className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>
-                          TotalGard &amp; 3M Nano Ceramic · Dubai &amp; Sharjah
+                          3M, TotalGard, Global USA &amp; more · Nano Ceramic · Dubai &amp; Sharjah
                         </div>
                       </div>
                     </div>
@@ -325,19 +328,51 @@ export default function CarWindowTintingPage() {
                   </div>
                 </div>
 
-                <div className="absolute -bottom-5 -left-5 rounded-2xl px-5 py-4 border text-center"
-                  style={{ background: "#0A0A0A", border: "1px solid rgba(201,168,76,0.2)", minWidth: "110px" }}>
-                  <div className="font-bold text-[28px] leading-none mb-1"
-                    style={{ fontFamily: "var(--font-playfair),serif", background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                    5yr
-                  </div>
-                  <div className="text-[10px] tracking-[0.1em] uppercase" style={{ color: "rgba(255,255,255,0.35)" }}>
-                    Warranty
+                <div className="absolute -bottom-5 -left-5 rounded-2xl px-4 py-3 border text-center"
+                  style={{ background: "#0A0A0A", border: "1px solid rgba(201,168,76,0.2)", maxWidth: "150px" }}>
+                  <div className="font-semibold text-[12px] leading-snug"
+                    style={{ background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                    Warranty depends on the film, up to 15 years.
                   </div>
                 </div>
               </div>
 
             </div>
+          </div>
+        </section>
+
+        {/* ── FACTS BOX ─────────────────────────────────────────────────── */}
+        <section className="py-10" style={{ backgroundColor: "#060606" }}>
+          <div className="max-w-7xl mx-auto px-6">
+            <dl
+              aria-label="Window tinting at a glance"
+              className="relative overflow-hidden rounded-3xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 px-8 py-10"
+              style={{ border: "1px solid rgba(201,168,76,0.15)", background: "rgba(201,168,76,0.02)" }}>
+              <div className="absolute top-0 left-0 right-0 h-px"
+                style={{ background: "linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)" }} />
+              {[
+                { icon: Layers,      label: "Films",      value: "3M, TotalGard, Global USA & more" },
+                { icon: MapPin,      label: "Branches",   value: "MotorCity, Al Quoz, Mirdif (Dubai) and Sharjah" },
+                { icon: Clock,       label: "Hours",       value: "Open every day, 11 AM to 9 PM, walk-ins welcome" },
+                { icon: Award,       label: "Experience",  value: "15+ years" },
+                { icon: ShieldCheck, label: "Warranty",    value: "Depends on the film, up to 15 years" },
+              ].map((fact, i) => (
+                <div key={fact.label}
+                  className={`relative flex flex-col items-start gap-3 lg:px-6 lg:first:pl-0 lg:last:pr-0${i > 0 ? " lg:border-l" : ""}`}
+                  style={i > 0 ? { borderColor: "rgba(255,255,255,0.06)" } : undefined}>
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style={{ background: "rgba(201,168,76,0.07)", border: "1px solid rgba(201,168,76,0.18)", color: gold }}>
+                    <fact.icon size={16} />
+                  </div>
+                  <dt className="text-[11px] tracking-[0.25em] uppercase" style={{ color: gold }}>
+                    {fact.label}
+                  </dt>
+                  <dd className="text-[13px] leading-[1.6] m-0" style={{ color: "rgba(255,255,255,0.8)" }}>
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -453,7 +488,7 @@ export default function CarWindowTintingPage() {
                 </span>
               </h2>
               <p className="max-w-xl mx-auto text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
-                We exclusively use genuine TotalGard and 3M window films.
+                We use genuine 3M, TotalGard, Global USA &amp; more window films.
                 Both deliver the signature dark-outside, clear-inside finish UAE drivers love.
               </p>
               <div className="w-14 h-0.5 mx-auto mt-5 rounded-full" style={{ background: goldGrad }} />
@@ -502,7 +537,7 @@ export default function CarWindowTintingPage() {
               <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: "rgba(255,255,255,0.25)" }}>
                 Brands We Use
               </p>
-              {["TotalGard", "3M"].map((brand) => (
+              {["3M", "TotalGard", "Global USA", "& more"].map((brand) => (
                 <div key={brand}
                   className="px-7 py-2.5 rounded-full border font-semibold text-[13px] tracking-wide"
                   style={{ border: "1px solid rgba(201,168,76,0.2)", background: "rgba(201,168,76,0.04)", color: "rgba(255,255,255,0.6)" }}>
@@ -592,14 +627,14 @@ export default function CarWindowTintingPage() {
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                   With 15+ years serving car owners across Dubai and Sharjah and all over UAE, Smart Auto is the
-                  most trusted nano ceramic window tinting centre near you. We use only genuine TotalGard
-                  and 3M films - delivering that signature dark-from-outside, clear-from-inside finish
+                  most trusted nano ceramic window tinting centre near you. We use genuine 3M, TotalGard,
+                  Global USA &amp; more films - delivering that signature dark-from-outside, clear-from-inside finish
                   our customers love, with full UAE RTA compliance guaranteed.
                 </p>
                 <div className="flex flex-col gap-4 mb-9">
                   {[
                     { icon: Award,       text: "Provides World class material for withstanding in UAE Temperature" },
-                    { icon: ShieldCheck, text: "Upto 15-year warranty on every window tinting job" },
+                    { icon: ShieldCheck, text: "Warranty depends on the film, up to 15 years." },
                     { icon: MapPin,      text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
                     { icon: Clock,       text: "Open every day 11AM – 9PM, walk-ins welcome" },
                   ].map((item) => (
@@ -686,8 +721,8 @@ export default function CarWindowTintingPage() {
                 <p className="mb-8 max-w-lg mx-auto text-sm leading-[1.9]"
                   style={{ color: "rgba(255,255,255,0.4)" }}>
                   Walk in or book ahead at MotorCity, Al Quoz, Mirdif (Dubai) or Sharjah Central Mall.
-                  Genuine TotalGard &amp; 3M nano ceramic films. Dark outside, clear inside.
-                  RTA compliant. 5-year warranty.
+                  Genuine 3M, TotalGard, Global USA &amp; more nano ceramic films. Dark outside, clear inside.
+                  RTA compliant. Warranty depends on the film, up to 15 years.
                 </p>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
                   <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer"
