@@ -80,6 +80,13 @@ const ppfBrands: {
     origin: "STEK",
     logo: "/brands/stek.png",
     logoWidth: 150,
+    features: [
+      "Self-healing film",
+      "Gloss and matte finish",
+      "Scratch and chip protection",
+      "Also used for colour PPF",
+    ],
+    desc: "STEK paint protection film is a self-healing film that helps protect your car's paint from stone chips, scratches and road debris. It comes in gloss and matte, and STEK is also the film Smart Auto uses for colour PPF. Professionally installed at our branches in Dubai and Sharjah.",
   },
   {
     name: "TotalGard PPF",

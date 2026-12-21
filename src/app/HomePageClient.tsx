@@ -909,8 +909,9 @@ export default function Home() {
           name: "TotalGard",
           logo: "/brands/totalgard.png",
           logoWidth: 130,
-          desc: "",
-          detail: "",
+          desc: "PPF & Window Tinting",
+          detail:
+            "TotalGard is one of the brands Smart Auto installs for paint protection film and window tinting. The PPF is a self-healing film that helps protect paint from stone chips and scratches, and the tint films are made for the UAE heat. Professionally installed at our branches in Dubai and Sharjah.",
         },
         {
           name: "3M",
