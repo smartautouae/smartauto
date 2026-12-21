@@ -204,7 +204,7 @@ const process = [
   {
     num: "03",
     title: "Film Selection & Cut",
-    desc: "Choose your preferred PPF brand from TotalGard, SIRIUS, GLOBAL, 3M, or Smart Pro. Our team uses precision cut tailored to your exact car model.",
+    desc: "Choose your preferred PPF brand from STEK, TotalGard, 3M, GLOBAL, SIRIUS, or Smart Pro. Our team uses precision cut tailored to your exact car model.",
   },
   {
     num: "04",
@@ -229,11 +229,11 @@ const faqs = [
   },
   {
     q: "What is self-healing PPF?",
-    a: "Self-healing PPF contains a special elastomeric top coat that allows minor surface scratches and swirl marks to 'heal' and disappear automatically when exposed to heat - either from sunlight or warm water. All our premium brands including TotalGard, SIRIUS, GLOBAL, 3M, and Smart Pro feature self-healing technology.",
+    a: "Self-healing PPF contains a special elastomeric top coat that allows minor surface scratches and swirl marks to 'heal' and disappear automatically when exposed to heat - either from sunlight or warm water. All our premium brands including STEK, TotalGard, 3M, GLOBAL, SIRIUS, and Smart Pro feature self-healing technology.",
   },
   {
-    q: "What is the difference between TotalGard, SIRIUS, GLOBAL, 3M and Smart Pro PPF?",
-    a: "All five brands we carry are high-quality PPF films with self-healing technology. TotalGard and Smart Pro are our most popular choices for outstanding value and UAE-tested performance. SIRIUS USA and GLOBAL USA are premium American-engineered films with advanced formulas. 3M is a globally trusted brand with proven engineering. Our experts will recommend the best option for your car and budget.",
+    q: "What is the difference between STEK, TotalGard, 3M, GLOBAL, SIRIUS and Smart Pro PPF?",
+    a: "All the brands we carry are high-quality PPF films with self-healing technology. STEK PPF comes in gloss and matte finishes and is also used for colour PPF. TotalGard and Smart Pro are our most popular choices for outstanding value and UAE-tested performance. SIRIUS USA and GLOBAL USA are premium American-engineered films with advanced formulas. 3M is a globally trusted brand with proven engineering. Our experts will recommend the best option for your car and budget.",
   },
   {
     q: "How long does PPF installation take in Dubai?",
@@ -241,7 +241,7 @@ const faqs = [
   },
   {
     q: "How long does PPF last in UAE?",
-    a: "Premium PPF films from TotalGard, SIRIUS, GLOBAL, 3M, and Smart Pro typically last 5–15 years in UAE conditions when properly maintained. All Smart Auto UAE installations come with a 5-year warranty covering yellowing, peeling, bubbling, and delamination.",
+    a: "Premium PPF films from STEK, TotalGard, 3M, GLOBAL, SIRIUS, and Smart Pro typically last 5–15 years in UAE conditions when properly maintained. All Smart Auto UAE installations come with a 5-year warranty covering yellowing, peeling, bubbling, and delamination.",
   },
   {
     q: "Can PPF be applied on a new car?",
@@ -332,7 +332,7 @@ export default function PPFPage() {
                 <div className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8 text-[10px] tracking-[0.3em] uppercase"
                   style={{ borderColor: "rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.05)", color: gold }}>
                   <Star size={10} fill={gold} strokeWidth={0} />
-                  TotalGard · SIRIUS · GLOBAL · 3M · Smart Pro · 5-Year Warranty
+                  STEK · TotalGard · 3M · GLOBAL · SIRIUS · Smart Pro · 5-Year Warranty
                 </div>
 
                 <h1 className="font-bold leading-[1.05] mb-6"
@@ -348,7 +348,7 @@ export default function PPFPage() {
                   Professional PPF installation across{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Dubai</strong> and{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Sharjah</strong> using{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>TotalGard, SIRIUS USA, GLOBAL USA, 3M</strong> and our exclusive{" "}
+                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>STEK, TotalGard, 3M and GLOBAL USA, plus SIRIUS USA</strong> and our exclusive{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Smart Pro</strong> brand.
                   Self-healing, scratch-proof, invisible protection for your car's paint.
                 </p>
@@ -406,7 +406,7 @@ export default function PPFPage() {
                           Self-Healing · Invisible · 5-Year Warranty
                         </div>
                         <div className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>
-                          TotalGard · SIRIUS · GLOBAL · 3M · Smart Pro
+                          STEK · TotalGard · 3M · GLOBAL · SIRIUS · Smart Pro
                         </div>
                       </div>
                     </div>
@@ -488,7 +488,7 @@ export default function PPFPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
               <span className="text-[11px] tracking-[0.35em] uppercase mb-4 block" style={{ color: gold }}>
-                6 Premium PPF Brands
+                Premium PPF Brands
               </span>
               <h2 className="font-bold leading-snug mb-4"
                 style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
@@ -520,7 +520,7 @@ export default function PPFPage() {
                 style={{ color: "rgba(255,255,255,0.2)" }}>
                 Authorised dealer &amp; installer for
               </p>
-              {["TotalGard", "SIRIUS USA", "GLOBAL USA", "3M", "Smart Pro"].map((brand) => (
+              {["STEK", "TotalGard", "3M", "GLOBAL USA", "SIRIUS USA", "Smart Pro"].map((brand) => (
                 <div key={brand}
                   className="px-5 py-2 rounded-full border text-[12px] font-semibold tracking-wide"
                   style={{
@@ -665,13 +665,13 @@ export default function PPFPage() {
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                   With 15+ years of experience across Dubai and Sharjah, Smart Auto UAE is the most
-                  trusted destination for professional PPF installation near you. We carry 5 premium brands
-                  including our own exclusive Smart Pro PPF - installed by certified technicians using
+                  trusted destination for professional PPF installation near you. We carry premium PPF brands
+                  including STEK, TotalGard, 3M and Global USA, plus our own exclusive Smart Pro PPF - installed by certified technicians using
                   precision cut at all 4 locations.
                 </p>
                 <div className="flex flex-col gap-4 mb-9">
                   {[
-                    { icon: Award,       text: "5 premium PPF brands including exclusive Smart Pro" },
+                    { icon: Award,       text: "Premium PPF brands including STEK, TotalGard, 3M & Global USA" },
                     { icon: ShieldCheck, text: "5-year warranty on all PPF installations" },
                     { icon: MapPin,      text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
                     { icon: Clock,       text: "Open every day 11AM – 9PM, walk-ins welcome" },
@@ -754,7 +754,7 @@ export default function PPFPage() {
                 <p className="mb-8 max-w-lg mx-auto text-sm leading-[1.9]"
                   style={{ color: "rgba(255,255,255,0.4)" }}>
                   Walk in or book ahead at MotorCity, Al Quoz, Mirdif (Dubai) or Sharjah Central Mall.
-                  TotalGard · SIRIUS USA · GLOBAL USA · 3M · Smart Pro PPF.
+                  STEK · TotalGard · 3M · GLOBAL USA · SIRIUS USA · Smart Pro PPF.
                   Self-healing. Invisible. 5-year warranty.
                 </p>
                 <div className="flex items-center justify-center gap-4 flex-wrap">

@@ -147,7 +147,7 @@ const branches = [
 ];
 
 const whyItems = [
-  { icon: Award,       title: "Authorised Installers", desc: "Official installer for TotalGard, 3M,  &  across Dubai and Sharjah." },
+  { icon: Award,       title: "Authorised Installers", desc: "Official installer for STEK, TotalGard, 3M & Global USA across Dubai and Sharjah." },
   { icon: MapPin,      title: "4 Branches in UAE",     desc: "MotorCity, Al Quoz, Mirdif in Dubai & Central Mall in Sharjah - always nearby." },
   { icon: ShieldCheck, title: "Warranty on All Work",  desc: "Every service backed by manufacturer & Smart Auto warranty across all locations." },
   { icon: Gift,        title: "Free Inspection",       desc: "Complimentary vehicle inspection with every service in Dubai & Sharjah. No hidden charges." },

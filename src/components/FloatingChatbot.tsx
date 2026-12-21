@@ -54,7 +54,7 @@ const BRANCHES: Option[] = [
 
 const SERVICE_INFO: Record<string, string> = {
   "Car Window Tinting":
-    "We use 3M, Global USA & Totalgard films for car window tinting. Blocks heat, UV & glare. All 4 branches. Prices from AED 199.",
+    "We use 3M, Global USA & Totalgard films for car window tinting. Blocks heat, UV & glare. All 4 branches. Prices starting from AED 299.",
   "Paint Protection Film":
     "PPF shields your car's paint from rock chips, scratches & swirls. Invisible, self-healing film. Available at all branches.",
   "Colour PPF":

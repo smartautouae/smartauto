@@ -24,7 +24,7 @@ const services = [
     href: "/services/car-window-tinting-dubai-sharjah",
     image: "/images/car-window-tinting.webp",
     description:
-      "Premium nano ceramic & carbon window tints for Dubai & Sharjah and across UAE - blocks 99% UV rays and heat, keeping your car cool in UAE's extreme climate. 3M,  &  films. UAE RTA law compliant. upto 15-year warranty.",
+      "Premium nano ceramic & carbon window tints for Dubai & Sharjah and across UAE - blocks 99% UV rays and heat, keeping your car cool in UAE's extreme climate. 3M, TotalGard, Global USA & more films. UAE RTA law compliant. upto 15-year warranty.",
     features: ["Nano ceramic & carbon films", "UAE RTA compliant", "99% UV & heat rejection", "3M, TotalGard & Global USA "],
   },
   {
@@ -51,7 +51,7 @@ const services = [
     href: "/services/paint-protection-film-dubai-sharjah",
     image: "/images/ppf.webp",
     description:
-      "Self-healing PPF in Dubai & Sharjah and across UAE - invisible TPU film that shields your car from scratches, stone chips, and UAE road hazards. TotalGard &  installer. 10-year warranty.",
+      "Self-healing PPF in Dubai & Sharjah and across UAE - invisible TPU film that shields your car from scratches, stone chips, and UAE road hazards. STEK, TotalGard, 3M & Global USA installer. 10-year warranty.",
     features: ["3M, TotalGard & Global USA ", "Self-healing clear PPF", "Gloss & matte PPF Dubai", "10-year warranty"],
   },
   {
@@ -102,7 +102,7 @@ const services = [
 ];
 
 const whyFeatures = [
-  { icon: Award,    title: "Authorised Installers",    description: "Official installer for, TotalGard, 3M,  &  Global USA trusted by UAE car owners for 15+ years." },
+  { icon: Award,    title: "Authorised Installers",    description: "Official installer for STEK, TotalGard, 3M & Global USA, trusted by UAE car owners for 15+ years." },
   { icon: Users,    title: "World-Class Products",     description: "Premium PPF, ceramic coatings & window films from globally certified brands - zero compromise on quality." },
   { icon: Clock,    title: "15+ Years of Expertise",   description: "30+ trained technicians, 50k Above trusted customers" },
   { icon: ThumbsUp, title: "4 Branches - Always Near", description: "MotorCity, Al Quoz, Mirdif (Dubai) & Sharjah Central Mall - open every day 11AM to 9PM." },
@@ -670,7 +670,7 @@ export default function Home() {
           <motion.div className="flex items-center justify-center gap-6 mb-8 flex-wrap"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75 }}>
             {[
-              "3M ·  Applicator",
+              "STEK · TotalGard · 3M",
               "Upto 15-Year Warranty",
               "RTA Law Compliant",
             ].map((t) => (
@@ -798,7 +798,7 @@ export default function Home() {
               </p>
               <div className="flex flex-col gap-3.5 mb-9">
                 {[
-                  "TotalGard, 3M &  installer in UAE",
+                  "STEK, TotalGard, 3M & Global USA installer in UAE",
                   "Ceramic coating price Dubai - competitive & transparent",
                   "All PPF, tinting & coating work backed by warranty",
                   "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah",
