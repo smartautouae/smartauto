@@ -16,11 +16,24 @@ export const dynamic = 'force-dynamic'
 
 const DESCRIPTION = 'Premium car window tinting in Dubai & Sharjah. 3M & TotalGard films. RTA compliant. Smart Auto UAE.';
 
+const META_TITLE = 'Car Tinting Dubai & Sharjah | Car Window Tinting | Smart Auto UAE';
+const META_DESCRIPTION = 'Car tinting in Dubai and Sharjah with 3M and TotalGard nano ceramic films. 4 branches, open 11 AM to 9 PM.';
+
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata('/services/car-window-tinting-dubai-sharjah', {
-    title: 'Car Window Tinting Dubai & Sharjah | Smart Auto UAE',
-    description: DESCRIPTION,
+  const metadata = await buildMetadata('/services/car-window-tinting-dubai-sharjah', {
+    title: META_TITLE,
+    description: META_DESCRIPTION,
   })
+
+  if (globalThis.process.env.VERCEL_ENV === 'preview') {
+    return {
+      ...metadata,
+      title: META_TITLE,
+      description: META_DESCRIPTION,
+    }
+  }
+
+  return metadata
 }
 // ── CONSTANTS ──────────────────────────────────────────────────────────────
 

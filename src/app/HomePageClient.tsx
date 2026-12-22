@@ -766,8 +766,8 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <a href={s.href} className="inline-flex items-center gap-1.5 text-gold text-[13px] font-semibold no-underline hover:gap-3 transition-all duration-300">
-                    Learn More <ArrowRight size={14} />
+                  <a href={s.href} className={`inline-flex items-center gap-1.5 text-gold text-[13px] font-semibold no-underline hover:gap-3 transition-all duration-300${s.href === "/services/car-window-tinting-dubai-sharjah" ? " flex-wrap" : ""}`}>
+                    {s.href === "/services/car-window-tinting-dubai-sharjah" ? "Car Window Tinting Dubai & Sharjah" : "Learn More"} <ArrowRight size={14} />
                   </a>
                   <div className="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-500 rounded-full"
                     style={{ background: "linear-gradient(to right,#C9A84C,#E8C96A)" }} />

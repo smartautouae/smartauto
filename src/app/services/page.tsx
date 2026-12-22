@@ -387,8 +387,8 @@ export default function ServicesPage() {
                         <Link
                           href={service.slug}
                           className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold no-underline transition-all duration-300 hover:gap-4"
-                          style={{ background: "rgba(201,168,76,0.08)", border: "1px solid rgba(201,168,76,0.25)", color: gold }}>
-                          View Full Details <ArrowRight size={14} />
+                          style={{ background: "rgba(201,168,76,0.08)", border: "1px solid rgba(201,168,76,0.25)", color: gold, ...(service.slug === "/services/car-window-tinting-dubai-sharjah" ? { flexWrap: "wrap" as const, textAlign: "center" as const } : {}) }}>
+                          {service.slug === "/services/car-window-tinting-dubai-sharjah" ? "Car Window Tinting Dubai & Sharjah" : "View Full Details"} <ArrowRight size={14} />
                         </Link>
                       </div>
                     </div>
