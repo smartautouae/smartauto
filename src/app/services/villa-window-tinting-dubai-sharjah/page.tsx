@@ -62,10 +62,10 @@ const filmBrands = [
     ],
   },
   {
-    name: "Totalgard",
+    name: "TotalGard",
     tag: "UAE Specialist",
     tagColor: "#34d399",
-    desc: "Totalgard is a specialist window film brand with a strong UAE presence - offering purpose-built sun control, safety, and decorative films specifically engineered for the GCC's high UV index and extreme solar radiation conditions.",
+    desc: "TotalGard is a specialist window film brand with a strong UAE presence - offering purpose-built sun control, safety, and decorative films specifically engineered for the GCC's high UV index and extreme solar radiation conditions.",
     features: [
       "GCC climate-engineered films",
       "Safety & security range",
@@ -89,7 +89,7 @@ const filmTypes = [
       "Reduces AC consumption & energy bills",
       "Maintains full outward visibility",
       "Available in gloss and low-reflection finishes",
-      "3M, Global USA & Totalgard options",
+      "3M, Global USA & TotalGard options",
     ],
   },
   {
@@ -117,7 +117,7 @@ const filmTypes = [
       "Reduces injury from glass breakage",
       "Anti-graffiti options available",
       "Ballistic resistance variants",
-      "Totalgard & 3M safety range",
+      "TotalGard & 3M safety range",
     ],
   },
   {
@@ -185,7 +185,7 @@ const process = [
   {
     num: "02",
     title: "Film Selection",
-    desc: "Choose from our range of 3M, Global USA, and Totalgard films - heat rejection, privacy, safety, decorative, or a combination. We help you select the right film for each room and window type.",
+    desc: "Choose from our range of 3M, Global USA, and TotalGard films - heat rejection, privacy, safety, decorative, or a combination. We help you select the right film for each room and window type.",
   },
   {
     num: "03",
@@ -207,7 +207,7 @@ const process = [
 const faqs = [
   {
     q: "What window film brands do you use for villa tinting in Dubai?",
-    a: "We use three premium professional-grade window film brands for residential and villa tinting: 3M - the world's most trusted architectural window film brand with their Sun Control, Safety & Security, and All Seasons ranges; Global USA - featuring advanced nano-ceramic technology for superior heat rejection and clarity; and Totalgard - a UAE-specialist brand engineered specifically for the GCC's extreme UV index and solar radiation conditions.",
+    a: "We use three premium professional-grade window film brands for residential and villa tinting: 3M - the world's most trusted architectural window film brand with their Sun Control, Safety & Security, and All Seasons ranges; Global USA - featuring advanced nano-ceramic technology for superior heat rejection and clarity; and TotalGard - a UAE-specialist brand engineered specifically for the GCC's extreme UV index and solar radiation conditions.",
   },
   {
     q: "What is the difference between heat rejection film and privacy film?",
@@ -215,7 +215,7 @@ const faqs = [
   },
   {
     q: "Will window tinting make my villa darker inside?",
-    a: "Not significantly. Our premium 3M, Global USA, and Totalgard films are engineered to reject heat and UV rays while keeping rooms bright. Many films are virtually invisible from the inside - your rooms remain bright and naturally lit while solar heat and glare are dramatically reduced.",
+    a: "Not significantly. Our premium 3M, Global USA, and TotalGard films are engineered to reject heat and UV rays while keeping rooms bright. Many films are virtually invisible from the inside - your rooms remain bright and naturally lit while solar heat and glare are dramatically reduced.",
   },
   {
     q: "How much heat does villa window tinting block?",
@@ -318,7 +318,7 @@ export default function VillaWindowTintingPage() {
                 <div className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8 text-[10px] tracking-[0.3em] uppercase"
                   style={{ borderColor: "rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.05)", color: gold }}>
                   <Star size={10} fill={gold} strokeWidth={0} />
-                  3M · Global USA · Totalgard · Block 90% Heat · 99% UV
+                  3M · Global USA · TotalGard · Block 90% Heat · 99% UV
                 </div>
 
                 <h1 className="font-bold leading-[1.05] mb-4"
@@ -340,14 +340,14 @@ export default function VillaWindowTintingPage() {
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Dubai</strong> and{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Sharjah</strong> using{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>3M, Global USA</strong> and{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Totalgard</strong> films.
+                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>TotalGard</strong> films.
                   Block up to 90% of solar heat, 99% of UV rays, and achieve complete privacy -
                   while preserving full natural light and your outward view.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
                   {[
-                    "3M · Global USA · Totalgard",
+                    "3M · Global USA · TotalGard",
                     "Up to 90% heat rejection",
                     "99% UV ray protection",
                     "Privacy - dark outside, clear inside",
@@ -381,7 +381,7 @@ export default function VillaWindowTintingPage() {
                   style={{ border: "1px solid rgba(201,168,76,0.15)", height: "480px" }}>
                   <img
                     src="/images/villa-window-tint.webp"
-                    alt="Villa window tinting Dubai Sharjah - residential window tinting - 3M Global Totalgard - Smart Auto UAE"
+                    alt="Villa window tinting Dubai Sharjah - residential window tinting - 3M Global TotalGard - Smart Auto UAE"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0"
@@ -395,7 +395,7 @@ export default function VillaWindowTintingPage() {
                       </div>
                       <div>
                         <div className="font-semibold text-[14px]" style={{ color: "#fff" }}>
-                          3M · Global USA · Totalgard
+                          3M · Global USA · TotalGard
                         </div>
                         <div className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>
                           Heat Rejection · Privacy · Safety · Decorative
@@ -526,7 +526,7 @@ export default function VillaWindowTintingPage() {
                 style={{ fontFamily: "var(--font-figtree),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
                 3M · Global USA ·{" "}
                 <span style={{ background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                  Totalgard
+                  TotalGard
                 </span>
               </h2>
               <p className="max-w-2xl mx-auto text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
@@ -578,7 +578,7 @@ export default function VillaWindowTintingPage() {
               {[
                 { name: "3M",        color: "#60a5fa" },
                 { name: "Global USA",    color: "rgba(255,255,255,0.55)" },
-                { name: "Totalgard",     color: "#34d399" },
+                { name: "TotalGard",     color: "#34d399" },
               ].map((b) => (
                 <div key={b.name}
                   className="px-5 py-2 rounded-full border text-[12px] font-semibold tracking-wide"
@@ -704,13 +704,13 @@ export default function VillaWindowTintingPage() {
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                   With 15+ years of professional window film installation experience across Dubai and
                   Sharjah, Smart Auto UAE installs only premium{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M, Global USA, and Totalgard</strong>{" "}
+                  <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M, Global USA, and TotalGard</strong>{" "}
                   films - ensuring maximum heat rejection, lasting UV protection, and flawless optical clarity
                   for every villa and residential property we work on. We come to you - free site visit included.
                 </p>
                 <div className="flex flex-col gap-4 mb-9">
                   {[
-                    { icon: Sun,        text: "3M, Global USA & Totalgard - premium residential window films" },
+                    { icon: Sun,        text: "3M, Global USA & TotalGard - premium residential window films" },
                     { icon: ShieldCheck,text: "Block 90% heat · 99% UV · 95% glare - proven performance" },
                     { icon: Eye,        text: "Privacy films - dark outside, crystal clear inside" },
                     { icon: MapPin,     text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
@@ -792,7 +792,7 @@ export default function VillaWindowTintingPage() {
                 </h2>
                 <p className="mb-8 max-w-lg mx-auto text-sm leading-[1.9]"
                   style={{ color: "rgba(255,255,255,0.4)" }}>
-                  3M · Global USA · Totalgard films.
+                  3M · Global USA · TotalGard films.
                   Block 90% heat · 99% UV · 95% glare · Up to 30% energy savings.
                   Heat rejection · Privacy · Safety · Decorative films.
                   Free site visit across in UAE.

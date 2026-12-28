@@ -49,7 +49,7 @@ const branches = [
     id: "alquoz",
     name: "Al Quoz",
     city: "Dubai",
-    address: "D16, Warehouse 6, behind Jotun, Al Quoz, Dubai, UAE",
+    address: "D16 Road, Al Quoz 4, Warehouse 6, behind JOTUN Warehouse, Dubai",
     phone: "+971 56 726 9666",
     hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://maps.app.goo.gl/nxeHGMRVwp7G1o8u5",
@@ -63,7 +63,7 @@ const branches = [
     id: "mirdif",
     name: "Mirdif · Uptown Mall",
     city: "Dubai",
-    address: "Uptown Mall, Mirdif, Dubai, UAE",
+    address: "Uptown Mall, Algeria 47 Street, Basement Parking, near Spinneys & Apple Parking, Mirdif, Dubai",
     phone: "+971 55 782 3731",
     hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://maps.app.goo.gl/LpNiSaMwZV8DAt2W9",
@@ -77,7 +77,7 @@ const branches = [
     id: "sharjah",
     name: "Central Mall",
     city: "Sharjah",
-    address: "Central Mall, Sharjah, UAE",
+    address: "Central Mall, Basement Level 1, Samnan, Halwan, Sharjah",
     phone: "+971 56 425 5770",
     hours: "11:00 AM – 9:00 PM",
     mapsUrl: "https://maps.app.goo.gl/11HqtjsP4gbsSyaRA",
@@ -336,7 +336,7 @@ export default function ContactPage() {
               </h2>
               <p className="max-w-xl mx-auto text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
                 Walk in, call ahead, or book a free on-site consultation.
-                Hours vary per branch - check below.
+                Open every day, 11:00 AM – 9:00 PM.
               </p>
               <p className="text-[11px] mt-3" style={{ color: "rgba(255,255,255,0.3)" }}>
                 {RATINGS_AS_OF_NOTE}

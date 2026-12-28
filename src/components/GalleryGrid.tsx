@@ -97,7 +97,7 @@ export const galleryItems: GalleryItem[] = [
     beforeAlt: "Coupe before tinting Mirdif Dubai",
     afterAlt:  "Coupe after tinting Mirdif Dubai",
     beforeLabel: "Before",
-    afterLabel:  "After - Totalgard",
+    afterLabel:  "After - TotalGard",
   },
 
   // ── VILLA TINTING ──────────────────────────────────────────────────────
@@ -139,9 +139,9 @@ export const galleryItems: GalleryItem[] = [
     before: "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80",
     after:  "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
     beforeAlt: "Villa window before tinting Jumeirah",
-    afterAlt:  "Villa window after tinting Jumeirah - Totalgard",
+    afterAlt:  "Villa window after tinting Jumeirah - TotalGard",
     beforeLabel: "Before",
-    afterLabel:  "After - Totalgard",
+    afterLabel:  "After - TotalGard",
   },
 
   // ── COMMERCIAL ────────────────────────────────────────────────────────

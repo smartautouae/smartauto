@@ -28,7 +28,7 @@ const BRANCHES: Branch[] = [
     slug: "al-quoz",
     name: "Smart Auto UAE – Al Quoz, Dubai",
     phone: "+971567269666",
-    streetAddress: "D16, Warehouse 6, behind Jotun, Al Quoz 4",
+    streetAddress: "D16 Road, Al Quoz 4, Warehouse 6, behind JOTUN Warehouse",
     addressLocality: "Dubai",
     addressRegion: "Dubai",
     latitude: 25.1093238,
@@ -70,6 +70,7 @@ export function branchEntities(): Record<string, unknown>[] {
     url: `${SITE_URL}/branches`,
     image: `${SITE_URL}/images/og/branches.webp`,
     telephone: b.phone,
+    email: "info@smartautouae.com",
     address: {
       "@type": "PostalAddress",
       streetAddress: b.streetAddress,

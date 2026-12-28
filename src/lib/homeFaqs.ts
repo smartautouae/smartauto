@@ -33,6 +33,6 @@ export const homeFaqs = [
   },
   {
     q: "How to Visit or Contact Smart Auto for PPF, Window tinting near me?",
-    a: "Smart Auto have branches across Dubai & Sharjah. Call +971 56 425 5770, WhatsApp us, or email info@smartautouae.com. Open 7 days a week.",
+    a: "Smart Auto have branches across Dubai & Sharjah. Call +971 56 726 9666, WhatsApp us, or email info@smartautouae.com. Open 7 days a week.",
   },
 ];

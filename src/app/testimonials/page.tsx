@@ -95,7 +95,7 @@ const reviewCategories = [
         location: "Sharjah · Villa",
         rating: 5,
         date: "October 2025",
-        text: "Totalgard film installed on all villa windows. The heat reduction is significant - our AC bills have dropped noticeably since installation. The team was punctual, courteous, and took great care with all surfaces. Highly recommend Smart Auto for villa tinting in Sharjah.",
+        text: "TotalGard film installed on all villa windows. The heat reduction is significant - our AC bills have dropped noticeably since installation. The team was punctual, courteous, and took great care with all surfaces. Highly recommend Smart Auto for villa tinting in Sharjah.",
       },
     ],
   },
@@ -110,7 +110,7 @@ const reviewCategories = [
         location: "Sharjah · Office Building",
         rating: 5,
         date: "January 2026",
-        text: "Smart Auto handled our entire office building window tinting project across 6 floors. From the initial site survey to final inspection - completely professional throughout. The Totalgard film has made a measurable difference to our energy bills and the glare on screens has been eliminated. Couldn't be happier.",
+        text: "Smart Auto handled our entire office building window tinting project across 6 floors. From the initial site survey to final inspection - completely professional throughout. The TotalGard film has made a measurable difference to our energy bills and the glare on screens has been eliminated. Couldn't be happier.",
       },
       {
         name: "James Thornton",
@@ -186,7 +186,7 @@ const featuredReview = {
   location: "Dubai",
   rating: 5,
   service: "Full Villa & Fleet Tinting",
-  text: "I have been using Smart Auto UAE for over 6 years - for my cars, my villa, and our company fleet. The consistency of quality and service across every single job is what keeps me coming back. They use genuine 3M and Totalgard products, the team is always professional and knowledgeable, and the results speak for themselves. If you want the best window tinting in Dubai, Smart Auto is the only answer.",
+  text: "I have been using Smart Auto UAE for over 6 years - for my cars, my villa, and our company fleet. The consistency of quality and service across every single job is what keeps me coming back. They use genuine 3M and TotalGard products, the team is always professional and knowledgeable, and the results speak for themselves. If you want the best window tinting in Dubai, Smart Auto is the only answer.",
 };
 
 // ── PAGE ───────────────────────────────────────────────────────────────────

@@ -35,7 +35,7 @@ const stats = [
   { value: "15+",  label: "Years Experience",   desc: "15+ years of professional installations across Dubai & Sharjah" },
   { value: "4",    label: "Branches",            desc: "MotorCity · Al Quoz · Mirdif · Sharjah - open every day" },
   { value: "600+", label: "Google Reviews",      desc: "Google reviews from real customers across the UAE" },
-  { value: "3",    label: "Authorised Brands",   desc: "3M USA · Global USA · Totalgard - UAE authorised applicator" },
+  { value: "UAE",  label: "Authorised Brands",   desc: "3M USA · Global USA · TotalGard - UAE authorised applicator" },
 ];
 
 const reasons = [
@@ -43,8 +43,8 @@ const reasons = [
     icon: ShieldCheck,
     number: "01",
     title: "UAE Authorised Distributor & Applicator",
-    desc: "Smart Auto UAE is an official UAE authorised distributor and certified applicator of 3M USA, Global USA, and Totalgard window films and protection products. This means you receive genuine, manufacturer-backed products - not grey-market or counterfeit alternatives - with full product warranties and quality assurance on every installation.",
-    highlight: "3M USA · Global USA · Totalgard",
+    desc: "Smart Auto UAE is an official UAE authorised distributor and certified applicator of 3M USA, Global USA, and TotalGard window films and protection products. This means you receive genuine, manufacturer-backed products - not grey-market or counterfeit alternatives - with full product warranties and quality assurance on every installation.",
+    highlight: "3M USA · Global USA · TotalGard",
   },
   {
     icon: Award,
@@ -78,7 +78,7 @@ const reasons = [
     icon: Sparkles,
     number: "06",
     title: "Premium Products - No Compromises",
-    desc: "We stock and install only premium, professional-grade products from the world's most trusted brands - 3M USA, Global USA, and Totalgard. We do not use unbranded, generic, or low-quality films. Every product we install is backed by manufacturer performance data, tested for the UAE's extreme UV index and solar radiation conditions.",
+    desc: "We stock and install only premium, professional-grade products from the world's most trusted brands - 3M USA, Global USA, and TotalGard. We do not use unbranded, generic, or low-quality films. Every product we install is backed by manufacturer performance data, tested for the UAE's extreme UV index and solar radiation conditions.",
     highlight: "Premium Only · No Generic Films",
   },
   {
@@ -118,7 +118,7 @@ const reviews = [
     name: "Sarah Mitchell",
     location: "Sharjah",
     rating: 5,
-    text: "Used Smart Auto for our office building tinting. The Totalgard film they installed has made a massive difference to our energy bills. The team was professional from site visit to final inspection.",
+    text: "Used Smart Auto for our office building tinting. The TotalGard film they installed has made a massive difference to our energy bills. The team was professional from site visit to final inspection.",
     service: "Commercial Window Tinting",
   },
   {
@@ -203,7 +203,7 @@ export default function WhyUsPage() {
               <p className="mb-10 leading-[1.9] max-w-2xl mx-auto"
                 style={{ color: "rgba(255,255,255,0.5)", fontSize: "clamp(0.95rem,1.3vw,1.1rem)" }}>
                 UAE authorised distributor and certified applicator of{" "}
-                <strong style={{ color: "rgba(255,255,255,0.8)" }}>3M USA, Global USA &amp; Totalgard</strong>.
+                <strong style={{ color: "rgba(255,255,255,0.8)" }}>3M USA, Global USA &amp; TotalGard</strong>.
                 <strong style={{ color: "rgba(255,255,255,0.8)" }}>15+ years</strong> of professional window film,
                 smart film, surface protection, and PPF installation across{" "}
                 <strong style={{ color: "rgba(255,255,255,0.8)" }}>Dubai and Sharjah</strong>.
@@ -270,7 +270,7 @@ export default function WhyUsPage() {
                 </p>
               </div>
               <div className="flex gap-3 flex-shrink-0">
-                {["3M USA", "Global USA", "Totalgard"].map((b) => (
+                {["3M USA", "Global USA", "TotalGard"].map((b) => (
                   <div key={b}
                     className="px-4 py-2 rounded-full border text-[11px] font-semibold tracking-wide"
                     style={{ border: "1px solid rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.06)", color: gold }}>
@@ -482,7 +482,7 @@ export default function WhyUsPage() {
               <div className="relative z-10">
                 <p className="text-[10px] tracking-[0.35em] uppercase mb-5"
                   style={{ color: "rgba(201,168,76,0.6)" }}>
-                  UAE Authorised · 3M USA · Global USA · Totalgard · Dubai &amp; Sharjah
+                  UAE Authorised · 3M USA · Global USA · TotalGard · Dubai &amp; Sharjah
                 </p>
                 <h2 className="font-bold mb-4"
                   style={{

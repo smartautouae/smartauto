@@ -60,10 +60,10 @@ const filmBrands = [
     ],
   },
   {
-    name: "Totalgard",
+    name: "TotalGard",
     tag: "UAE Specialist",
     tagColor: "#34d399",
-    desc: "Totalgard is a leading UAE-based architectural window film brand - an authorised provider of sun control, safety, decorative, and graphically printed window films for commercial buildings, shopping malls, schools, hotels, and office spaces across the UAE.",
+    desc: "TotalGard is a leading UAE-based architectural window film brand - an authorised provider of sun control, safety, decorative, and graphically printed window films for commercial buildings, shopping malls, schools, hotels, and office spaces across the UAE.",
     features: [
       "UAE authorised distributor",
       "Commercial & architectural range",
@@ -87,7 +87,7 @@ const commercialTypes = [
       "Reduces AC consumption by up to 30%",
       "Maintains full natural light",
       "Ideal for south & west-facing facades",
-      "3M, Global USA & Totalgard options",
+      "3M, Global USA & TotalGard options",
     ],
   },
   {
@@ -115,7 +115,7 @@ const commercialTypes = [
       "Ballistic resistance variants",
       "Anti-graffiti film options",
       "Meets UAE building safety codes",
-      "Totalgard & 3M safety range",
+      "TotalGard & 3M safety range",
     ],
   },
   {
@@ -148,7 +148,7 @@ const buildingTypes = [
   {
     icon: Hotel,
     title: "Hotels & Hospitality",
-    desc: "Ensure guest comfort with heat-rejected, glare-free rooms. Enhance facade aesthetics with decorative films. Improve privacy for ground-floor suites and restaurant spaces - all using premium 3M, Global USA, and Totalgard films.",
+    desc: "Ensure guest comfort with heat-rejected, glare-free rooms. Enhance facade aesthetics with decorative films. Improve privacy for ground-floor suites and restaurant spaces - all using premium 3M, Global USA, and TotalGard films.",
   },
   {
     icon: Award,
@@ -173,7 +173,7 @@ const process = [
   {
     num: "02",
     title: "Film Recommendation",
-    desc: "We present a tailored recommendation from our 3M USA, Global USA, and Totalgard commercial film ranges - covering heat control, privacy, safety, decorative, or a combination of solutions.",
+    desc: "We present a tailored recommendation from our 3M USA, Global USA, and TotalGard commercial film ranges - covering heat control, privacy, safety, decorative, or a combination of solutions.",
   },
   {
     num: "03",
@@ -195,7 +195,7 @@ const process = [
 const faqs = [
   {
     q: "What window film brands do you use for commercial tinting in Dubai?",
-    a: "Smart Auto UAE is a UAE authorised distributor and applicator of three premium commercial window film brands: 3M USA - the global leader in architectural sun control, safety & security, and all-seasons commercial window films; Global USA - featuring advanced nano-ceramic technology for superior heat rejection and glare control; and Totalgard - a UAE-specialist brand widely used in commercial buildings, shopping malls, schools, hotels, and office towers across the UAE.",
+    a: "Smart Auto UAE is a UAE authorised distributor and applicator of three premium commercial window film brands: 3M USA - the global leader in architectural sun control, safety & security, and all-seasons commercial window films; Global USA - featuring advanced nano-ceramic technology for superior heat rejection and glare control; and TotalGard - a UAE-specialist brand widely used in commercial buildings, shopping malls, schools, hotels, and office towers across the UAE.",
   },
   {
     q: "What types of commercial window film do you offer?",
@@ -207,7 +207,7 @@ const faqs = [
   },
   {
     q: "Will commercial window tinting make offices darker?",
-    a: "Not significantly. Our premium 3M, Global USA, and Totalgard commercial films are specifically engineered to reject heat and UV rays while keeping offices bright and naturally lit. Many of our commercial films are virtually invisible from the inside, with no noticeable change in interior light levels.",
+    a: "Not significantly. Our premium 3M, Global USA, and TotalGard commercial films are specifically engineered to reject heat and UV rays while keeping offices bright and naturally lit. Many of our commercial films are virtually invisible from the inside, with no noticeable change in interior light levels.",
   },
   {
     q: "Do you do office window tinting in Dubai?",
@@ -219,7 +219,7 @@ const faqs = [
   },
   {
     q: "Is commercial window tinting in UAE buildings regulated?",
-    a: "Yes - for external window film installations on commercial buildings in Dubai and Sharjah, municipal approval may be required depending on the building type and location. As a UAE authorised applicator of 3M, Global USA, and Totalgard commercial films, Smart Auto UAE ensures all commercial installations are compliant with UAE building codes and safety standards. Our team advises on permit requirements during the free site survey.",
+    a: "Yes - for external window film installations on commercial buildings in Dubai and Sharjah, municipal approval may be required depending on the building type and location. As a UAE authorised applicator of 3M, Global USA, and TotalGard commercial films, Smart Auto UAE ensures all commercial installations are compliant with UAE building codes and safety standards. Our team advises on permit requirements during the free site survey.",
   },
   {
     q: "Where can I get commercial window tinting near me in Dubai or Sharjah?",
@@ -326,7 +326,7 @@ export default function CommercialWindowTintingPage() {
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Sharjah and across UAE</strong>.
                   UAE authorised distributor and applicator of{" "}
                   <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>3M USA, Global USA</strong> and{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>Totalgard</strong> commercial
+                  <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>TotalGard</strong> commercial
                   window films - blocking 90% heat, 99% UV, and 95% glare across offices, buildings,
                   retail shops, hotels, and schools.
                 </p>
@@ -334,7 +334,7 @@ export default function CommercialWindowTintingPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
                   {[
                     "UAE's trusted applicator",
-                    "3M USA · Global USA · Totalgard",
+                    "3M USA · Global USA · TotalGard",
                     "Up to 90% heat rejection",
                     "Office, building & shop tinting",
                     "Privacy · Safety · Decorative films",
@@ -367,7 +367,7 @@ export default function CommercialWindowTintingPage() {
                   style={{ border: "1px solid rgba(201,168,76,0.15)", height: "480px" }}>
                   <img
                     src="/images/commercial-tint.webp"
-                    alt="Commercial window tinting Dubai Sharjah - office building window film - 3M Global Totalgard - Smart Auto UAE"
+                    alt="Commercial window tinting Dubai Sharjah - office building window film - 3M Global TotalGard - Smart Auto UAE"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0"
@@ -384,7 +384,7 @@ export default function CommercialWindowTintingPage() {
                           UAE's Trusted Applicator
                         </div>
                         <div className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>
-                          3M USA · Global USA · Totalgard · Dubai & Sharjah
+                          3M USA · Global USA · TotalGard · Dubai & Sharjah
                         </div>
                       </div>
                     </div>
@@ -451,12 +451,12 @@ export default function CommercialWindowTintingPage() {
                 </div>
                 <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.4)" }}>
                   Smart Auto UAE is an authorised distributor and certified applicator of{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.65)" }}>3M USA, Global USA &amp; Totalgard</strong>{" "}
+                  <strong style={{ color: "rgba(255,255,255,0.65)" }}>3M USA, Global USA &amp; TotalGard</strong>{" "}
                   commercial window films in Dubai and Sharjah.
                 </p>
               </div>
               <div className="flex gap-3 flex-shrink-0">
-                {["3M USA", "Global USA", "Totalgard"].map((b) => (
+                {["3M USA", "Global USA", "TotalGard"].map((b) => (
                   <div key={b}
                     className="px-4 py-2 rounded-full border text-[11px] font-semibold tracking-wide"
                     style={{ border: "1px solid rgba(201,168,76,0.25)", background: "rgba(201,168,76,0.06)", color: gold }}>
@@ -584,7 +584,7 @@ export default function CommercialWindowTintingPage() {
                 style={{ fontFamily: "var(--font-playfair),serif", fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff" }}>
                 3M USA · Global USA ·{" "}
                 <span style={{ background: goldGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                  Totalgard
+                  TotalGard
                 </span>
               </h2>
               <p className="max-w-2xl mx-auto text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
@@ -710,7 +710,7 @@ export default function CommercialWindowTintingPage() {
                 </h2>
                 <p className="text-[14px] leading-[1.9] mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                   As a UAE authorised distributor and certified applicator of{" "}
-                  <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M USA, Global USA, and Totalgard</strong>{" "}
+                  <strong style={{ color: "rgba(255,255,255,0.75)" }}>3M USA, Global USA, and TotalGard</strong>{" "}
                   commercial window films, Smart Auto UAE delivers precision commercial installations
                   across offices, buildings, retail spaces, hotels, and schools throughout Dubai and Sharjah.
                   15+ years of experience. Minimal disruption to your business operations.
@@ -718,7 +718,7 @@ export default function CommercialWindowTintingPage() {
                 </p>
                 <div className="flex flex-col gap-4 mb-9">
                   {[
-                    { icon: ShieldCheck, text: "UAE's trusted applicator - 3M, Global USA, Totalgard" },
+                    { icon: ShieldCheck, text: "UAE's trusted applicator - 3M, Global USA, TotalGard" },
                     { icon: Sun,         text: "Block 90% heat · 99% UV · 95% glare · 30% energy savings" },
                     { icon: Building2,   text: "Offices · Buildings · Shops · Hotels · Schools · Shopping malls" },
                     { icon: MapPin,      text: "4 branches - MotorCity, Al Quoz, Mirdif & Sharjah" },
@@ -797,7 +797,7 @@ export default function CommercialWindowTintingPage() {
                 </h2>
                 <p className="mb-8 max-w-lg mx-auto text-sm leading-[1.9]"
                   style={{ color: "rgba(255,255,255,0.4)" }}>
-                  3M USA · Global USA · Totalgard commercial films.
+                  3M USA · Global USA · TotalGard commercial films.
                   Block 90% heat · 99% UV · 95% glare · Up to 30% energy savings.
                   Offices · Buildings · Shops · Hotels · Schools.
                   UAE authorised applicator · Free commercial site survey.

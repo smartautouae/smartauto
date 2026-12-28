@@ -123,7 +123,7 @@ export default function Footer() {
                 borderColor: "rgba(201,168,76,0.3)",
                 background: "rgba(201,168,76,0.05)",
               }}>
-              <Phone size={14} /> +971 567 269 666
+              <Phone size={14} /> +971 56 726 9666
             </a>
           </div>
 
