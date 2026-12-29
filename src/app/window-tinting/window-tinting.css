@@ -84,6 +84,7 @@
 .wt-lp section:nth-of-type(even) :is(.wt-excuse, .wt-card, .wt-price, .wt-promise, details, .wt-ps) { background: #1d1913; }
 .wt-lp h2 { font-family: var(--serif); font-weight: 800; color: #fff; font-size: clamp(2.05rem, 4.6vw, 3.3rem); line-height: 1.12; margin: 0 0 30px; letter-spacing: -.01em; font-variant-numeric: lining-nums; text-wrap: balance; }
 .wt-lp h2::after { content: ""; display: block; width: 56px; height: 3px; background: var(--grad); border-radius: 2px; margin-top: 16px; }
+.wt-lp h3 { font-weight: 700; }
 .wt-lp p { margin: 0 0 16px; }
 .wt-lp .wt-big { font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 2.1rem); color: #fff; line-height: 1.25; margin: 0 0 20px; }
 .wt-lp .wt-punch { font-weight: 700; color: #fff; font-size: 1.12rem; }

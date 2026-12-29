@@ -63,7 +63,7 @@ function ArrowIcon() {
 
 function CtaButton({ href }: { href: string }) {
   return (
-    <a className="wt-cta" href={href} target="_blank" rel="noopener noreferrer">
+    <a className="wt-cta" href={href}>
       <span className="wt-ic">
         <WaIcon size={26} />
       </span>
