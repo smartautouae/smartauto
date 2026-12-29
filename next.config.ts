@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
   // behaviour changes.
   htmlLimitedBots: /.*/,
 
+  // Disables Next's automatic trailing-slash redirect so the legacy
+  // old-404 paths handled in middleware.ts get exactly one redirect hop
+  // (config redirects run before middleware on Vercel, so leaving the
+  // automatic redirect on would strip the slash first, then middleware
+  // would redirect again). The "Trailing slash normalisation" rule below
+  // restores equivalent behaviour for every other path.
+  skipTrailingSlashRedirect: true,
+
   images: {
     remotePatterns: [
       {
@@ -27,6 +35,18 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // ── Trailing slash normalisation ──────────────────────────────────
+      // Equivalent to Next's built-in (now disabled) /:path+/ -> /:path+,
+      // placed first to match its former priority, but excludes the legacy
+      // old-404 paths (with or without trailing slash) so those fall
+      // through untouched to the exact-match redirect in middleware.ts.
+      {
+        source:
+          "/:path((?!product-category/car-detailing/$|product-tag/car-detailing/$|surface-protective-film-for-marble-granite-quartz-stone-countertop-surface-protection-film/$).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
+
       // ── Old WordPress service slugs ───────────────────────────────────
       {
         source: "/car-window-tinting-dubai",
@@ -92,11 +112,6 @@ const nextConfig: NextConfig = {
       { source: "/our-gallery", destination: "/gallery",      permanent: true },
       { source: "/reviews",     destination: "/testimonials", permanent: true },
       { source: "/get-in-touch",destination: "/contact",      permanent: true },
-
-
-      // ── Trailing slash normalisation ──────────────────────────────────
-      { source: "/services/:slug/", destination: "/services/:slug", permanent: true },
-      { source: "/:slug/",          destination: "/:slug",          permanent: true },
     ];
   },
 };
