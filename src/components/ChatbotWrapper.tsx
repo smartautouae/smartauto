@@ -11,5 +11,6 @@ const FloatingChatbot = dynamic(
 export default function ChatbotWrapper() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
+  if (pathname === "/window-tinting") return null;
   return <FloatingChatbot />;
 }
