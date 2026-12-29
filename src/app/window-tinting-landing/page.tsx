@@ -16,11 +16,12 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/window-tinting" },
+  alternates: { canonical: "/window-tinting-landing" },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     locale: "en_AE",
-    url: "/window-tinting",
+    url: "/window-tinting-landing",
     siteName: "Smart Auto UAE",
     title: TITLE,
     description: DESCRIPTION,
@@ -114,7 +115,7 @@ export default function WindowTintingPage() {
 
       <header>
         <div className="wt-wrap wt-wide">
-          <img src="/window-tinting/logo.png" alt="Smart Auto UAE" width={132} height={101} />
+          <img src="/window-tinting-landing/logo.png" alt="Smart Auto UAE" width={132} height={101} />
           <a className="wt-hbtn" href={WA_TINT_MATCH}>
             <WaIcon size={16} />
             Free Tint Match
@@ -193,7 +194,7 @@ export default function WindowTintingPage() {
                   srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="
                 />
                 <img
-                  src="/window-tinting/hero-shop.webp"
+                  src="/window-tinting-landing/hero-shop.webp"
                   alt="McLaren inside a Smart Auto UAE branch, under the tinting, PPF and ceramic sign"
                   width={900}
                   height={1125}
@@ -741,7 +742,7 @@ export default function WindowTintingPage() {
 
       <footer>
         <div className="wt-wrap">
-          <img src="/window-tinting/logo.png" alt="Smart Auto UAE" width={132} height={101} />
+          <img src="/window-tinting-landing/logo.png" alt="Smart Auto UAE" width={132} height={101} />
           <p>MotorCity (First Avenue Mall) · Al Quoz · Mirdif (Uptown Mirdif Mall) · Sharjah (Central Mall)</p>
           <p>
             All branches open 11am to 9pm · <span style={{ whiteSpace: "nowrap" }}>WhatsApp +971 56 726 9666</span>
