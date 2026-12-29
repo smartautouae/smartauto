@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, ChevronDown, Car, Home } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 // ── SERVICE LINKS - 2 groups ───────────────────────────────────────────────
@@ -33,6 +34,7 @@ const navLinks = [
   { label: "Why Us",       href: "/why-us" },
   { label: "Gallery",      href: "/gallery" },
   { label: "Testimonials", href: "/testimonials" },
+  { label: "Blog",         href: "/blog" },
   { label: "Branches",     href: "/branches" },
   { label: "Contact",      href: "/contact" },
 ];
@@ -93,21 +95,19 @@ export default function Navbar() {
       <div className="flex items-center justify-between h-20 max-w-7xl mx-auto px-6">
 
         {/* ── LOGO ── */}
-        <Link href="/" className="no-underline flex-shrink-0">
-          <span
-            className="gold-text block font-bold"
-            style={{ fontFamily: "var(--font-playfair),serif", fontSize: "20px" }}>
-            SMART AUTO
-          </span>
-          <span
-            className="block text-[9px] tracking-[0.4em] uppercase mt-0.5"
-            style={{ color: "rgba(201,168,76,0.6)" }}>
-            UAE
-          </span>
+        <Link href="/" className="no-underline flex-shrink-0 flex items-center">
+          <Image
+            src="/images/smart-auto-logo.webp"
+            alt="Smart Auto UAE"
+            width={169}
+            height={128}
+            priority
+            className="h-14 w-auto"
+          />
         </Link>
 
         {/* ── DESKTOP LINKS ── */}
-        <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
+        <ul className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-8 list-none m-0 p-0">
           {navLinks.map((link) =>
             link.hasDropdown ? (
 
@@ -247,7 +247,7 @@ export default function Navbar() {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-[13px] tracking-wide transition-colors duration-300 relative pb-1 group no-underline"
+                  className="text-[13px] tracking-wide transition-colors duration-300 relative pb-1 group no-underline whitespace-nowrap"
                   style={{ color: isActive(link.href) ? "#C9A84C" : "rgba(255,255,255,0.7)" }}>
                   {link.label}
                   <span
@@ -267,7 +267,7 @@ export default function Navbar() {
         {/* ── CTA ── */}
         <motion.a
           href="tel:+971567269666"
-          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-black no-underline"
+          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-black no-underline whitespace-nowrap flex-shrink-0"
           style={{
             background: "linear-gradient(135deg,#C9A84C,#E8C96A)",
             boxShadow: "0 4px 20px rgba(201,168,76,0.3)",

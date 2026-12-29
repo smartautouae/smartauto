@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { branchEntities, faqSchema, JsonLd } from "@/lib/schema";
 import { homeFaqs } from "@/lib/homeFaqs";
 import HomePageClient from "./HomePageClient"
+import LatestFromBlog from "@/components/blog/LatestFromBlog"
 
 export const dynamic = 'force-dynamic'
 
@@ -20,7 +21,7 @@ export default function Page() {
     <>
       <JsonLd data={branchEntities()} />
       <JsonLd data={faqSchema(homeFaqs)} />
-      <HomePageClient />
+      <HomePageClient blogStrip={<LatestFromBlog />} />
     </>
   )
 }

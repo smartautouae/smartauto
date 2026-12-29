@@ -21,6 +21,7 @@ const companyLinks = [
   { label: "Why Us",       href: "/why-us" },
   { label: "Gallery",      href: "/gallery" },
   { label: "Testimonials", href: "/testimonials" },
+  { label: "Blog",         href: "/blog" },
   { label: "Branches",     href: "/branches" },
   { label: "Contact",      href: "/contact" },
 ];

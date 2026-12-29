@@ -549,7 +549,7 @@ function BeforeAfterGallery() {
 
 // ── PAGE ───────────────────────────────────────────────────────────────────
 
-export default function Home() {
+export default function Home({ blogStrip }: { blogStrip?: React.ReactNode }) {
   const servicesRef     = useRef(null);
   const whyUsRef        = useRef(null);
   const processRef      = useRef(null);
@@ -1163,6 +1163,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {blogStrip}
 
       <Footer />
     </main>
