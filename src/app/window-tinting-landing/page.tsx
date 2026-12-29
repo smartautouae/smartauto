@@ -115,7 +115,9 @@ export default function WindowTintingPage() {
 
       <header>
         <div className="wt-wrap wt-wide">
-          <img src="/window-tinting-landing/logo.png" alt="Smart Auto UAE" width={132} height={101} />
+          <a href="/" aria-label="Smart Auto UAE home" className="wt-logo-link">
+            <img src="/window-tinting-landing/logo.png" alt="Smart Auto UAE" width={132} height={101} />
+          </a>
           <a className="wt-hbtn" href={WA_TINT_MATCH}>
             <WaIcon size={16} />
             Free Tint Match

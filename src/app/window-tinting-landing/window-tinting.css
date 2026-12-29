@@ -35,6 +35,7 @@
 .wt-lp header { position: sticky; top: 0; z-index: 20; background: rgba(6,6,6,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,.18); }
 .wt-lp header .wt-wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .wt-lp header img { height: 44px; width: auto; }
+.wt-lp header .wt-logo-link { display: flex; align-items: center; line-height: 0; }
 .wt-lp .wt-hbtn { display: flex; align-items: center; gap: 7px; padding: 9px 15px; font-size: .84rem; font-weight: 600; color: var(--gold-hi); border: 1px solid rgba(232,201,106,.5); border-radius: 999px; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
 .wt-lp .wt-hbtn:hover { background: var(--gold-hi); color: #17120a; }
 .wt-lp .wt-hbtn:focus-visible { outline-color: #fff; }
